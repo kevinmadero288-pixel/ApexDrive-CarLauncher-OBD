@@ -1,5 +1,7 @@
 # ApexDrive v2.0 — Premium Cockpit + GPS Offline México (32 Estados) + Diagnóstico OBD-II
 
+### [⬇️ Descargar APK Directo — `ApexDrive-v2.0.0-CarLauncher-OBD.apk` (7.9 MB)](https://github.com/kevinmadero288-pixel/ApexDrive-CarLauncher-OBD/raw/main/dist/ApexDrive-v2.0.0-CarLauncher-OBD.apk)
+
 Launcher automotriz Android **100% XML Views + Custom Canvas Views + ViewBinding** (cero Jetpack Compose) y plataforma de diagnóstico OBD-II **100% Offline-First**, diseñado para **Head Units automotrices chinas** (`FYT / UIS7862`, `Topway TS10 / TS18`, `Allwinner T3 / T5`, `MTK`, `Rockchip`) con presupuesto estricto de memoria (`≤ 95 MB PSS` en Modo Rendimiento para estéreos de 2 GB RAM).
 
 ## Novedades v2.0 Premium Cockpit
