@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- QA-03: Dimensiones confortables para pantallas automotrices >= 380dp de altura -->
+    <dimen name="hmi_dock_width_land">84dp</dimen>
+    <dimen name="hmi_card_radius">16dp</dimen>
+    <dimen name="hmi_screen_padding">12dp</dimen>
+    <dimen name="hmi_card_padding">14dp</dimen>
+    <dimen name="hmi_card_gap">12dp</dimen>
+    <dimen name="hmi_speed_text_size">52sp</dimen>
+    <dimen name="hmi_metric_text_size">24sp</dimen>
+    <dimen name="hmi_title_text_size">19sp</dimen>
+</resources>

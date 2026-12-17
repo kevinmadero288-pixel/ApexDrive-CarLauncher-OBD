@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Requerido para funcionar como Home Launcher automotriz y listar todas las apps instaladas -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+
+    <!-- GPS Satelital nativo (API 26–35) + Bluetooth BLE API 26–30 -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- Bluetooth Clásico API 26–30 -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+
+    <!-- Bluetooth API 31+ -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+
+    <!-- Socket TCP Wi-Fi ELM327 + Descarga opcional de Mapas Offline México y Portadas de Canciones -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <application
+        android:name=".CarLauncherApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/hmi_app_name"
+        android:largeHeap="false"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ApexDrive.Hmi">
+
+        <!-- Home M2: Launcher Automotriz Principal -->
+        <activity
+            android:name="com.carlauncher.launcher.ui.home.HomeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:excludeFromRecents="true"
+            android:clearTaskOnLaunch="true"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Navegador GPS Fluido de Cabina + Gestor Offline 32 Estados de México -->
+        <activity
+            android:name="com.carlauncher.launcher.ui.gps.GpsNavigatorActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.carlauncher.launcher.ui.gps.MexicoOfflineMapsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- Onboarding M1 -->
+        <activity
+            android:name="com.carlauncher.launcher.ui.onboarding.OnboardingActivity"
+            android:exported="false" />
+
+        <!-- Cajón de Apps + Franja OEM -->
+        <activity
+            android:name="com.carlauncher.launcher.ui.drawer.AppDrawerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- Conexión OBD-II M4 -->
+        <activity
+            android:name="com.carlauncher.launcher.ui.obd.ObdConnectActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- Diagnóstico DTC M5 -->
+        <activity
+            android:name="com.carlauncher.launcher.ui.dtc.DtcScannerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden" />
+
+        <activity
+            android:name="com.carlauncher.launcher.ui.dtc.DtcDetailActivity"
+            android:exported="false" />
+
+        <!-- Optimizador Honesto M3 -->
+        <activity
+            android:name="com.carlauncher.optimizer.ui.OptimizerActivity"
+            android:exported="false" />
+
+        <!-- Servicio OBD en primer plano -->
+        <service
+            android:name=".service.ObdForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- Puente MediaSession para controles multimedia y descarga de carátulas -->
+        <service
+            android:name=".service.CarMediaNotificationListener"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Receptor de encendido ACC / Cold Boot -->
+        <receiver
+            android:name=".receiver.AccBootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta Día (Alto contraste solar) -->
+    <color name="hmi_canvas">#E8EDF3</color>
+    <color name="hmi_dock">#DDE4EE</color>
+    <color name="hmi_card">#F8FAFC</color>
+    <color name="hmi_card_elevated">#FFFFFF</color>
+    <color name="hmi_border">#260F172A</color>
+    <color name="hmi_accent">#0369A1</color>
+    <color name="hmi_accent_surface">#1A0369A1</color>
+    <color name="hmi_accent_on">#FFFFFF</color>
+    <color name="hmi_oem_badge">#92400E</color>
+    <color name="hmi_oem_border">#D97706</color>
+    <color name="hmi_oem_surface">#1AD97706</color>
+    <color name="hmi_text_primary">#0F172A</color>
+    <color name="hmi_text_secondary">#475569</color>
+    <color name="hmi_text_muted">#64748B</color>
+    <color name="hmi_button_pressed">#CBD5E1</color>
+    <color name="hmi_ripple">#330369A1</color>
+
+    <!-- Semáforo alto contraste solar -->
+    <color name="hmi_status_ok">#15803D</color>
+    <color name="hmi_severity_low">#15803D</color>
+    <color name="hmi_severity_medium">#B45309</color>
+    <color name="hmi_severity_high">#C2410C</color>
+    <color name="hmi_severity_critical">#B91C1C</color>
+</resources>

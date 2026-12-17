@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ApexDrive.Hmi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/hmi_accent</item>
+        <item name="colorPrimaryVariant">@color/hmi_accent</item>
+        <item name="colorOnPrimary">@color/hmi_accent_on</item>
+        <item name="colorSecondary">@color/hmi_oem_badge</item>
+        <item name="android:windowBackground">@color/hmi_canvas</item>
+        <item name="android:colorBackground">@color/hmi_canvas</item>
+        <item name="colorSurface">@color/hmi_card</item>
+        <item name="colorOnSurface">@color/hmi_text_primary</item>
+        <item name="android:statusBarColor">@color/hmi_canvas</item>
+        <item name="android:navigationBarColor">@color/hmi_dock</item>
+        <item name="android:textColorPrimary">@color/hmi_text_primary</item>
+        <item name="android:textColorSecondary">@color/hmi_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.ApexDrive.TabularSpeed" parent="TextAppearance.AppCompat.Display2">
+        <item name="android:textSize">@dimen/hmi_speed_text_size</item>
+        <item name="android:textColor">@color/hmi_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TextAppearance.ApexDrive.TabularMetric" parent="TextAppearance.AppCompat.Title">
+        <item name="android:textSize">@dimen/hmi_metric_text_size</item>
+        <item name="android:textColor">@color/hmi_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TextAppearance.ApexDrive.Title" parent="TextAppearance.AppCompat.Title">
+        <item name="android:textSize">@dimen/hmi_title_text_size</item>
+        <item name="android:textColor">@color/hmi_text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ApexDrive.Body" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:textSize">@dimen/hmi_body_text_size</item>
+        <item name="android:textColor">@color/hmi_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.ApexDrive.Caption" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:textSize">@dimen/hmi_caption_text_size</item>
+        <item name="android:textColor">@color/hmi_text_muted</item>
+    </style>
+</resources>

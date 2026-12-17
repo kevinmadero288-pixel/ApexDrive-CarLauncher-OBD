@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootGpsNavigator"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/hmi_canvas">
+
+    <!-- Mapa fluido a pantalla completa -->
+    <org.osmdroid.views.MapView
+        android:id="@+id/fullMapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Barra flotante superior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="@dimen/hmi_screen_padding">
+
+        <ImageButton
+            android:id="@+id/btnNavBack"
+            android:layout_width="@dimen/hmi_touch_min"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:background="@drawable/bg_hmi_card_performance"
+            android:src="@drawable/ic_hmi_back"
+            android:tint="@color/hmi_text_primary"
+            android:contentDescription="@string/hmi_nav_home" />
+
+        <TextView
+            android:id="@+id/btnSearchDestination"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="10dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:background="@drawable/bg_hmi_card_performance"
+            android:text="Buscar ciudad o destino en México (Offline)..."
+            android:textColor="@color/hmi_text_primary"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnOpenMexicoStates"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:background="@drawable/bg_hmi_oem_strip"
+            android:text="Estados México (32)"
+            android:textColor="@color/hmi_oem_badge"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- HUD inferior flotante estilo cabina de lujo -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="@dimen/hmi_screen_padding">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
+            android:background="@drawable/bg_hmi_card_performance">
+
+            <TextView
+                android:id="@+id/tvNavHudSpeed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="-- km/h"
+                android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+
+            <TextView
+                android:id="@+id/tvNavHudMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="GPS Satelital • México"
+                android:textAppearance="@style/TextAppearance.ApexDrive.Caption" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btnCenterMyCar"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:layout_marginEnd="8dp"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:background="@drawable/bg_hmi_card_performance"
+            android:text="Seguir Mi Auto"
+            android:textColor="@color/hmi_accent"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnExternalGpsApp"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:background="@drawable/bg_hmi_accent_button"
+            android:text="Abrir App GPS Externa"
+            android:textColor="@color/hmi_accent_on"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

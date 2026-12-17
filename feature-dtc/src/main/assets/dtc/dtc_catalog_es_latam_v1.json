@@ -1,0 +1,1680 @@
+[
+  {
+    "code": "P0420",
+    "origin": "CATALOG_GENERIC",
+    "system": "Emisiones y Escape",
+    "title_es": "Eficiencia del catalizador por debajo del umbral (Banco 1)",
+    "plain_explanation": "El sensor de oxígeno posterior detecta que el convertidor catalítico ya no almacena oxígeno con la capacidad esperada para limpiar los gases de escape.",
+    "symptoms": [
+      "Luz Check Engine encendida de forma fija",
+      "Desempeño normal en ciudad o ligera pérdida de potencia en subidas si está obstruido",
+      "Rechazo en verificación vehicular de emisiones"
+    ],
+    "probable_causes": [
+      "Fuga en el tubo de escape o empaque antes del segundo sensor de oxígeno",
+      "Sensor de oxígeno trasero (Banco 1 Sensor 2) envejecido o con conector sucio",
+      "Fallas previas de bujías o mezcla rica que saturaron el catalizador",
+      "Uso reiterado de combustible contaminado o aditivos con plomo/silicona",
+      "Convertidor catalítico desgastado internamente"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Puedes conducir normalmente hacia el taller si el motor no pierde potencia ni cascabelea. Evita reemplazar el catalizador sin antes descartar fugas de escape y fallas de encendido.",
+    "first_checks": [
+      "Inspeccionar visualmente si hay hollín o soplido en bridas del escape",
+      "Confirmar que no existan códigos P0300-P0304 o P0171/P0172 activos",
+      "Revisar el arnés del sensor de oxígeno posterior debajo del auto"
+    ],
+    "pre_clear_note": "Al borrar P0420 se reinician los monitores de emisiones; el código suele tardar varios viajes en carretera en volver a evaluarse."
+  },
+  {
+    "code": "P0171",
+    "origin": "CATALOG_GENERIC",
+    "system": "Admisión y Combustible",
+    "title_es": "Mezcla de combustible demasiado pobre (Banco 1)",
+    "plain_explanation": "La computadora detecta exceso de aire o falta de gasolina en el Banco 1 y ya alcanzó el límite de compensación de inyección.",
+    "symptoms": [
+      "Marcha mínima inestable o vibración en semáforos",
+      "Titubeo al acelerar desde baja velocidad",
+      "Mayor temperatura de operación bajo carga"
+    ],
+    "probable_causes": [
+      "Manguera de vacío agrietada, suelta o abrazadera floja después del sensor MAF",
+      "Elemento del sensor MAF sucio con polvo o aceite",
+      "Válvula PCV trabada abierta permitiendo entrada de aire no medido",
+      "Filtro de gasolina obstruido o baja presión en bomba de combustible",
+      "Inyectores sucios o sensor de oxígeno primario desviado"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Evita aceleraciones a fondo o subidas prolongadas con carga pesada, ya que la mezcla pobre eleva la temperatura en cámaras de combustión.",
+    "first_checks": [
+      "Revisar el ducto flexible de admisión entre filtro de aire y cuerpo de aceleración",
+      "Escuchar silbidos de succión en mangueras de vacío con el motor en ralentí",
+      "Inspeccionar limpieza del filtro de aire y conector del sensor MAF"
+    ],
+    "pre_clear_note": "Guarda registro de si falla en ralentí (típico de fuga de vacío) o a altas RPM (típico de falta de presión de gasolina) antes de borrar."
+  },
+  {
+    "code": "P0172",
+    "origin": "CATALOG_GENERIC",
+    "system": "Admisión y Combustible",
+    "title_es": "Mezcla de combustible demasiado rica (Banco 1)",
+    "plain_explanation": "El motor recibe más gasolina de la necesaria en relación con el aire admitido en el Banco 1 y la ECU ya no puede recortar más pulso.",
+    "symptoms": [
+      "Aumento perceptible en el consumo de gasolina",
+      "Olor fuerte a gasolina cruda en el escape al arrancar",
+      "Humo oscuro ocasional y bujías tiznadas de hollín"
+    ],
+    "probable_causes": [
+      "Filtro de aire severamente tapado de tierra",
+      "Válvula de purga EVAP atascada abierta pasando vapores del tanque",
+      "Sensor MAF contaminado o sensor de temperatura ECT marcando motor frío",
+      "Regulador de presión de gasolina con diafragma vencido",
+      "Inyector de gasolina goteando o que no cierra bien"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Conduce trayectos cortos y agenda revisión pronto; el exceso de gasolina sin quemar sobrecalienta y daña el convertidor catalítico.",
+    "first_checks": [
+      "Revisar el estado del filtro de aire del motor",
+      "Verificar si el aceite en la bayoneta huele fuertemente a gasolina",
+      "Comprobar en telemetría OBD que la temperatura de refrigerante sea coherente"
+    ],
+    "pre_clear_note": "No conduzcas largas distancias borrando repetidamente P0172, porque podrías inutilizar el catalizador."
+  },
+  {
+    "code": "P0174",
+    "origin": "CATALOG_GENERIC",
+    "system": "Admisión y Combustible",
+    "title_es": "Mezcla de combustible demasiado pobre (Banco 2)",
+    "plain_explanation": "En motores en V o de dos bancos, el Banco 2 registra exceso de aire no medido o entrega insuficiente de combustible.",
+    "symptoms": [
+      "Ralentí disparejo o tironeos leves al acelerar",
+      "Pérdida de respuesta al adelantar",
+      "Acompañado frecuentemente de P0171 si la causa es común a ambos bancos"
+    ],
+    "probable_causes": [
+      "Fuga de vacío en pleno de admisión o mangueras del Banco 2",
+      "Sensor MAF sucio (especialmente si aparece junto con P0171)",
+      "Empaque del múltiple de admisión reseco en el lado del Banco 2",
+      "Baja presión general en el riel de combustible",
+      "Inyectores obstruidos o sensor de oxígeno primario del Banco 2 lento"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Maneja con acelerador suave y evita remolcar o exigir altas revoluciones hasta corregir la entrada de aire o presión de riel.",
+    "first_checks": [
+      "Verificar si también está presente P0171 (indica falla central como MAF o ducto principal)",
+      "Revisar mangueras de vacío y servofreno conectadas al múltiple",
+      "Inspeccionar abrazaderas del tubo de admisión"
+    ],
+    "pre_clear_note": "Anota si aparece solo P0174 o acompañado de P0171; ese dato ahorra tiempo clave al mecánico."
+  },
+  {
+    "code": "P0300",
+    "origin": "CATALOG_GENERIC",
+    "system": "Encendido y Combustión",
+    "title_es": "Falla de encendido aleatoria en múltiples cilindros",
+    "plain_explanation": "Dos o más cilindros están perdiendo chispas o combustiones de manera irregular, enviando mezcla sin quemar hacia el escape.",
+    "symptoms": [
+      "Temblor notorio del motor y jaloneos al acelerar",
+      "Luz Check Engine fija o parpadeando bajo carga",
+      "Pérdida clara de fuerza en pendientes"
+    ],
+    "probable_causes": [
+      "Bujías desgastadas, con calibración vencida o cables de bujía dañados",
+      "Gasolina contaminada con agua o de muy baja calidad",
+      "Fuga importante de vacío en admisión o válvula EGR abierta en ralentí",
+      "Baja presión de la bomba de combustible o filtro tapado",
+      "Bobina paquete compartida defectuosa o baja compresión mecánica"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Si la luz Check Engine PARPADEA, suelta el acelerador y detente en un sitio seguro: la gasolina cruda está fundiendo el catalizador. Si está fija, conduce suave directo a revisión.",
+    "first_checks": [
+      "Comprobar que capuchones de bobinas y cables estén bien asentados",
+      "Recordar si la falla inició justo después de cargar combustible",
+      "Verificar ausencia de mangueras de vacío desconectadas"
+    ],
+    "pre_clear_note": "Borrar P0300 no corrige el tironeo físico; evita exigir el motor mientras exista vibración."
+  },
+  {
+    "code": "P0301",
+    "origin": "CATALOG_GENERIC",
+    "system": "Encendido y Combustión",
+    "title_es": "Falla de encendido detectada en el cilindro 1",
+    "plain_explanation": "El cigüeñal pierde aceleración justo en el tiempo de explosión del cilindro número 1.",
+    "symptoms": [
+      "Vibración constante en ralentí y sonido disparejo en el escape",
+      "Jaloneo al pisar el acelerador en marchas largas",
+      "Olor a combustible sin quemar"
+    ],
+    "probable_causes": [
+      "Bujía del cilindro 1 desgastada, carbonizada o con porcelana fisurada",
+      "Bobina individual o cable de alta tensión del cilindro 1 con fuga de chispa",
+      "Conector eléctrico de bobina o inyector 1 flojo o con seguro roto",
+      "Inyector de gasolina del cilindro 1 obstruido",
+      "Pérdida de compresión o asiento de válvula en cilindro 1"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Evita conducir a altas revoluciones. Si la luz Check Engine parpadea, detén la marcha en un sitio seguro para proteger el catalizador.",
+    "first_checks": [
+      "Revisar que el arnés eléctrico de la bobina e inyector 1 esté firme y sin aceite",
+      "Verificar si hay rastros de aceite dentro del pozo de bujía del cilindro 1",
+      "En taller, intercambiar bobina 1 con cilindro 2 para ver si el código migra a P0302"
+    ],
+    "pre_clear_note": "Si el mecánico intercambia bobinas para diagnosticar, entonces sí es útil borrar P0301 y re-escanear."
+  },
+  {
+    "code": "P0302",
+    "origin": "CATALOG_GENERIC",
+    "system": "Encendido y Combustión",
+    "title_es": "Falla de encendido detectada en el cilindro 2",
+    "plain_explanation": "El cilindro número 2 presenta combustión incompleta o ausencia de chispa detectada por variación angular del cigüeñal.",
+    "symptoms": [
+      "Motor áspero y vibración transmitida a la cabina",
+      "Falta de potencia al incorporarse a vías rápidas",
+      "Consumo elevado de combustible"
+    ],
+    "probable_causes": [
+      "Bujía del cilindro 2 desgastada o mojada de aceite",
+      "Bobina de encendido o capuchón aislante del cilindro 2 perforado",
+      "Falso contacto en el conector eléctrico de bobina o inyector 2",
+      "Inyector del cilindro 2 sucio o trabado",
+      "Baja compresión mecánica en el cilindro 2"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Reduce la carga sobre el acelerador. Si el testigo Check Engine parpadea, estaciona en lugar seguro y apaga el motor.",
+    "first_checks": [
+      "Inspeccionar visualmente el conector y capuchón de la bobina del cilindro 2",
+      "Comprobar si hay fuga de aceite de tapa de punterías hacia la bujía 2",
+      "Confirmar cuándo fue el último cambio de bujías"
+    ],
+    "pre_clear_note": "Conserva este código para que el técnico identifique de inmediato que la falla está aislada en el cilindro 2."
+  },
+  {
+    "code": "P0303",
+    "origin": "CATALOG_GENERIC",
+    "system": "Encendido y Combustión",
+    "title_es": "Falla de encendido detectada en el cilindro 3",
+    "plain_explanation": "La computadora registra pérdida reiterada de combustión específicamente en el cilindro número 3.",
+    "symptoms": [
+      "Sacudidas del motor en alto total con transmisión en Drive",
+      "Respuesta lenta y tironeos al acelerar",
+      "Luz Check Engine fija o intermitente"
+    ],
+    "probable_causes": [
+      "Bujía del cilindro 3 fuera de calibración o desgastada",
+      "Bobina de encendido o cable del cilindro 3 defectuoso",
+      "Terminal sulfatada o cable quebrado en el arnés del cilindro 3",
+      "Inyector del cilindro 3 tapado",
+      "Desgaste en válvulas o anillos del cilindro 3"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Conduce únicamente lo indispensable a baja carga hacia revisión; si la luz Check Engine parpadea, detén el vehículo con seguridad.",
+    "first_checks": [
+      "Verificar ajuste del conector de bobina e inyector del cilindro 3",
+      "Revisar si el cableado cercano al cilindro 3 roza con partes metálicas calientes",
+      "Solicitar prueba cruzada de bobina en taller antes de comprar refacciones"
+    ],
+    "pre_clear_note": "No borres P0303 antes de llegar al taller si la falla ocurre solo en frío, o será más difícil reproducirla."
+  },
+  {
+    "code": "P0304",
+    "origin": "CATALOG_GENERIC",
+    "system": "Encendido y Combustión",
+    "title_es": "Falla de encendido detectada en el cilindro 4",
+    "plain_explanation": "El cilindro número 4 no aporta par motor de forma consistente debido a falta de chispa, gasolina o compresión.",
+    "symptoms": [
+      "Vibración marcada del motor al ralentí",
+      "Jaloneo en subidas o al encender el aire acondicionado",
+      "Olor intenso en gases de escape"
+    ],
+    "probable_causes": [
+      "Bujía del cilindro 4 vencida o contaminada",
+      "Bobina individual o cable de bujía del cilindro 4 en corto",
+      "Conector flojo en bobina o inyector 4",
+      "Inyector 4 con pulverización deficiente",
+      "Fuga en empaque de admisión junto al puerto 4 o baja compresión"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Evita forzar el motor. Si el testigo Check Engine comienza a parpadear, oríllate con precaución para evitar daño severo al catalizador.",
+    "first_checks": [
+      "Revisar firmeza del conector eléctrico en la bobina 4",
+      "Inspeccionar si penetra humedad o aceite al alojamiento de la bujía 4",
+      "Verificar estado general del juego completo de bujías"
+    ],
+    "pre_clear_note": "Mantén el registro del cilindro 4 antes de reiniciar códigos, especialmente si el tironeo es intermitente."
+  },
+  {
+    "code": "P0455",
+    "origin": "CATALOG_GENERIC",
+    "system": "Control Evaporativo (EVAP)",
+    "title_es": "Fuga grande en el sistema de emisiones evaporativas (EVAP)",
+    "plain_explanation": "El sistema que retiene los vapores de gasolina del tanque no logra mantener presión o vacío, indicando una abertura importante.",
+    "symptoms": [
+      "Luz Check Engine encendida sin cambios en el manejo",
+      "Ligero olor a vapor de gasolina cerca del tapón de carga"
+    ],
+    "probable_causes": [
+      "Tapón de gasolina mal cerrado, sin hacer clic o olvidado tras cargar combustible",
+      "Liga de goma del tapón de gasolina reseca o agrietada",
+      "Manguera de vapores EVAP desconectada o rota cerca del cánister",
+      "Válvula de purga o válvula de ventilación del cánister trabada",
+      "Cánister de carbón activado fisurado por golpes debajo del chasis"
+    ],
+    "severity": "LOW",
+    "driving_advice": "Es seguro conducir normalmente; esta falla no afecta frenos, dirección ni potencia del motor.",
+    "first_checks": [
+      "Con el auto detenido y apagado, retirar el tapón de gasolina, limpiar su goma y cerrarlo firme hasta escuchar los clics",
+      "Inspeccionar si el sello de goma del tapón tiene grietas",
+      "Verificar que no haya olor fuerte o goteo líquido debajo del tanque"
+    ],
+    "pre_clear_note": "Si el tapón estaba flojo, ajústalo bien: tras borrarlo o completar varios recorridos, el código no debería volver."
+  },
+  {
+    "code": "P0442",
+    "origin": "CATALOG_GENERIC",
+    "system": "Control Evaporativo (EVAP)",
+    "title_es": "Fuga pequeña en el sistema evaporativo (EVAP)",
+    "plain_explanation": "El tanque y sus líneas de vapor presentan una microfuga equivalente a un orificio de ~1 mm durante la autoprueba de hermeticidad.",
+    "symptoms": [
+      "Únicamente luz Check Engine encendida",
+      "Conducción y consumo prácticamente sin cambios"
+    ],
+    "probable_causes": [
+      "Empaque del tapón de gasolina desgastado que ya no sella al 100%",
+      "Manguera delgada del circuito EVAP porosa o con abrazadera cedida",
+      "Válvula solenoide de purga con cierre imperfecto por suciedad",
+      "Sello superior de la bomba de gasolina o cuello de llenado oxidado"
+    ],
+    "severity": "LOW",
+    "driving_advice": "Puedes circular con total normalidad y programar revisión con calma.",
+    "first_checks": [
+      "Revisar limpieza y elasticidad de la junta del tapón de gasolina",
+      "Reapretar correctamente el tapón de combustible",
+      "En taller, solicitar prueba con máquina de humo EVAP en vez de cambiar piezas al azar"
+    ],
+    "pre_clear_note": "La prueba automática EVAP solo corre con cierto nivel de tanque (usualmente entre 1/4 y 3/4), por lo que tarda días en reconfirmarse."
+  },
+  {
+    "code": "P0440",
+    "origin": "CATALOG_GENERIC",
+    "system": "Control Evaporativo (EVAP)",
+    "title_es": "Falla general en el sistema de control evaporativo (EVAP)",
+    "plain_explanation": "La computadora no observó el cambio de vacío esperado al abrir la purga de vapores del tanque de combustible.",
+    "symptoms": [
+      "Luz Check Engine encendida en tablero",
+      "Ocasionalmente ligero olor a combustible cerca de la rueda trasera"
+    ],
+    "probable_causes": [
+      "Tapón de gasolina flojo o de reemplazo genérico que no sella",
+      "Manguera de vacío entre cuerpo de aceleración y válvula de purga desconectada",
+      "Válvula de purga EVAP atascada cerrada o abierta",
+      "Válvula de ventilación del cánister obstruida con tierra"
+    ],
+    "severity": "LOW",
+    "driving_advice": "No representa riesgo inmediato para conducir; revisa primero el tapón de combustible en tu próxima parada.",
+    "first_checks": [
+      "Confirmar cierre firme del tapón de gasolina",
+      "Revisar mangueras conectadas a la válvula de purga en el compartimento del motor",
+      "Evitar sobrellenar el tanque después de que dispara la pistola de la gasolinera"
+    ],
+    "pre_clear_note": "Sobrellenar el tanque inunda el cánister de gasolina líquida y provoca que P0440 reaparezca."
+  },
+  {
+    "code": "P0128",
+    "origin": "CATALOG_GENERIC",
+    "system": "Enfriamiento del Motor",
+    "title_es": "Temperatura del motor por debajo del rango del termostato",
+    "plain_explanation": "El motor tarda demasiado tiempo en alcanzar su temperatura óptima de trabajo (~85-95 °C) tras arrancar.",
+    "symptoms": [
+      "Aguja de temperatura sube muy lento o baja al salir a carretera",
+      "Calefacción de cabina tibia o deficiente",
+      "Ligero incremento en el consumo de gasolina"
+    ],
+    "probable_causes": [
+      "Termostato trabado abierto o con sello interno roto",
+      "Nivel bajo de anticongelante que impide lectura consistente",
+      "Motoventilador del radiador encendido permanentemente por relevador pegado",
+      "Sensor de temperatura de refrigerante (ECT) descalibrado"
+    ],
+    "severity": "LOW",
+    "driving_advice": "Es seguro conducir, pero conviene repararlo pronto porque trabajar frío aumenta el desgaste interno y el gasto de combustible.",
+    "first_checks": [
+      "Con el motor TOTALMENTE FRÍO, verificar el nivel en el depósito de recuperación de anticongelante",
+      "Observar en la tarjeta OBD de ApexDrive si la temperatura se estanca debajo de 75 °C en carretera",
+      "Escuchar si el ventilador del radiador arranca a máxima velocidad desde que el motor está frío"
+    ],
+    "pre_clear_note": "No retires ningún tapón del sistema de enfriamiento si el motor estuvo encendido recientemente."
+  },
+  {
+    "code": "P0217",
+    "origin": "CATALOG_GENERIC",
+    "system": "Enfriamiento del Motor",
+    "title_es": "Sobrecalentamiento crítico del refrigerante del motor",
+    "plain_explanation": "El sensor de temperatura reportó que el motor superó el umbral seguro de operación térmica.",
+    "symptoms": [
+      "Testigo rojo de temperatura o aguja en zona roja",
+      "Recorte automático de potencia por protección de la ECU",
+      "Posible vapor u olor dulce a anticongelante caliente"
+    ],
+    "probable_causes": [
+      "Nivel insuficiente de anticongelante por fuga en manguera, abrazadera o radiador",
+      "Motoventilador eléctrico que no enciende (fusible, relevador o motor quemado)",
+      "Termostato pegado en posición cerrada",
+      "Tapón de radiador o depósito que ya no retiene presión",
+      "Bomba de agua dañada o empaque de cabeza afectado"
+    ],
+    "severity": "CRITICAL",
+    "driving_advice": "DETENTE DE INMEDIATO en un lugar seguro y apaga el motor. Conducir sobrecalentado puede torcer la cabeza del motor en pocos minutos.",
+    "first_checks": [
+      "NUNCA abras el tapón del radiador ni del depósito mientras esté caliente (riesgo grave de quemaduras por vapor a presión)",
+      "Espera al menos 45-60 minutos con el motor apagado antes de revisar visualmente si hay charcos o mangueras rotas",
+      "Si la temperatura rebasa 108 °C al encender, solicita grúa hacia el taller"
+    ],
+    "pre_clear_note": "Jamás borres P0217 para seguir circulando si la temperatura real sigue alta."
+  },
+  {
+    "code": "P0135",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sensores de Oxígeno",
+    "title_es": "Falla en calefactor del sensor de oxígeno 1 (Banco 1)",
+    "plain_explanation": "La resistencia interna que calienta rápidamente el sensor de oxígeno primario al arrancar en frío consume corriente anormal o está abierta.",
+    "symptoms": [
+      "Luz Check Engine encendida pocos segundos después de arrancar",
+      "Ligero aumento de consumo durante los primeros minutos en frío"
+    ],
+    "probable_causes": [
+      "Fusible del circuito de calefactores O2 fundido",
+      "Conector del sensor O2 primario desconectado, mojado o con cables quemados contra el escape",
+      "Resistencia calefactora interna del sensor O2 Banco 1 Sensor 1 abierta",
+      "Falta de tierra o voltaje en el arnés hacia la ECU"
+    ],
+    "severity": "LOW",
+    "driving_advice": "Puedes conducir sin riesgo inmediato; una vez que el escape calienta el sensor en pocos minutos, el motor opera con normalidad.",
+    "first_checks": [
+      "Revisar en la caja de fusibles el fusible marcado como O2 / HEGO / EFI Heater",
+      "Inspeccionar visualmente si el cable del sensor O2 delantero tocó el múltiple de escape caliente",
+      "Medir continuidad del calefactor en taller antes de comprar el sensor"
+    ],
+    "pre_clear_note": "Si la resistencia del calefactor está abierta, P0135 reaparecerá casi de inmediato en el siguiente arranque."
+  },
+  {
+    "code": "P0141",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sensores de Oxígeno",
+    "title_es": "Falla en calefactor del sensor de oxígeno 2 (Banco 1)",
+    "plain_explanation": "El circuito calefactor del sensor de oxígeno ubicado después del catalizador presenta circuito abierto, corto o consumo fuera de rango.",
+    "symptoms": [
+      "Luz Check Engine encendida sin alteración en la potencia ni en el ralentí",
+      "Monitores de verificación de emisiones incompletos"
+    ],
+    "probable_causes": [
+      "Cableado del sensor trasero enganchado o dañado por piedras/topes debajo del chasis",
+      "Fusible compartido de sensores de oxígeno quemado",
+      "Conector inferior sulfatado por agua de charcos",
+      "Elemento calefactor interno del sensor Banco 1 Sensor 2 agotado"
+    ],
+    "severity": "LOW",
+    "driving_advice": "Conducción totalmente segura; este sensor solo supervisa al catalizador y no altera la mezcla principal.",
+    "first_checks": [
+      "Mirar debajo del auto (con freno de mano puesto en piso plano) si cuelga algún cable cerca del catalizador",
+      "Verificar fusibles de gestión de motor",
+      "Limpiar el conector eléctrico del sensor trasero en revisión preventiva"
+    ],
+    "pre_clear_note": "Si tienes verificación vehicular próxima, repara el circuito antes de borrar porque el monitor O2 no cerrará."
+  },
+  {
+    "code": "P0101",
+    "origin": "CATALOG_GENERIC",
+    "system": "Admisión y Sensores",
+    "title_es": "Rango o desempeño incorrecto del sensor de flujo MAF",
+    "plain_explanation": "La cantidad de aire medida por el sensor MAF no coincide con lo calculado por apertura de mariposa y revoluciones del motor.",
+    "symptoms": [
+      "Jaloneos o vacío al pisar el acelerador",
+      "Ralentí inestable o apagones ocasionales al frenar",
+      "Aumento de consumo y humo oscuro ocasional"
+    ],
+    "probable_causes": [
+      "Filamento del sensor MAF sucio con polvo fino o aceite de filtro",
+      "Fuga de aire en el tubo corrugado o abrazadera floja entre MAF y cuerpo de aceleración",
+      "Filtro de aire mal colocado o colapsado",
+      "Conector eléctrico del MAF con pines flojos",
+      "Sensor MAF dañado"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Puedes desplazarte con suavidad; evita adelantamientos apurados por si el motor titubea al acelerar.",
+    "first_checks": [
+      "Revisar que la tapa del portafiltro de aire y las abrazaderas del ducto estén bien cerradas",
+      "Limpiar el sensor únicamente con aerosol dieléctrico específico para sensores MAF (jamás tocar el filamento ni usar limpiador de carburador)",
+      "Verificar el sello del conector eléctrico del MAF"
+    ],
+    "pre_clear_note": "Tras limpiar el MAF o corregir una abrazadera suelta, borra el código para que la ECU reajuste sus tablas de aire."
+  },
+  {
+    "code": "P0113",
+    "origin": "CATALOG_GENERIC",
+    "system": "Admisión y Sensores",
+    "title_es": "Señal alta en sensor de temperatura de aire admisión (IAT)",
+    "plain_explanation": "La ECU lee un voltaje cercano a 5V en el sensor IAT (equivalente a -40 °C), señal típica de sensor desconectado o cable abierto.",
+    "symptoms": [
+      "Arranque en frío ligeramente rico o acelerado",
+      "Consumo un poco mayor al habitual",
+      "Muy común cuando alguien desconectó el MAF/IAT para cambiar el filtro de aire"
+    ],
+    "probable_causes": [
+      "Conector del sensor IAT o MAF dejado desconectado tras servicio al filtro de aire",
+      "Cable trozado justo en la base del enchufe del sensor IAT",
+      "Terminales abiertas o sulfatadas en el arnés",
+      "Termistor interno del sensor IAT abierto"
+    ],
+    "severity": "LOW",
+    "driving_advice": "Es seguro conducir; la ECU sustituye el dato por un valor fijo de respaldo.",
+    "first_checks": [
+      "Abrir el cofre con motor apagado y verificar que el enchufe en la caja del filtro de aire / tubo de admisión esté bien conectado hasta hacer clic",
+      "Revisar que ningún cable del enchufe esté arrancado",
+      "Si estaba suelto, reconectar con ignición apagada"
+    ],
+    "pre_clear_note": "Si el sensor solo había quedado desconectado tras cambiar el filtro de aire, reconéctalo y borra P0113."
+  },
+  {
+    "code": "P0335",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sincronización y Encendido",
+    "title_es": "Falla en el circuito del sensor de posición de cigüeñal",
+    "plain_explanation": "La computadora perdió o recibió pulsos erráticos del sensor CKP, encargado de informar giro y punto muerto de los pistones.",
+    "symptoms": [
+      "Dificultad severa para arrancar o motor que da marcha sin encender",
+      "Apagón repentino del motor en caliente o al pasar un bache",
+      "Tacómetro (RPM) cae a cero durante la falla"
+    ],
+    "probable_causes": [
+      "Conector del sensor CKP contaminado con aceite o flojo en la parte baja del bloque",
+      "Cable del sensor CKP quemado o pelado por vibración",
+      "Sensor CKP con bobinado interno que se abre al calentarse",
+      "Viruta metálica pegada en la punta magnética del sensor",
+      "Rueda fónica dentada dañada o batería/marcha con caída extrema de voltaje"
+    ],
+    "severity": "CRITICAL",
+    "driving_advice": "Evita vías rápidas o cruces peligrosos: un sensor CKP fallando puede apagar el motor súbitamente en pleno movimiento, endureciendo freno y dirección.",
+    "first_checks": [
+      "Inspeccionar el conector y cableado del sensor CKP cerca de la polea del cigüeñal o campana de transmisión",
+      "Limpiar fugas de aceite que escurran sobre el sensor",
+      "Priorizar reemplazo por sensor de calidad OEM (los genéricos baratos suelen fallar en caliente)"
+    ],
+    "pre_clear_note": "No confíes en que la falla desapareció solo por borrar P0335; suele fallar de nuevo cuando el motor vuelve a calentarse."
+  },
+  {
+    "code": "P0340",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sincronización y Encendido",
+    "title_es": "Falla en circuito del sensor de árbol de levas (Banco 1)",
+    "plain_explanation": "La ECU no recibe señal válida del sensor CMP que identifica la fase exacta de válvulas del Banco 1.",
+    "symptoms": [
+      "Tarda varios segundos más de lo normal en encender al dar marcha",
+      "Respuesta perezosa del acelerador y mayor consumo",
+      "En algunos modelos impide el re-arranque hasta enfriar"
+    ],
+    "probable_causes": [
+      "Enchufe del sensor CMP en la tapa superior del motor flojo o lleno de aceite",
+      "Cableado quebradizo por calor en la parte alta del motor",
+      "Sensor de posición de árbol de levas (CMP) averiado",
+      "Batería débil que provoca giro lento al arrancar",
+      "Banda o cadena de distribución estirada / fuera de tiempo"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Trasládate directo a revisión evitando apagar el motor en lugares comprometidos, ya que podría costarle volver a arrancar.",
+    "first_checks": [
+      "Verificar el conector del sensor CMP en la cabeza/culata del motor",
+      "Revisar que el nivel de aceite del motor sea el correcto (crucial en motores con engranes VVT)",
+      "Comprobar estado de carga de la batería"
+    ],
+    "pre_clear_note": "Conserva el código para que el técnico verifique con osciloscopio si es el sensor eléctrico o desfase de distribución."
+  },
+  {
+    "code": "P0505",
+    "origin": "CATALOG_GENERIC",
+    "system": "Admisión y Ralentí",
+    "title_es": "Falla en el sistema de control de marcha mínima (ralentí)",
+    "plain_explanation": "Las revoluciones en reposo no coinciden con el objetivo programado por la ECU (demasiado altas, bajas o fluctuantes).",
+    "symptoms": [
+      "Motor se apaga al llegar a un tope o semáforo",
+      "Revoluciones suben y bajan solas en Neutral o Parking",
+      "Caída brusca de RPM al encender el aire acondicionado"
+    ],
+    "probable_causes": [
+      "Carbón acumulado en el cuerpo de aceleración o válvula IAC",
+      "Manguera de vacío desconectada o rota generando entrada extra de aire",
+      "Conector eléctrico de la válvula IAC o cuerpo electrónico flojo",
+      "Válvula IAC trabada mecánicamente",
+      "Cuerpo de aceleración electrónico que requiere recalibración tras limpieza"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Conduce con precaución al frenar en tráfico denso, pues el motor podría apagarse al soltar el acelerador.",
+    "first_checks": [
+      "Revisar mangueras de vacío alrededor del pleno de admisión",
+      "Consultar si recientemente limpiaron el cuerpo de aceleración o cambiaron batería sin recalibrar ralentí",
+      "En cuerpos electrónicos motorizados, nunca empujar la mariposa con los dedos sin procedimiento adecuado"
+    ],
+    "pre_clear_note": "En muchos vehículos, limpiar el cuerpo de aceleración requiere aprendizaje de ralentí además de borrar P0505."
+  },
+  {
+    "code": "P0562",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sistema Eléctrico y Carga",
+    "title_es": "Voltaje bajo en el sistema eléctrico del vehículo",
+    "plain_explanation": "La alimentación principal recibida por la computadora del motor cayó por debajo del umbral mínimo operativo (~10.5V - 11.5V).",
+    "symptoms": [
+      "Luces tenues, parpadeo en pantalla del estéreo o arranque lento",
+      "Testigo de batería en el tablero o aparición simultánea de códigos fantasma",
+      "Dirección electroasistida pesada"
+    ],
+    "probable_causes": [
+      "Bornes de batería flojos o cubiertos de sarro blanco/verdoso",
+      "Batería descargada por dejar accesorios encendidos o al final de su vida útil",
+      "Banda de accesorios floja o patinando sobre la polea del alternador",
+      "Cable principal de tierra al chasis/motor oxidado",
+      "Alternador o regulador de voltaje que dejó de cargar"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Observa el voltaje en vivo en ApexDrive: si con el motor encendido marca menos de 12.6V, el alternador NO está cargando y el auto se detendrá pronto; apaga aire/luces innecesarias y dirígete a un lugar seguro.",
+    "first_checks": [
+      "Revisar en la tarjeta OBD de ApexDrive si el voltaje con motor en marcha está entre 13.5V y 14.5V",
+      "Con motor apagado, verificar firmeza y limpieza de las terminales (+) y (-) de la batería",
+      "Inspeccionar visualmente que la banda del alternador esté en su sitio"
+    ],
+    "pre_clear_note": "Si P0562 ocurrió solo porque se descargó la batería y ya fue recargada o cambiada, puedes borrarlo y verificar que el voltaje se mantenga >13.5V."
+  },
+  {
+    "code": "P0700",
+    "origin": "CATALOG_GENERIC",
+    "system": "Transmisión Automática",
+    "title_es": "Solicitud de falla registrada en módulo de transmisión",
+    "plain_explanation": "P0700 es un código informativo: el módulo de la caja automática (TCM) pidió a la ECU del motor encender Check Engine porque guardó una falla propia.",
+    "symptoms": [
+      "Golpe brusco al meter Drive o Reversa",
+      "Transmisión retenida en 2da o 3ra velocidad (modo protección)",
+      "Patina o tarda en realizar los cambios"
+    ],
+    "probable_causes": [
+      "Nivel bajo o aceite ATF degradado en la transmisión automática",
+      "Conector externo del arnés de transmisión húmedo o con aceite",
+      "Interruptor de rango (TR / inhibidor de palanca) desajustado",
+      "Sensor de velocidad de entrada/salida de la caja con falla",
+      "Solenoide del cuerpo de válvulas o desgaste interno hidráulico"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Conduce suave sin forzar rebajes bruscos y lleva el auto a diagnóstico de transmisión; seguir exigiendo una caja que patina quema los discos internos rápidamente.",
+    "first_checks": [
+      "Ver si aparecen otros códigos P07xx junto a P0700 en el escaneo",
+      "Revisar si hay manchas rojizas/oscuras de fluido ATF en el piso donde estacionas",
+      "Si tu auto cuenta con bayoneta de transmisión, revisar nivel según procedimiento del fabricante"
+    ],
+    "pre_clear_note": "P0700 por sí solo no dice qué pieza de la caja falló; un taller con escáner multimódulo debe leer la memoria interna del TCM antes de borrar."
+  },
+  {
+    "code": "C0035",
+    "origin": "CATALOG_GENERIC",
+    "system": "Chasis y Frenos ABS",
+    "title_es": "Falla en circuito de velocidad de rueda delantera izq. ABS",
+    "plain_explanation": "El módulo ABS no recibe señal coherente del sensor que mide el giro de la rueda delantera del lado del conductor.",
+    "symptoms": [
+      "Testigos de ABS y control de tracción/estabilidad encendidos",
+      "El freno hidráulico convencional sigue funcionando, pero sin antibloqueo ABS en frenada de pánico"
+    ],
+    "probable_causes": [
+      "Lodo, grasa o rebaba metálica acumulada en la punta del sensor de rueda delantera izquierda",
+      "Cable del sensor ABS delantero izquierdo roto por roce con la llanta o tras trabajo de suspensión/balatas",
+      "Conector en la salpicadera interior desconectado o con agua",
+      "Sensor ABS delantero izquierdo dañado",
+      "Anillo magnético del balero/maza deteriorado o montado al revés"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Aumenta tu distancia de frenado, especialmente en pavimento mojado: los frenos normales operan, pero las ruedas pueden bloquearse si pisas a fondo.",
+    "first_checks": [
+      "Girar el volante y mirar detrás de la rueda delantera izquierda (con auto detenido y asegurado) si el cable del sensor está suelto o cortado",
+      "Recordar si inició justo después de cambiar balatas, amortiguador o balero delantero izquierdo",
+      "Limpiar conector y punta del sensor en taller"
+    ],
+    "pre_clear_note": "Muchos módulos ABS requieren escáner de chasis específico o recorrer algunos metros a >20 km/h tras reparar el sensor para apagar su testigo."
+  },
+  {
+    "code": "U0100",
+    "origin": "CATALOG_GENERIC",
+    "system": "Red de Comunicación CAN",
+    "title_es": "Pérdida de comunicación CAN con módulo de motor (ECM/PCM)",
+    "plain_explanation": "Otro módulo del auto (transmisión, ABS o tablero) dejó de recibir mensajes del computador principal del motor a través del bus CAN.",
+    "symptoms": [
+      "Varios testigos encendidos a la vez o agujas del tablero que caen momentáneamente",
+      "Transmisión entra en modo de emergencia o el motor no da arranque",
+      "En ocasiones ocurre de forma fugaz durante un bajón de batería"
+    ],
+    "probable_causes": [
+      "Caída brusca de voltaje de batería al dar marcha o bornes flojos",
+      "Fusible o relevador principal de alimentación del ECM sulfatado o flojo",
+      "Accesorios aftermarket mal conectados a las líneas CAN (alarmas, GPS, interfaces CANBUS mal cableadas)",
+      "Tierra de chasis o conector del ECM con humedad/corrosión",
+      "Falla interna del módulo ECM/PCM o corte en par trenzado CAN"
+    ],
+    "severity": "CRITICAL",
+    "driving_advice": "Si el auto camina normal y hubo cambio/descarga reciente de batería, pudo ser un evento pasajero; si presenta apagones o múltiples alertas activas, evita circular y solicita diagnóstico eléctrico.",
+    "first_checks": [
+      "Comprobar apriete de terminales de batería y voltaje de carga (>13.5V en marcha)",
+      "Verificar que el adaptador OBD-II o decodificador CANBUS del estéreo no introduzca interferencia al bus",
+      "Revisar sequedad y firmeza de fusibles principales en el cofre"
+    ],
+    "pre_clear_note": "Anota todos los códigos acompañantes antes de borrar U0100 para distinguir un simple bajón de voltaje de una falla real de red CAN."
+  },
+  {
+    "code": "P0011",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sincronización VVT",
+    "title_es": "Tiempo de árbol de levas admisión sobre-avanzado (Banco 1)",
+    "plain_explanation": "El engrane variable VVT del árbol de levas de admisión no regresó a la posición solicitada por la ECU.",
+    "symptoms": [
+      "Ralentí inestable o ruido de cadena en frío",
+      "Pérdida de respuesta a medias revoluciones"
+    ],
+    "probable_causes": [
+      "Nivel de aceite bajo o aceite muy degradado/espeso",
+      "Solenoide VVT obstruido con lodo de aceite",
+      "Filtro malla VVT tapado",
+      "Cadena de distribución estirada o engrane VVT desgastado"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Revisa de inmediato el nivel de aceite; conducir con poco aceite daña el sistema VVT y el motor.",
+    "first_checks": [
+      "Con motor apagado en plano, revisar bayoneta de aceite",
+      "Confirmar cuándo se hizo el último cambio de aceite con viscosidad correcta"
+    ],
+    "pre_clear_note": "Cambiar aceite sucio y limpiar el solenoide VVT suele resolver P0011 antes de borrar."
+  },
+  {
+    "code": "P0014",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sincronización VVT",
+    "title_es": "Tiempo de árbol de levas escape sobre-avanzado (Banco 1)",
+    "plain_explanation": "El variador VVT del árbol de escape permanece adelantado respecto al mapa objetivo del motor.",
+    "symptoms": [
+      "Tironeos leves al desacelerar",
+      "Aumento de consumo de gasolina"
+    ],
+    "probable_causes": [
+      "Aceite de motor viejo o nivel bajo",
+      "Válvula solenoide VVT de escape sucia o trabada",
+      "Conector del solenoide VVT sulfatado",
+      "Actuador mecánico VVT desgastado"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Conduce suave hacia taller y verifica primero nivel y limpieza del aceite del motor.",
+    "first_checks": [
+      "Revisar nivel y estado del aceite en la bayoneta",
+      "Inspeccionar conector eléctrico del solenoide VVT de escape"
+    ],
+    "pre_clear_note": "Si el aceite estaba bajo o vencido, realiza servicio de lubricación antes de borrar P0014."
+  },
+  {
+    "code": "P0016",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sincronización y Distribución",
+    "title_es": "Desfase entre posición de cigüeñal y árbol de levas (B1)",
+    "plain_explanation": "Las señales de los sensores CKP y CMP no coinciden con la sincronización mecánica esperada del motor.",
+    "symptoms": [
+      "Dificultad para arrancar o pérdida notable de potencia",
+      "Posible ruido metálico en tapa de distribución"
+    ],
+    "probable_causes": [
+      "Solenoide VVT atascado por aceite degradado",
+      "Sensor CKP o CMP con señal errática",
+      "Cadena o banda de distribución estirada o brincada un diente",
+      "Tensor hidráulico de distribución vencido"
+    ],
+    "severity": "CRITICAL",
+    "driving_advice": "Evita exigir el motor o circular lejos: si la banda/cadena brinca más dientes puede doblar válvulas.",
+    "first_checks": [
+      "Revisar nivel de aceite del motor",
+      "Solicitar verificación urgente de tiempo de distribución en taller"
+    ],
+    "pre_clear_note": "No borres P0016 sin revisar la distribución física del motor."
+  },
+  {
+    "code": "P0087",
+    "origin": "CATALOG_GENERIC",
+    "system": "Inyección y Combustible",
+    "title_es": "Presión demasiado baja en el riel de combustible",
+    "plain_explanation": "El sensor del riel detecta que la bomba no alcanza la presión requerida para inyectar combustible.",
+    "symptoms": [
+      "Jaloneos fuertes al acelerar o subir pendientes",
+      "Motor tarda en arrancar o entra en modo protección"
+    ],
+    "probable_causes": [
+      "Filtro de gasolina obstruido",
+      "Bomba eléctrica del tanque con baja presión",
+      "Sensor de presión de riel (FRP) descalibrado",
+      "Bomba de alta presión (en motores GDI) desgastada"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Evita rebasar en carretera porque el motor puede perder fuerza de golpe al exigir acelerador.",
+    "first_checks": [
+      "Escuchar si la bomba del tanque zumba 2 segundos al abrir ignición",
+      "Verificar historial de cambio del filtro de gasolina"
+    ],
+    "pre_clear_note": "Conserva P0087 para que el taller mida la presión real con manómetro o escáner en vivo."
+  },
+  {
+    "code": "P0106",
+    "origin": "CATALOG_GENERIC",
+    "system": "Admisión y Sensores",
+    "title_es": "Rango o desempeño fuera de límite en sensor de presión MAP",
+    "plain_explanation": "La presión absoluta del múltiple de admisión no guarda coherencia con la apertura del acelerador y RPM.",
+    "symptoms": [
+      "Ralentí oscilante y humo oscuro ocasional",
+      "Falta de fuerza al pisar el acelerador"
+    ],
+    "probable_causes": [
+      "Manguera de vacío del sensor MAP agrietada o suelta",
+      "Orificio del sensor MAP tapado con carbón/aceite",
+      "Fuga de vacío en el múltiple de admisión",
+      "Sensor MAP defectuoso"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Puedes trasladarte con conducción moderada evitando aceleraciones bruscas.",
+    "first_checks": [
+      "Revisar conector y manguera del sensor MAP sobre el múltiple de admisión",
+      "Confirmar ausencia de fugas de aire en admisión"
+    ],
+    "pre_clear_note": "Si limpias el MAP usa solo limpiador electrónico para sensores, nunca objetos punzantes."
+  },
+  {
+    "code": "P0107",
+    "origin": "CATALOG_GENERIC",
+    "system": "Admisión y Sensores",
+    "title_es": "Señal de entrada baja en circuito del sensor MAP",
+    "plain_explanation": "La computadora recibe menos de ~0.5V del sensor MAP, típico de conector suelto o cable a tierra.",
+    "symptoms": [
+      "Motor se ahoga o gasta mucha gasolina",
+      "Olor a gasolina en el escape"
+    ],
+    "probable_causes": [
+      "Conector del sensor MAP desconectado o con pin doblado",
+      "Cable de señal o referencia de 5V en corto/abierto",
+      "Sensor MAP en corto interno"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Conduce trayectos cortos a taller para no saturar bujías ni catalizador con mezcla rica.",
+    "first_checks": [
+      "Inspeccionar que el enchufe de 3 o 4 cables del sensor MAP esté bien conectado"
+    ],
+    "pre_clear_note": "Reconecta siempre con ignición apagada antes de borrar el código."
+  },
+  {
+    "code": "P0117",
+    "origin": "CATALOG_GENERIC",
+    "system": "Enfriamiento del Motor",
+    "title_es": "Señal baja en sensor de temperatura de refrigerante (ECT)",
+    "plain_explanation": "El circuito del sensor ECT marca resistencia muy baja (equivalente a temperatura extrema o cable en corto).",
+    "symptoms": [
+      "Motoventilador encendido todo el tiempo a máxima velocidad",
+      "Dificultad para arrancar en frío"
+    ],
+    "probable_causes": [
+      "Conector del sensor ECT mojado con anticongelante o en corto",
+      "Cableado del ECT pelado tocando masa metálica",
+      "Sensor de temperatura ECT dañado",
+      "Sobrecalentamiento real del motor"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Verifica primero que el motor NO esté realmente caliente antes de asumir falla eléctrica del sensor.",
+    "first_checks": [
+      "Nunca abras el radiador caliente; revisa a distancia si hay vapor o fugas",
+      "En frío, revisar sequedad del enchufe del sensor ECT"
+    ],
+    "pre_clear_note": "Confirma lectura real de temperatura en frío antes de borrar P0117."
+  },
+  {
+    "code": "P0118",
+    "origin": "CATALOG_GENERIC",
+    "system": "Enfriamiento del Motor",
+    "title_es": "Señal alta en sensor de temperatura de refrigerante (ECT)",
+    "plain_explanation": "La ECU lee circuito abierto en el sensor ECT (como si el motor estuviera a -40 °C).",
+    "symptoms": [
+      "Ventilador del radiador encendido por seguridad",
+      "Humo negro al arrancar en caliente y alto consumo"
+    ],
+    "probable_causes": [
+      "Enchufe del sensor ECT desconectado o sulfatado",
+      "Cable roto cerca de la toma de agua/termostato",
+      "Termistor interno del sensor ECT abierto"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Puedes conducir al taller con suavidad; el ventilador entrará en modo de emergencia preventivo.",
+    "first_checks": [
+      "Con motor frío y apagado, revisar el conector eléctrico del sensor ECT junto al termostato"
+    ],
+    "pre_clear_note": "Si el conector estaba suelto tras una reparación, conéctalo firme y borra P0118."
+  },
+  {
+    "code": "P0121",
+    "origin": "CATALOG_GENERIC",
+    "system": "Cuerpo de Aceleración",
+    "title_es": "Desempeño o rango incoherente en sensor de mariposa (TPS)",
+    "plain_explanation": "El ángulo reportado por el sensor de posición del acelerador no coincide con el flujo de aire del motor.",
+    "symptoms": [
+      "Respuesta errática o tironeos al pisar suave el pedal",
+      "Testigo EPC o llave mecánica encendido"
+    ],
+    "probable_causes": [
+      "Suciedad y carbón acumulados en la garganta del cuerpo de aceleración",
+      "Pines flojos o humedad en el conector del cuerpo de aceleración",
+      "Pista interna del sensor TPS desgastada",
+      "Cuerpo electrónico descalibrado"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Conduce con precaución; si se activa modo de potencia reducida, oríllate con calma.",
+    "first_checks": [
+      "Revisar firmeza del arnés eléctrico del cuerpo de aceleración",
+      "Realizar limpieza y aprendizaje electrónico de cuerpo de aceleración en taller"
+    ],
+    "pre_clear_note": "Muchos autos (especialmente Nissan y VW) requieren aprendizaje de cuerpo electrónico tras limpiarlo."
+  },
+  {
+    "code": "P0122",
+    "origin": "CATALOG_GENERIC",
+    "system": "Cuerpo de Aceleración",
+    "title_es": "Voltaje bajo en circuito del sensor de posición TPS / Pedal",
+    "plain_explanation": "La señal principal de posición de la mariposa cayó debajo del mínimo eléctrico permitido.",
+    "symptoms": [
+      "Acelerador no responde o motor limitado a ~1500 RPM",
+      "Modo de protección EPC/Check Engine activo"
+    ],
+    "probable_causes": [
+      "Conector del cuerpo de aceleración desconectado o húmedo",
+      "Cable de referencia de 5V o señal cortado",
+      "Sensor TPS o cuerpo de aceleración electrónico averiado"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Si el pedal deja de responder, enciende intermitentes y oríllate en un sitio seguro.",
+    "first_checks": [
+      "Con ignición apagada, verificar que el conector del cuerpo de aceleración tenga su seguro puesto"
+    ],
+    "pre_clear_note": "No borres P0122 en movimiento; repara primero el falso contacto del arnés."
+  },
+  {
+    "code": "P0131",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sensores de Oxígeno",
+    "title_es": "Voltaje bajo en sensor de oxígeno primario (B1S1)",
+    "plain_explanation": "El sensor de oxígeno antes del catalizador permanece pegado indicando mezcla extremadamente pobre o señal abierta.",
+    "symptoms": [
+      "Titubeos al acelerar y aumento de consumo",
+      "Marcha mínima áspera"
+    ],
+    "probable_causes": [
+      "Fuga de aire en escape o admisión cercana al motor",
+      "Conector del sensor O2 delantero contaminado con agua o aceite",
+      "Cable de señal del sensor O2 rozado",
+      "Sensor de oxígeno primario agotado"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Puedes conducir moderadamente hacia revisión mecánica.",
+    "first_checks": [
+      "Inspeccionar cableado del sensor de oxígeno en el múltiple de escape"
+    ],
+    "pre_clear_note": "Descarta fugas de vacío antes de reemplazar el sensor de oxígeno."
+  },
+  {
+    "code": "P0133",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sensores de Oxígeno",
+    "title_es": "Respuesta lenta en sensor de oxígeno primario (Banco 1)",
+    "plain_explanation": "El sensor O2 delantero tarda demasiado en oscilar entre mezcla rica y pobre para ajustar la inyección.",
+    "symptoms": [
+      "Incremento gradual en gasto de gasolina",
+      "Emisiones altas en verificación vehicular"
+    ],
+    "probable_causes": [
+      "Sensor de oxígeno primario envejecido por kilometraje (>100,000 km)",
+      "Pequeña fuga en múltiple de escape",
+      "Contaminación del sensor por aditivos o aceite quemado"
+    ],
+    "severity": "LOW",
+    "driving_advice": "Conducción segura; prográmalo para recuperar ahorro óptimo de gasolina.",
+    "first_checks": [
+      "Revisar si hay fugas audibles en el múltiple de escape en frío",
+      "Verificar kilometraje del sensor O2 actual"
+    ],
+    "pre_clear_note": "Tras instalar sensor nuevo o corregir fuga, borra P0133 para reiniciar adaptación de mezcla."
+  },
+  {
+    "code": "P0138",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sensores de Oxígeno",
+    "title_es": "Voltaje alto en sensor de oxígeno secundario (Banco 1 S2)",
+    "plain_explanation": "El sensor posterior al catalizador reporta voltaje elevado continuo (>1.0V) durante varios segundos.",
+    "symptoms": [
+      "Luz Check Engine encendida sin pérdida de potencia"
+    ],
+    "probable_causes": [
+      "Humedad o corto en el conector inferior del sensor O2 trasero",
+      "Mezcla excesivamente rica en el motor (revisar si hay P0172)",
+      "Sensor de oxígeno Banco 1 Sensor 2 dañado"
+    ],
+    "severity": "LOW",
+    "driving_advice": "Es seguro conducir con normalidad si no va acompañado de fallas de mezcla rica.",
+    "first_checks": [
+      "Revisar debajo del chasis que el arnés del sensor trasero no esté mojado ni derretido contra el tubo"
+    ],
+    "pre_clear_note": "Seca y limpia el conector con limpiador dieléctrico antes de probar borrado."
+  },
+  {
+    "code": "P0175",
+    "origin": "CATALOG_GENERIC",
+    "system": "Admisión y Combustible",
+    "title_es": "Mezcla de combustible demasiado rica (Banco 2)",
+    "plain_explanation": "En motores V6/V8, el Banco 2 recibe exceso de combustible respecto al aire medido.",
+    "symptoms": [
+      "Mayor consumo de gasolina y olor fuerte en escape",
+      "Ralentí pesado"
+    ],
+    "probable_causes": [
+      "Filtro de aire muy obstruido (si aparece junto a P0172)",
+      "Válvula de purga EVAP fugando vapores",
+      "Sensor MAF sucio",
+      "Inyector goteando en el Banco 2"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Evita viajes largos sin revisar para no sobrecalentar el catalizador del Banco 2.",
+    "first_checks": [
+      "Inspeccionar limpieza del filtro de aire",
+      "Ver si aparece simultáneamente con P0172"
+    ],
+    "pre_clear_note": "Anota si hay otros códigos de mezcla antes de limpiar la memoria."
+  },
+  {
+    "code": "P0191",
+    "origin": "CATALOG_GENERIC",
+    "system": "Inyección y Combustible",
+    "title_es": "Rango o desempeño errático en sensor de presión de riel",
+    "plain_explanation": "La señal del sensor de presión de gasolina salta fuera de valores plausibles.",
+    "symptoms": [
+      "Tironeos en carretera o arranque prolongado",
+      "Pérdida momentánea de potencia"
+    ],
+    "probable_causes": [
+      "Falso contacto en conector del sensor del riel de inyectores",
+      "Filtro de combustible tapado",
+      "Sensor de presión de riel defectuoso",
+      "Bomba de combustible fatigada"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Maneja con precaución sin exigir adelantamientos forzados.",
+    "first_checks": [
+      "Verificar sequedad, ajuste y ausencia de olor a gasolina alrededor del sensor en el riel"
+    ],
+    "pre_clear_note": "Si percibes cualquier olor o humedad de gasolina en el cofre, apaga el motor de inmediato."
+  },
+  {
+    "code": "P0201",
+    "origin": "CATALOG_GENERIC",
+    "system": "Inyección y Combustible",
+    "title_es": "Falla eléctrica en circuito del inyector del cilindro 1",
+    "plain_explanation": "La ECU detectó circuito abierto o corto al accionar la bobina del inyector número 1.",
+    "symptoms": [
+      "Motor tiembla igual que con una bujía muerta (acompañado de P0301)",
+      "Pérdida de fuerza"
+    ],
+    "probable_causes": [
+      "Enchufe del inyector 1 desconectado, sulfatado o con seguro roto",
+      "Cable del inyector 1 cortado o mordido en el arnés",
+      "Bobina interna del inyector 1 abierta"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Conduce solo trayectos breves a baja carga hacia el taller.",
+    "first_checks": [
+      "Inspeccionar visualmente el conector eléctrico del inyector 1"
+    ],
+    "pre_clear_note": "A diferencia de inyector sucio, P0201 apunta directamente a falla eléctrica del inyector o su cable."
+  },
+  {
+    "code": "P0202",
+    "origin": "CATALOG_GENERIC",
+    "system": "Inyección y Combustible",
+    "title_es": "Falla eléctrica en circuito del inyector del cilindro 2",
+    "plain_explanation": "Corriente fuera de rango o circuito abierto en el control eléctrico del inyector número 2.",
+    "symptoms": [
+      "Vibración constante del motor y pérdida de potencia"
+    ],
+    "probable_causes": [
+      "Conector eléctrico del inyector 2 flojo o sulfatado",
+      "Cable dañado en el ramal de inyectores",
+      "Inyector 2 quemado eléctricamente"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Trasládate a baja revolución hacia revisión eléctrica.",
+    "first_checks": [
+      "Revisar estado del conector y cables del inyector 2"
+    ],
+    "pre_clear_note": "En taller se mide resistencia en ohmios del inyector 2 en pocos minutos."
+  },
+  {
+    "code": "P0203",
+    "origin": "CATALOG_GENERIC",
+    "system": "Inyección y Combustible",
+    "title_es": "Falla eléctrica en circuito del inyector del cilindro 3",
+    "plain_explanation": "La computadora no logra energizar correctamente el solenoide del inyector del cilindro 3.",
+    "symptoms": [
+      "Motor trabajando en 3 cilindros con temblor notorio"
+    ],
+    "probable_causes": [
+      "Falso contacto en enchufe del inyector 3",
+      "Arnés de inyectores reseco o rozado",
+      "Bobinado interno del inyector 3 abierto"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Evita exigir pendientes pronunciadas hasta restablecer el cilindro 3.",
+    "first_checks": [
+      "Comprobar firmeza del conector sobre el inyector 3"
+    ],
+    "pre_clear_note": "Conserva P0203 para que el mecánico vaya directo al circuito eléctrico del cilindro 3."
+  },
+  {
+    "code": "P0204",
+    "origin": "CATALOG_GENERIC",
+    "system": "Inyección y Combustible",
+    "title_es": "Falla eléctrica en circuito del inyector del cilindro 4",
+    "plain_explanation": "Anomalía eléctrica (abierto o corto) detectada en el circuito de mando del inyector 4.",
+    "symptoms": [
+      "Temblor marcado en ralentí y falta de empuje"
+    ],
+    "probable_causes": [
+      "Conector del inyector 4 suelto o con pines abiertos",
+      "Cable quebrado por calor sobre el riel",
+      "Inyector 4 con bobina dañada"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Conduce suave hacia taller mecánico.",
+    "first_checks": [
+      "Revisar enchufe y cables del inyector número 4"
+    ],
+    "pre_clear_note": "Repara el circuito antes de borrar; de lo contrario reaparecerá en segundos."
+  },
+  {
+    "code": "P0234",
+    "origin": "CATALOG_GENERIC",
+    "system": "Turbo y Sobrealimentación",
+    "title_es": "Condición de sobrepresión excesiva del turbocompresor",
+    "plain_explanation": "La presión del turbo superó el límite máximo de seguridad y la ECU recortó potencia para proteger el motor.",
+    "symptoms": [
+      "El auto empuja fuerte y de golpe entra en modo lento (limp mode)",
+      "Se recupera temporalmente al apagar y encender"
+    ],
+    "probable_causes": [
+      "Manguerita de vacío de la válvula wastegate rota o suelta",
+      "Solenoide de control de presión del turbo (N75) trabado",
+      "Geometría variable o compuerta wastegate atascada con carbón"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Evita acelerar a fondo; la sobrepresión repetida somete a esfuerzo extremo al turbo y pistones.",
+    "first_checks": [
+      "Inspeccionar las mangueras delgadas de vacío conectadas al solenoide y actuador del turbo"
+    ],
+    "pre_clear_note": "Anota a qué RPM ocurrió el corte antes de borrar P0234."
+  },
+  {
+    "code": "P0299",
+    "origin": "CATALOG_GENERIC",
+    "system": "Turbo y Sobrealimentación",
+    "title_es": "Presión de soplado del turbocompresor por debajo del nivel",
+    "plain_explanation": "El motor turbo no alcanza la presión de aire solicitada al acelerar bajo carga.",
+    "symptoms": [
+      "Falta notable de potencia al subir o rebasar",
+      "Silbido de aire escapando al acelerar"
+    ],
+    "probable_causes": [
+      "Abrazadera floja o manguera rota entre turbo, intercooler y admisión",
+      "Válvula de alivio/recirculación (diverter) con diafragma roto",
+      "Solenoide de vacío del turbo defectuoso",
+      "Desgaste en el turbocompresor"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Puedes conducir sin riesgo crítico evitando rebases apurados en carretera.",
+    "first_checks": [
+      "Revisar abrazaderas y tubos gruesos del intercooler buscando manchas de neblina de aceite (delatan la fuga)"
+    ],
+    "pre_clear_note": "La mayoría de los P0299 se deben a una manguera o válvula de alivio, no al turbo completo."
+  },
+  {
+    "code": "P0325",
+    "origin": "CATALOG_GENERIC",
+    "system": "Encendido y Detonación",
+    "title_es": "Falla en circuito del sensor de detonación / cascabeleo 1",
+    "plain_explanation": "La ECU no recibe la señal piezoeléctrica del sensor Knock atornillado al monoblock.",
+    "symptoms": [
+      "Ligera pérdida de potencia y mayor consumo (la ECU atrasa la chispa por protección)",
+      "Posible cascabeleo con gasolina de bajo octanaje"
+    ],
+    "probable_causes": [
+      "Conector o sub-arnés del sensor de detonación quebrado por calor debajo del múltiple",
+      "Sulfatación por fuga previa de agua en el valle del motor",
+      "Sensor de detonación (Knock) dañado o con torque incorrecto"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Puedes conducir normalmente sin forzar el motor en subidas con marchas altas.",
+    "first_checks": [
+      "Usar gasolina del octanaje recomendado por el fabricante",
+      "Revisar el enchufe del sub-arnés del sensor Knock"
+    ],
+    "pre_clear_note": "Muy común en motores Nissan/VW/Honda cuando el cable corto del sensor Knock se reseca."
+  },
+  {
+    "code": "P0327",
+    "origin": "CATALOG_GENERIC",
+    "system": "Encendido y Detonación",
+    "title_es": "Señal baja en circuito del sensor de detonación (Knock 1)",
+    "plain_explanation": "El voltaje base generado por el sensor de cascabeleo es inferior al umbral de diagnóstico.",
+    "symptoms": [
+      "Aceleración algo pesada por retraso preventivo de encendido"
+    ],
+    "probable_causes": [
+      "Conector del sensor Knock suelto o sulfatado",
+      "Cable blindado del sensor abierto",
+      "Sensor Knock degradado o flojo en el bloque"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Conducción segura a ritmo moderado; evita exigir el motor a bajas RPM en subida.",
+    "first_checks": [
+      "Verificar conector accesible del arnés del sensor Knock"
+    ],
+    "pre_clear_note": "Al instalar un sensor Knock nuevo debe apretarse con torquímetro exacto."
+  },
+  {
+    "code": "P0328",
+    "origin": "CATALOG_GENERIC",
+    "system": "Encendido y Detonación",
+    "title_es": "Señal alta en circuito del sensor de detonación (Knock 1)",
+    "plain_explanation": "El sensor Knock registra ruido excesivo o voltaje alto fuera de rango.",
+    "symptoms": [
+      "Pérdida de brío al acelerar",
+      "Ruido de pistoneo/cascabeleo si trae gasolina adulterada"
+    ],
+    "probable_causes": [
+      "Gasolina de bajo octanaje o contaminada",
+      "Pieza metálica suelta o soporte golpeando contra el motor",
+      "Sensor Knock apretado en exceso o defectuoso"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Evita pisar a fondo en subidas hasta consumir o mejorar el combustible y revisar el sensor.",
+    "first_checks": [
+      "Cargar gasolina de calidad/octanaje adecuado",
+      "Escuchar si algún escudo térmico vibra contra el bloque"
+    ],
+    "pre_clear_note": "Si apareció tras cargar en una estación dudosa, prueba con combustible confiable."
+  },
+  {
+    "code": "P0401",
+    "origin": "CATALOG_GENERIC",
+    "system": "Emisiones y Escape",
+    "title_es": "Flujo insuficiente detectado en recirculación de gases EGR",
+    "plain_explanation": "Cuando la ECU ordena abrir la válvula EGR, pasa menos gas de escape del esperado hacia la admisión.",
+    "symptoms": [
+      "Luz Check Engine fija",
+      "Ligero cascabeleo bajo carga parcial en días calurosos"
+    ],
+    "probable_causes": [
+      "Conductos de carbón tapados entre la válvula EGR y el múltiple de admisión",
+      "Válvula EGR atascada cerrada por hollín",
+      "Manguera de vacío o conector del solenoide EGR suelto",
+      "Sensor de presión diferencial DPFE dañado"
+    ],
+    "severity": "LOW",
+    "driving_advice": "Puedes conducir sin peligro inmediato y agendar limpieza del circuito EGR.",
+    "first_checks": [
+      "Revisar mangueritas y conector eléctrico en la válvula EGR"
+    ],
+    "pre_clear_note": "A menudo basta con destapar de carbón los ductos de la EGR sin comprar válvula nueva."
+  },
+  {
+    "code": "P0430",
+    "origin": "CATALOG_GENERIC",
+    "system": "Emisiones y Escape",
+    "title_es": "Eficiencia del catalizador por debajo del umbral (Banco 2)",
+    "plain_explanation": "En motores V6/V8, el convertidor catalítico del Banco 2 muestra baja retención de oxígeno.",
+    "symptoms": [
+      "Luz Check Engine encendida",
+      "Rechazo en verificación de emisiones"
+    ],
+    "probable_causes": [
+      "Fuga en brida o junta de escape del Banco 2",
+      "Sensor de oxígeno secundario del Banco 2 lento",
+      "Fallas previas de bujías en cilindros del Banco 2",
+      "Catalizador del Banco 2 desgastado"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Conducción segura si el vehículo acelera con normalidad.",
+    "first_checks": [
+      "Descartar primero fugas en el tubo de escape y códigos de encendido activos"
+    ],
+    "pre_clear_note": "Al borrar se reinician monitores de verificación vehicular."
+  },
+  {
+    "code": "P0480",
+    "origin": "CATALOG_GENERIC",
+    "system": "Enfriamiento del Motor",
+    "title_es": "Falla eléctrica en circuito de control del ventilador 1",
+    "plain_explanation": "La ECU intentó activar el relevador o módulo del motoventilador del radiador y detectó falla eléctrica.",
+    "symptoms": [
+      "Temperatura sube rápido en tráfico detenido o con aire acondicionado",
+      "Se normaliza un poco al avanzar en carretera"
+    ],
+    "probable_causes": [
+      "Fusible de potencia o relevador (relay) del motoventilador quemado",
+      "Conector del motoventilador recalentado o derretido",
+      "Resistencia de baja velocidad o motor del ventilador dañado"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Vigila de cerca la temperatura OBD en tráfico: si pasa de 102 °C y el ventilador no entra, oríllate y apaga el motor.",
+    "first_checks": [
+      "Revisar fusibles grandes (30A-50A) y relevador FAN 1 en caja de fusibles del cofre",
+      "Con motor apagado, verificar que el enchufe del ventilador no esté quemado"
+    ],
+    "pre_clear_note": "Nunca metas las manos cerca de las aspas del ventilador, aun con motor recién apagado."
+  },
+  {
+    "code": "P0500",
+    "origin": "CATALOG_GENERIC",
+    "system": "Transmisión y Velocidad",
+    "title_es": "Sin señal en el sensor de velocidad del vehículo (VSS)",
+    "plain_explanation": "La ECU no recibe pulsos de velocidad de avance desde la caja o desde la red del módulo ABS.",
+    "symptoms": [
+      "Velocímetro del tablero cae a cero",
+      "Cambios erráticos en caja automática o dirección asistida dura"
+    ],
+    "probable_causes": [
+      "Conector del sensor VSS sobre la transmisión desconectado o lleno de aceite",
+      "Falla en sensores de rueda ABS (cuando la velocidad viene por CAN)",
+      "Sensor VSS averiado"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Puedes trasladarte con precaución usando referencia visual/GPS de velocidad.",
+    "first_checks": [
+      "Ver si también está encendido el testigo ABS",
+      "Inspeccionar conector del sensor VSS en la carcasa de la transmisión"
+    ],
+    "pre_clear_note": "Revisa si hay códigos C00xx de ABS acompañando a P0500."
+  },
+  {
+    "code": "P0563",
+    "origin": "CATALOG_GENERIC",
+    "system": "Sistema Eléctrico y Carga",
+    "title_es": "Voltaje excesivamente alto en el sistema eléctrico",
+    "plain_explanation": "El sistema de carga superó el voltaje máximo seguro (>15.5V - 16V), poniendo en riesgo módulos electrónicos.",
+    "symptoms": [
+      "Focos que se funden seguido o brillo excesivo",
+      "Olor ácido/caliente en la batería o reinicio de pantallas"
+    ],
+    "probable_causes": [
+      "Regulador de voltaje interno del alternador en corto",
+      "Cable sensor del alternador desconectado o corroído"
+    ],
+    "severity": "CRITICAL",
+    "driving_advice": "PRECAUCIÓN ALTA: Un alternador sobrecargando (>15.5V) puede hervir la batería y quemar la ECU o el estéreo; apaga el motor y pide revisión eléctrica.",
+    "first_checks": [
+      "Mirar de inmediato el voltaje en vivo en ApexDrive: no debe superar 14.8V"
+    ],
+    "pre_clear_note": "No sigas conduciendo si el voltaje real supera 15.3V."
+  },
+  {
+    "code": "P0606",
+    "origin": "CATALOG_GENERIC",
+    "system": "Computadora ECU",
+    "title_es": "Falla interna de procesador en módulo de motor (ECM/PCM)",
+    "plain_explanation": "La autoprueba interna del microprocesador principal del motor registró un error lógico o de voltaje.",
+    "symptoms": [
+      "Motor entra en modo de emergencia o no arranca",
+      "Acelerador electrónico deshabilitado"
+    ],
+    "probable_causes": [
+      "Batería en mal estado o bornes flojos provocando picos al dar marcha",
+      "Tierra principal del ECM sulfatada en chasis/motor",
+      "Corto en algún sensor de 5V o bobina que induce interferencia",
+      "Daño interno en la computadora ECM"
+    ],
+    "severity": "CRITICAL",
+    "driving_advice": "Si el vehículo presenta fallos de respuesta, detente en lugar seguro.",
+    "first_checks": [
+      "Revisar tierras principales y salud de la batería antes de condenar la computadora ECM"
+    ],
+    "pre_clear_note": "Un porcentaje alto de P0606 proviene de tierras sucias o caídas de batería, no de ECU quemada."
+  },
+  {
+    "code": "P0715",
+    "origin": "CATALOG_GENERIC",
+    "system": "Transmisión Automática",
+    "title_es": "Falla en sensor de velocidad de turbina / entrada de caja",
+    "plain_explanation": "El módulo TCM no recibe lectura consistente de las RPM de entrada a la transmisión automática.",
+    "symptoms": [
+      "Golpe al cambiar de marcha o caja bloqueada en 3ra velocidad",
+      "Tacómetro sube sin acelerar proporcionalmente"
+    ],
+    "probable_causes": [
+      "Conector externo de la transmisión húmedo o con aceite ATF",
+      "Sensor de velocidad de entrada (ISS) sucio con limadura o dañado",
+      "Cableado de transmisión rozado"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Conduce suave directo a taller especializado sin forzar aceleraciones.",
+    "first_checks": [
+      "Inspeccionar arnés exterior de la caja de velocidades"
+    ],
+    "pre_clear_note": "Evita viajes largos en modo de emergencia para no recalentar el aceite ATF."
+  },
+  {
+    "code": "P0720",
+    "origin": "CATALOG_GENERIC",
+    "system": "Transmisión Automática",
+    "title_es": "Falla en circuito del sensor de velocidad de salida (OSS)",
+    "plain_explanation": "La transmisión no puede medir correctamente la velocidad del eje de salida hacia las ruedas.",
+    "symptoms": [
+      "La caja tarda en cambiar o no pasa de primera/segunda",
+      "Velocímetro inestable"
+    ],
+    "probable_causes": [
+      "Enchufe del sensor de salida OSS flojo o sulfatado",
+      "Sensor OSS averiado en el exterior de la caja",
+      "Cableado dañado por agua o golpes inferiores"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Maneja a baja velocidad hacia revisión; forzar la caja en una sola marcha eleva mucho su temperatura.",
+    "first_checks": [
+      "Revisar conector del sensor de salida en la carcasa de la transmisión"
+    ],
+    "pre_clear_note": "Suele ser un sensor externo accesible sin bajar la transmisión."
+  },
+  {
+    "code": "P0730",
+    "origin": "CATALOG_GENERIC",
+    "system": "Transmisión Automática",
+    "title_es": "Relación de engranaje incorrecta (patinaje en transmisión)",
+    "plain_explanation": "El TCM comparó giro de entrada vs salida y detectó que la transmisión está patinando.",
+    "symptoms": [
+      "El motor se revoluciona en vacío al acelerar sin ganar velocidad",
+      "Golpes fuertes al acoplar cambios"
+    ],
+    "probable_causes": [
+      "Nivel de fluido ATF muy bajo por fuga",
+      "Aceite ATF quemado y filtro de caja tapado",
+      "Solenoide de presión pegado en cuerpo de válvulas",
+      "Desgaste interno en paquetes de embragues o banda"
+    ],
+    "severity": "CRITICAL",
+    "driving_advice": "DETÉN la exigencia de inmediato: seguir acelerando cuando una caja patina destruye los discos en pocos kilómetros.",
+    "first_checks": [
+      "Verificar si hay charco de aceite de transmisión debajo del auto",
+      "Revisar nivel de ATF según manual"
+    ],
+    "pre_clear_note": "Borrar P0730 nunca quita un patinaje hidráulico; revisa primero el nivel de fluido."
+  },
+  {
+    "code": "P0741",
+    "origin": "CATALOG_GENERIC",
+    "system": "Transmisión Automática",
+    "title_es": "Embrague del convertidor de par (TCC) sin acoplar / pegado",
+    "plain_explanation": "Al ir en carretera, el bloqueo directo del convertidor de par no reduce el resbalamiento esperado.",
+    "symptoms": [
+      "RPM ligeramente más altas en autopista (+200-300 RPM) y mayor gasto de gasolina",
+      "En ciudad casi no se percibe"
+    ],
+    "probable_causes": [
+      "Fluido ATF viejo o bajo de nivel",
+      "Solenoide TCC obstruido o desgastado",
+      "Fuga interna de sellos en convertidor de par"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Puedes conducir moderadamente en ciudad evitando trayectos largos de autopista con calor intenso.",
+    "first_checks": [
+      "Comprobar color, olor y nivel del fluido ATF de transmisión"
+    ],
+    "pre_clear_note": "Un servicio de fluido ATF adecuado a tiempo puede liberar solenoides TCC sucios."
+  },
+  {
+    "code": "P0750",
+    "origin": "CATALOG_GENERIC",
+    "system": "Transmisión Automática",
+    "title_es": "Falla en solenoide de cambio 'A' de la transmisión",
+    "plain_explanation": "El circuito eléctrico o hidráulico del solenoide de cambio A no responde al comando del TCM.",
+    "symptoms": [
+      "La caja arranca pesada en 3ra velocidad (modo seguro)",
+      "Falta de ciertas marchas"
+    ],
+    "probable_causes": [
+      "Conector del cuerpo de solenoides con falso contacto",
+      "Cableado de transmisión dañado",
+      "Solenoide de cambio A abierto o trabado con residuos"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Conduce suave únicamente para llevar el vehículo a diagnóstico de transmisión.",
+    "first_checks": [
+      "Revisar fusibles de TCM/AT y arnés externo de la caja"
+    ],
+    "pre_clear_note": "Un diagnóstico eléctrico distingue rápido si es cable externo o solenoide interno."
+  },
+  {
+    "code": "P2101",
+    "origin": "CATALOG_GENERIC",
+    "system": "Cuerpo de Aceleración",
+    "title_es": "Rango o falla en motor actuador del cuerpo de aceleración",
+    "plain_explanation": "El motor eléctrico que abre la mariposa no alcanzó el ángulo ordenado por la computadora.",
+    "symptoms": [
+      "Potencia severamente limitada (modo seguridad) y testigo EPC/llave",
+      "El auto apenas avanza"
+    ],
+    "probable_causes": [
+      "Costra de carbón bloqueando el cierre suave de la mariposa",
+      "Batería débil o caída de voltaje al arrancar",
+      "Conector del cuerpo electrónico flojo",
+      "Engranes internos de plástico del cuerpo electrónico barridos"
+    ],
+    "severity": "CRITICAL",
+    "driving_advice": "Oríllate con precaución; en modo reducido el vehículo no tendrá capacidad de acelerar rápido.",
+    "first_checks": [
+      "Verificar carga de batería y conexión firme del cuerpo de aceleración"
+    ],
+    "pre_clear_note": "Si apagas ignición 30 segundos a veces recupera temporalmente para moverte a un sitio seguro."
+  },
+  {
+    "code": "P2135",
+    "origin": "CATALOG_GENERIC",
+    "system": "Cuerpo de Aceleración",
+    "title_es": "Incoherencia de voltaje entre sensores TPS 1 y TPS 2",
+    "plain_explanation": "Las dos pistas redundantes de seguridad dentro del cuerpo de aceleración entregan lecturas contradictorias.",
+    "symptoms": [
+      "Corte inmediato de acelerador (modo emergencia a ~1200 RPM)",
+      "Testigo de control electrónico activo"
+    ],
+    "probable_causes": [
+      "Humedad o pines flojos en el conector de 6 pines del cuerpo de aceleración",
+      "Pistas internas del cuerpo de aceleración desgastadas",
+      "Sulfatación en arnés"
+    ],
+    "severity": "CRITICAL",
+    "driving_advice": "Por seguridad el auto bloqueará el acelerador cuando ocurra; evita vías rápidas hasta repararlo.",
+    "first_checks": [
+      "Revisar y limpiar con dieléctrico el enchufe del cuerpo de aceleración con motor apagado"
+    ],
+    "pre_clear_note": "Es una protección crítica anti-aceleración involuntaria: repara el conector o cuerpo antes de circular en carretera."
+  },
+  {
+    "code": "P2138",
+    "origin": "CATALOG_GENERIC",
+    "system": "Pedal de Acelerador",
+    "title_es": "Incoherencia de voltaje entre sensores APP D y E del pedal",
+    "plain_explanation": "Los dos sensores internos del pedal electrónico del acelerador no coinciden entre sí.",
+    "symptoms": [
+      "El pedal deja de acelerar y el motor queda en ralentí elevado fijo",
+      "Testigo EPC/Check Engine activo"
+    ],
+    "probable_causes": [
+      "Agua o humedad escurrida de los tapetes/parabrisas hacia el conector del pedal",
+      "Conector del pedal del acelerador flojo",
+      "Módulo del pedal electrónico desgastado"
+    ],
+    "severity": "CRITICAL",
+    "driving_advice": "Estaciona en lugar seguro y revisa el conector superior del pedal antes de continuar.",
+    "first_checks": [
+      "Con auto apagado, verificar sequedad y seguro del enchufe arriba del pedal del acelerador"
+    ],
+    "pre_clear_note": "Muy frecuente tras lavado interior o lluvias intensas que humedecen la zona de pedales."
+  },
+  {
+    "code": "C0040",
+    "origin": "CATALOG_GENERIC",
+    "system": "Chasis y Frenos ABS",
+    "title_es": "Falla en circuito de velocidad de rueda delantera der. ABS",
+    "plain_explanation": "El módulo ABS perdió o detectó señal errática del sensor de la rueda delantera derecha (lado copiloto).",
+    "symptoms": [
+      "Testigos ABS y estabilidad encendidos",
+      "Freno normal operativo pero sin antibloqueo ABS"
+    ],
+    "probable_causes": [
+      "Suciedad metálica o lodo en sensor delantero derecho",
+      "Cable del sensor ABS cortado por roce o tras servicio de frenos",
+      "Sensor ABS o pista magnética del balero dañada"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Mantén mayor distancia de frenado, sobre todo en piso mojado.",
+    "first_checks": [
+      "Inspeccionar el cable detrás de la rueda delantera derecha con el auto detenido"
+    ],
+    "pre_clear_note": "Repara el cable/sensor para reactivar ABS y control de estabilidad."
+  },
+  {
+    "code": "C0045",
+    "origin": "CATALOG_GENERIC",
+    "system": "Chasis y Frenos ABS",
+    "title_es": "Falla en circuito de velocidad de rueda trasera izq. ABS",
+    "plain_explanation": "Señal ausente o intermitente en el sensor de giro ABS de la rueda trasera izquierda.",
+    "symptoms": [
+      "Luces de ABS y tracción activas en el tablero"
+    ],
+    "probable_causes": [
+      "Conector trasero sucio con agua/barro",
+      "Cable trasero golpeado por piedras debajo del eje",
+      "Sensor ABS trasero izquierdo o maza magnética dañada"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Frenos convencionales funcionan; conduce con margen extra ante frenadas bruscas.",
+    "first_checks": [
+      "Revisar visualmente el cableado hacia el portamaza trasero izquierdo"
+    ],
+    "pre_clear_note": "Común después de circular por terracería o encharcamientos profundos."
+  },
+  {
+    "code": "C0050",
+    "origin": "CATALOG_GENERIC",
+    "system": "Chasis y Frenos ABS",
+    "title_es": "Falla en circuito de velocidad de rueda trasera der. ABS",
+    "plain_explanation": "El sistema antibloqueo no recibe pulsos válidos de la rueda trasera derecha.",
+    "symptoms": [
+      "Testigos ABS y control de tracción iluminados"
+    ],
+    "probable_causes": [
+      "Cable o enchufe del sensor trasero derecho suelto o roto",
+      "Acumulación de polvo de balata/óxido en la punta del sensor",
+      "Sensor ABS trasero derecho averiado"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Conduce con prudencia dejando mayor distancia de seguridad al frenar.",
+    "first_checks": [
+      "Inspeccionar arnés cerca de la suspensión trasera derecha"
+    ],
+    "pre_clear_note": "Tras corregir la conexión, el testigo suele apagarse al rodar a más de 20 km/h."
+  },
+  {
+    "code": "B0001",
+    "origin": "CATALOG_GENERIC",
+    "system": "Seguridad Pasiva (SRS)",
+    "title_es": "Resistencia fuera de rango en bolsa de aire frontal chofer",
+    "plain_explanation": "El módulo Airbag detectó circuito abierto o alta resistencia hacia el detonador del volante.",
+    "symptoms": [
+      "Testigo rojo de Airbag fijo en el tablero",
+      "En veces fallan también botones al volante o claxon"
+    ],
+    "probable_causes": [
+      "Cinta espiral del volante (reloj / clockspring) cortada por desgaste",
+      "Conector amarillo debajo de la columna mal asentado",
+      "Módulo de bolsa de aire manipulado"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "El auto circula normal, pero la bolsa de aire del conductor PODRÍA NO DESPLEGARSE en un choque.",
+    "first_checks": [
+      "NO manipules ni midas con multímetro conectores amarillos SRS sin desconectar batería y protocolo profesional",
+      "Comprobar si también dejó de sonar el claxon o fallan botones del volante (confirma clockspring)"
+    ],
+    "pre_clear_note": "Por tu seguridad, deja el sistema SRS únicamente en manos de un técnico calificado."
+  },
+  {
+    "code": "U0101",
+    "origin": "CATALOG_GENERIC",
+    "system": "Red de Comunicación CAN",
+    "title_es": "Pérdida de comunicación CAN con módulo de transmisión (TCM)",
+    "plain_explanation": "La computadora del motor dejó de recibir tramas del módulo electrónico de la caja automática.",
+    "symptoms": [
+      "Indicador de marcha PRND desaparece o parpadea",
+      "Caja entra en una sola velocidad fija de emergencia"
+    ],
+    "probable_causes": [
+      "Bajón de batería al arrancar o fusible del TCM flojo/quemado",
+      "Conector del TCM húmedo o sulfatado",
+      "Interferencia en líneas CAN o falla del módulo TCM"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Evita carretera; trasládate despacio a revisión eléctrica.",
+    "first_checks": [
+      "Revisar fusibles marcados como TCM / AT / TRANS y voltaje de batería"
+    ],
+    "pre_clear_note": "Si ocurrió tras descarga de batería ya corregida, verifica si desaparece al re-escanear."
+  },
+  {
+    "code": "U0121",
+    "origin": "CATALOG_GENERIC",
+    "system": "Red de Comunicación CAN",
+    "title_es": "Pérdida de comunicación CAN con módulo de frenos ABS",
+    "plain_explanation": "El computador del motor o transmisión no recibe mensajes por red CAN desde el módulo ABS.",
+    "symptoms": [
+      "Testigos ABS, freno y estabilidad encendidos",
+      "Velocímetro puede dejar de marcar en autos sin sensor VSS en caja"
+    ],
+    "probable_causes": [
+      "Fusible principal de ABS/ESP fundido o sulfatado",
+      "Conector multipines del módulo hidráulico ABS con humedad",
+      "Batería con caída severa de tensión",
+      "Falla electrónica en módulo ABS"
+    ],
+    "severity": "HIGH",
+    "driving_advice": "Frena con mayor anticipación y revisa alimentación eléctrica del módulo ABS.",
+    "first_checks": [
+      "Inspeccionar maxifusibles de ABS junto a la batería y estado de bornes"
+    ],
+    "pre_clear_note": "Documenta qué otros módulos reportaron código U antes de borrar."
+  },
+  {
+    "code": "U0140",
+    "origin": "CATALOG_GENERIC",
+    "system": "Red de Comunicación CAN",
+    "title_es": "Pérdida de comunicación con módulo de carrocería (BCM)",
+    "plain_explanation": "Se interrumpió el enlace de datos con el módulo BCM encargado de luces, seguros, limpiadores y accesorios.",
+    "symptoms": [
+      "Fallos intermitentes en luces interiores, seguros o limpiaparabrisas",
+      "En ocasiones es un registro histórico por cambio de batería"
+    ],
+    "probable_causes": [
+      "Batería débil o desconexión reciente de bornes",
+      "Fusible de alimentación del BCM flojo",
+      "Instalación eléctrica de accesorios (alarma, luces, estéreo) mal empatada",
+      "Humedad en fusiblera interior"
+    ],
+    "severity": "MEDIUM",
+    "driving_advice": "Si luces exteriores, direccionales y limpiadores funcionan bien, puedes conducir con normalidad.",
+    "first_checks": [
+      "Comprobar funcionamiento de luces bajas, direccionales, stop y limpiaparabrisas"
+    ],
+    "pre_clear_note": "En estéreos con decodificador CANBUS verifica que el arnés CAN del radio esté firme."
+  }
+]

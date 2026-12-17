@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta Noche (Modo por defecto #0B0E14) -->
+    <color name="hmi_canvas">#0B0E14</color>
+    <color name="hmi_dock">#10151F</color>
+    <color name="hmi_card">#151B26</color>
+    <color name="hmi_card_elevated">#1C2433</color>
+    <color name="hmi_border">#26FFFFFF</color>
+    <color name="hmi_accent">#38BDF8</color>
+    <color name="hmi_accent_surface">#2438BDF8</color>
+    <color name="hmi_accent_on">#0B0E14</color>
+    <color name="hmi_oem_badge">#E2B76B</color>
+    <color name="hmi_oem_border">#E2B76B</color>
+    <color name="hmi_oem_surface">#1FE2B76B</color>
+    <color name="hmi_text_primary">#F2F5FA</color>
+    <color name="hmi_text_secondary">#9AA7BD</color>
+    <color name="hmi_text_muted">#637087</color>
+    <color name="hmi_button_pressed">#263246</color>
+    <color name="hmi_ripple">#3338BDF8</color>
+
+    <!-- Semáforo Noche -->
+    <color name="hmi_status_ok">#22C55E</color>
+    <color name="hmi_severity_low">#22C55E</color>
+    <color name="hmi_severity_medium">#FACC15</color>
+    <color name="hmi_severity_high">#F97316</color>
+    <color name="hmi_severity_critical">#EF4444</color>
+</resources>

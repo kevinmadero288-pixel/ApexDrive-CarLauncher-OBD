@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootOptimizer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/hmi_canvas"
+    android:padding="@dimen/hmi_screen_padding">
+
+    <!-- Barra superior táctil >= 56dp -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="@dimen/hmi_card_gap">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/hmi_touch_min"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:src="@drawable/ic_hmi_back"
+            android:tint="@color/hmi_text_primary"
+            android:contentDescription="@string/hmi_nav_home" />
+
+        <TextView
+            android:id="@+id/tvScreenTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="12dp"
+            android:text="@string/opt_title"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+
+        <ImageButton
+            android:id="@+id/btnRefreshMetrics"
+            android:layout_width="@dimen/hmi_touch_min"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:src="@drawable/ic_hmi_refresh"
+            android:tint="@color/hmi_accent"
+            android:contentDescription="@string/opt_monitor_title" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Selector Modo Rendimiento vs Calidad -->
+            <LinearLayout
+                android:id="@+id/cardProfileSelector"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hmi_card_performance"
+                android:padding="@dimen/hmi_card_padding"
+                android:layout_marginBottom="@dimen/hmi_card_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnModePerformance"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="@string/opt_mode_performance"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textStyle="bold"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/btnModeQuality"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="@string/opt_mode_quality"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textStyle="bold"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvProfileSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/opt_transparency_header"
+                    android:textColor="@color/hmi_accent"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvTransparencyList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/opt_transparency_perf"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+            </LinearLayout>
+
+            <!-- Monitor Honesto -->
+            <LinearLayout
+                android:id="@+id/cardSystemMonitor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hmi_card_performance"
+                android:padding="@dimen/hmi_card_padding"
+                android:layout_marginBottom="@dimen/hmi_card_gap">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/opt_monitor_title"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+
+                <TextView
+                    android:id="@+id/tvRamMetric"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+
+                <TextView
+                    android:id="@+id/tvStorageMetric"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+
+                <TextView
+                    android:id="@+id/tvStorageAlert"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/opt_low_storage_banner"
+                    android:textColor="@color/hmi_severity_high"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/rowCpuTemp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="6dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvCpuTempMetric"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnClearOwnCache"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/hmi_touch_min"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_hmi_button_performance"
+                    android:text="@string/opt_btn_clear_cache"
+                    android:textColor="@color/hmi_accent"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/hmi_body_text_size" />
+
+                <TextView
+                    android:id="@+id/btnOpenStorageSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/hmi_touch_min"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_hmi_button_performance"
+                    android:text="@string/opt_btn_storage_settings"
+                    android:textColor="@color/hmi_text_primary"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/hmi_body_text_size" />
+
+                <TextView
+                    android:id="@+id/tvCacheFeedback"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Caption" />
+            </LinearLayout>
+
+            <!-- Lista de Apps instaladas -->
+            <LinearLayout
+                android:id="@+id/cardInstalledApps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hmi_card_performance"
+                android:padding="@dimen/hmi_card_padding">
+
+                <TextView
+                    android:id="@+id/tvAppsHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/opt_apps_section_title"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvInstalledApps"
+                    android:layout_width="match_parent"
+                    android:layout_height="340dp"
+                    android:nestedScrollingEnabled="true" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

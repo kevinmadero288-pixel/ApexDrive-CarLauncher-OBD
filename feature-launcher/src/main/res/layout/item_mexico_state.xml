@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/itemStateRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="76dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="10dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_hmi_card_performance">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginEnd="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvStateName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+
+            <TextView
+                android:id="@+id/tvStateStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:textColor="@color/hmi_accent" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvStateCities"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Caption" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnViewStateOnMap"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/hmi_touch_min"
+        android:minWidth="92dp"
+        android:layout_marginEnd="8dp"
+        android:gravity="center"
+        android:paddingHorizontal="12dp"
+        android:background="@drawable/bg_hmi_button_performance"
+        android:text="Ver Mapa"
+        android:textColor="@color/hmi_text_primary"
+        android:textStyle="bold"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/btnStateDownloadAction"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/hmi_touch_min"
+        android:minWidth="128dp"
+        android:gravity="center"
+        android:paddingHorizontal="14dp"
+        android:background="@drawable/bg_hmi_accent_button"
+        android:text="Descargar"
+        android:textColor="@color/hmi_accent_on"
+        android:textStyle="bold"
+        android:textSize="13sp" />
+</LinearLayout>

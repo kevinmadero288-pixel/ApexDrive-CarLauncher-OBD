@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="@color/hmi_card_elevated"
+                android:centerColor="@color/hmi_card"
+                android:endColor="@color/hmi_canvas"
+                android:type="linear" />
+            <corners android:radius="@dimen/hmi_card_radius" />
+            <stroke
+                android:width="1.2dp"
+                android:color="@color/hmi_border" />
+        </shape>
+    </item>
+</layer-list>

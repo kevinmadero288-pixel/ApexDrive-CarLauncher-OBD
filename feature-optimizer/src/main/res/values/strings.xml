@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="opt_title">Rendimiento y Recursos Reales</string>
+    <string name="opt_mode_performance">Modo Rendimiento (2 GB RAM)</string>
+    <string name="opt_mode_quality">Modo Calidad (4+ GB RAM)</string>
+    <string name="opt_transparency_header">3 cambios reales aplicados por ApexDrive (cero falsos RAM Boosters):</string>
+    <string name="opt_transparency_perf">1. Caché de íconos acotada a 6 MB (72 px) en lugar de 16 MB (128 px).\n2. Tarjetas sólidas sin degradados, ondas ni transiciones de layout.\n3. Sondeo OBD-II relajado a 750 ms para reducir uso de CPU.</string>
+    <string name="opt_transparency_quality">1. Caché de íconos amplia de 16 MB (128 px) para nitidez HD.\n2. Degradados verticales suaves, efecto ripple y transiciones activas.\n3. Sondeo OBD-II rápido a 350 ms para respuesta inmediata.</string>
+    <string name="opt_monitor_title">Monitor Honesto del Sistema</string>
+    <string name="opt_low_storage_banner">Alerta: Queda menos del 10% de almacenamiento interno libre.</string>
+    <string name="opt_btn_clear_cache">Limpiar caché propia del Launcher</string>
+    <string name="opt_btn_storage_settings">Ajustes de Almacenamiento Android</string>
+    <string name="opt_apps_section_title">Aplicaciones instaladas (Gestión nativa Android)</string>
+    <string name="opt_btn_app_info">Info de app</string>
+    <string name="opt_tag_oem">OEM / Sistema</string>
+    <string name="opt_tag_user">Usuario</string>
+</resources>

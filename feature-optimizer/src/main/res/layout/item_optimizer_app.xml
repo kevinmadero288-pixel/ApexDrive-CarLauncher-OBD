@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/itemRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="8dp"
+    android:layout_marginBottom="6dp"
+    android:background="@drawable/bg_hmi_card_performance">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginEnd="10dp">
+
+        <TextView
+            android:id="@+id/tvAppName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Title"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/tvAppMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Caption"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnAppInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/hmi_touch_min"
+        android:minWidth="112dp"
+        android:gravity="center"
+        android:paddingHorizontal="14dp"
+        android:background="@drawable/bg_hmi_button_performance"
+        android:text="@string/opt_btn_app_info"
+        android:textColor="@color/hmi_accent"
+        android:textStyle="bold"
+        android:textSize="@dimen/hmi_body_text_size" />
+</LinearLayout>

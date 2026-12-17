@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/itemDtcRowRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/hmi_dtc_row_min_height"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_hmi_card_performance">
+
+    <!-- Barra lateral de semáforo de 6dp -->
+    <View
+        android:id="@+id/viewSeverityStripe"
+        android:layout_width="@dimen/hmi_dtc_severity_bar_width"
+        android:layout_height="match_parent"
+        android:background="@color/hmi_severity_medium" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvRowDtcCode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+
+            <TextView
+                android:id="@+id/tvRowDtcStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:textColor="@color/hmi_accent" />
+
+            <TextView
+                android:id="@+id/tvRowDtcSystem"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:gravity="end"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textAppearance="@style/TextAppearance.ApexDrive.Caption" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvRowDtcTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Body"
+            android:textColor="@color/hmi_text_primary" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/hmi_button_pressed" />
+            <corners android:radius="@dimen/hmi_button_radius" />
+            <stroke
+                android:width="@dimen/hmi_border_width"
+                android:color="@color/hmi_accent" />
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/hmi_accent_surface" />
+            <corners android:radius="@dimen/hmi_button_radius" />
+            <stroke
+                android:width="@dimen/hmi_border_width"
+                android:color="@color/hmi_accent" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/hmi_card_elevated" />
+            <corners android:radius="@dimen/hmi_button_radius" />
+            <stroke
+                android:width="@dimen/hmi_border_width"
+                android:color="@color/hmi_border" />
+        </shape>
+    </item>
+</selector>

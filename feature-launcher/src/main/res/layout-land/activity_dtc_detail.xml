@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootDtcDetail"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/hmi_canvas"
+    android:padding="@dimen/hmi_screen_padding">
+
+    <!-- Barra superior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="@dimen/hmi_card_gap">
+
+        <ImageButton
+            android:id="@+id/btnDetailBack"
+            android:layout_width="@dimen/hmi_touch_min"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:src="@drawable/ic_hmi_back"
+            android:tint="@color/hmi_text_primary"
+            android:contentDescription="@string/hmi_nav_home" />
+
+        <TextView
+            android:id="@+id/tvDetailTopTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="12dp"
+            android:text="@string/dtc_detail_title"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+    </LinearLayout>
+
+    <!-- 2 columnas en horizontal: Izquierda Ficha Resumen + Significado, Derecha Causas + Síntomas + Checks + Nota -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <!-- Columna izquierda fija/desplazable -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.9"
+            android:layout_marginEnd="@dimen/hmi_card_gap"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/cardStickyHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_hmi_card_performance"
+                    android:layout_marginBottom="@dimen/hmi_card_gap">
+
+                    <View
+                        android:id="@+id/viewHeaderSeverityBar"
+                        android:layout_width="@dimen/hmi_dtc_severity_bar_width"
+                        android:layout_height="match_parent"
+                        android:background="@color/hmi_severity_medium" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:padding="@dimen/hmi_card_padding">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:id="@+id/tvDetailCode"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+
+                            <TextView
+                                android:id="@+id/tvDetailSeverityBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:textStyle="bold"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvDetailOriginBadge"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="@style/TextAppearance.ApexDrive.Caption" />
+
+                        <TextView
+                            android:id="@+id/tvDetailTitleEs"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+
+                        <TextView
+                            android:id="@+id/tvDetailSystem"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="@style/TextAppearance.ApexDrive.Caption" />
+
+                        <TextView
+                            android:id="@+id/tvDetailDrivingAdvice"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textStyle="bold"
+                            android:textColor="@color/hmi_text_primary"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Tarjeta 1: Significado -->
+                <LinearLayout
+                    android:id="@+id/cardMeaning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_hmi_card_performance"
+                    android:padding="@dimen/hmi_card_padding"
+                    android:layout_marginBottom="@dimen/hmi_card_gap">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="1. ¿Qué significa en lenguaje simple?"
+                        android:textColor="@color/hmi_accent"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPlainExplanation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+                </LinearLayout>
+
+                <!-- Tarjeta 5: Nota pre-borrado -->
+                <LinearLayout
+                    android:id="@+id/cardPreClearNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_hmi_oem_strip"
+                    android:padding="@dimen/hmi_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="5. Nota antes de borrar (Modo 04)"
+                        android:textColor="@color/hmi_oem_badge"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPreClearNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Columna derecha: Causas 1..6 + Síntomas + Primeras comprobaciones -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Tarjeta 2: Causas probables 1..6 -->
+                <LinearLayout
+                    android:id="@+id/cardProbableCauses"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_hmi_card_performance"
+                    android:padding="@dimen/hmi_card_padding"
+                    android:layout_marginBottom="@dimen/hmi_card_gap">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="2. Causas probables (de más común/barata a más severa)"
+                        android:textColor="@color/hmi_accent"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvProbableCauses"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+                </LinearLayout>
+
+                <!-- Tarjeta 3: Síntomas -->
+                <LinearLayout
+                    android:id="@+id/cardSymptoms"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_hmi_card_performance"
+                    android:padding="@dimen/hmi_card_padding"
+                    android:layout_marginBottom="@dimen/hmi_card_gap">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="3. Síntomas habituales"
+                        android:textColor="@color/hmi_accent"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvSymptoms"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+                </LinearLayout>
+
+                <!-- Tarjeta 4: Primeras comprobaciones -->
+                <LinearLayout
+                    android:id="@+id/cardFirstChecks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_hmi_card_performance"
+                    android:padding="@dimen/hmi_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="4. Primeras comprobaciones seguras"
+                        android:textColor="@color/hmi_accent"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFirstChecks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</LinearLayout>

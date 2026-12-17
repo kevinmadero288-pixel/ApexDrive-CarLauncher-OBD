@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmi_app_name">ApexDrive</string>
+    <string name="hmi_nav_home">Inicio</string>
+    <string name="hmi_nav_navigation">Navegar</string>
+    <string name="hmi_nav_radio">Radio FM</string>
+    <string name="hmi_nav_phone">Teléfono</string>
+    <string name="hmi_nav_obd">OBD-II</string>
+    <string name="hmi_nav_apps">Apps</string>
+    <string name="hmi_nav_optimizer">Rendimiento</string>
+    <string name="hmi_nav_theme">Tema</string>
+
+    <!-- Recomendaciones del Optimizador (claves honestas sin RAM booster falso) -->
+    <string name="opt_rec_perf_title">Activar Modo Rendimiento</string>
+    <string name="opt_rec_perf_detail">Se detectó memoria ajustada. Reduce caché de íconos a 6 MB y desactiva degradados y ondas.</string>
+    <string name="opt_rec_storage_title">Espacio interno menor al 10%</string>
+    <string name="opt_rec_storage_detail">Libera espacio en Ajustes de almacenamiento de Android para evitar cierres del sistema.</string>
+    <string name="opt_rec_cache_title">Limpiar caché propia del Launcher</string>
+    <string name="opt_rec_cache_detail">Borra miniaturas temporales de íconos generadas por ApexDrive sin afectar otras apps.</string>
+    <string name="opt_rec_apps_title">Revisar aplicaciones instaladas</string>
+    <string name="opt_rec_apps_detail">Abre Información de la app en Android para desinstalar o gestionar apps pesadas manualmente.</string>
+</resources>

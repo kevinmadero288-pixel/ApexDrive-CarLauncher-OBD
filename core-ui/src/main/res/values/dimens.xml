@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Targets táctiles seguros (>= 56dp - 64dp) -->
+    <dimen name="hmi_touch_min">56dp</dimen>
+    <dimen name="hmi_touch_primary">64dp</dimen>
+    <dimen name="hmi_dtc_row_min_height">76dp</dimen>
+    <dimen name="hmi_dtc_severity_bar_width">6dp</dimen>
+
+    <!-- Geometría Dock y Tarjetas (base compacta para pantallas < 380dp alto) -->
+    <dimen name="hmi_dock_width_land">76dp</dimen>
+    <dimen name="hmi_dock_height_port">84dp</dimen>
+    <dimen name="hmi_card_radius">14dp</dimen>
+    <dimen name="hmi_button_radius">12dp</dimen>
+    <dimen name="hmi_border_width">1dp</dimen>
+    <dimen name="hmi_screen_padding">8dp</dimen>
+    <dimen name="hmi_card_padding">10dp</dimen>
+    <dimen name="hmi_card_gap">8dp</dimen>
+
+    <!-- Tipografía HMI -->
+    <dimen name="hmi_speed_text_size">42sp</dimen>
+    <dimen name="hmi_metric_text_size">20sp</dimen>
+    <dimen name="hmi_title_text_size">17sp</dimen>
+    <dimen name="hmi_body_text_size">15sp</dimen>
+    <dimen name="hmi_caption_text_size">13sp</dimen>
+</resources>

@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootOnboarding"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/hmi_canvas"
+    android:padding="@dimen/hmi_screen_padding">
+
+    <!-- Encabezado con indicador de paso -->
+    <LinearLayout
+        android:id="@+id/topBarOnboarding"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="@dimen/hmi_card_gap">
+
+        <ImageButton
+            android:id="@+id/btnCloseOnboarding"
+            android:layout_width="@dimen/hmi_touch_min"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:src="@drawable/ic_hmi_back"
+            android:tint="@color/hmi_text_primary"
+            android:contentDescription="@string/hmi_nav_home" />
+
+        <TextView
+            android:id="@+id/tvOnboardingStepHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="12dp"
+            android:text="@string/onb_step1_title"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+
+        <TextView
+            android:id="@+id/btnSkipOnboarding"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:text="Omitir"
+            android:textColor="@color/hmi_text_secondary"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <FrameLayout
+            android:id="@+id/cardStepContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hmi_card_performance"
+            android:padding="@dimen/hmi_card_padding">
+
+            <!-- PASO 1: Perfil de Hardware -->
+            <LinearLayout
+                android:id="@+id/step1Hardware"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvDetectedHardware"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Elige el perfil visual según la memoria RAM de tu estéreo:"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+
+                <TextView
+                    android:id="@+id/btnStep1Perf"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/hmi_touch_primary"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:background="@drawable/bg_hmi_button_performance"
+                    android:text="Modo Rendimiento (Recomendado 1–2 GB RAM • ≤ 95 MB PSS)"
+                    android:textColor="@color/hmi_text_primary"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnStep1Quality"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/hmi_touch_primary"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:background="@drawable/bg_hmi_button_performance"
+                    android:text="Modo Calidad (Estéreos de 4+ GB RAM • Degradados y caché 16 MB)"
+                    android:textColor="@color/hmi_text_primary"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp">
+
+                    <TextView
+                        android:id="@+id/btnUnitsMetric"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="Unidades: km/h • °C"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnUnitsImperial"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="Unidades: mph • °F"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- PASO 2: Home por defecto + Guía Ajustes de Fábrica -->
+            <LinearLayout
+                android:id="@+id/step2DefaultHome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvDefaultHomeStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/onb_step2_factory_guide"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+
+                <TextView
+                    android:id="@+id/btnOpenHomeSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/hmi_touch_primary"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_hmi_accent_button"
+                    android:text="Seleccionar ApexDrive como Inicio Predeterminado"
+                    android:textColor="@color/hmi_accent_on"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- PASO 3: Cuadrícula 2x2 de Apps OEM Chinas -->
+            <LinearLayout
+                android:id="@+id/step3OemApps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Detectamos automáticamente las apps de fábrica de tu estéreo. Toca cualquiera para cambiarla:"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:id="@+id/btnOemSlotRadio"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_primary"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:background="@drawable/bg_hmi_oem_strip"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnOemSlotDsp"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_primary"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:background="@drawable/bg_hmi_oem_strip"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:id="@+id/btnOemSlotPhone"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_primary"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:background="@drawable/bg_hmi_oem_strip"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnOemSlotCanbus"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_primary"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:background="@drawable/bg_hmi_oem_strip"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- PASO 4: Permisos Opcionales -->
+            <LinearLayout
+                android:id="@+id/step4Permissions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ApexDrive opera 100% sin internet y sin cuenta. Estos permisos son opcionales según las funciones que uses:"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+
+                <TextView
+                    android:id="@+id/btnRequestBtPermission"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/hmi_touch_primary"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:background="@drawable/bg_hmi_button_performance"
+                    android:text="Conceder Permiso Bluetooth OBD-II (ELM327)"
+                    android:textColor="@color/hmi_accent"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnOpenMediaListenerPerm"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/hmi_touch_primary"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:background="@drawable/bg_hmi_button_performance"
+                    android:text="Acceso a Notificaciones Multimedia (Título y Artista)"
+                    android:textColor="@color/hmi_text_primary"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Barra inferior de navegación de pasos -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/hmi_card_gap">
+
+        <TextView
+            android:id="@+id/btnPrevStep"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:gravity="center"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:text="Anterior"
+            android:textColor="@color/hmi_text_primary"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnNextOrFinish"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:layout_weight="1.4"
+            android:layout_marginStart="6dp"
+            android:gravity="center"
+            android:background="@drawable/bg_hmi_accent_button"
+            android:text="Siguiente"
+            android:textColor="@color/hmi_accent_on"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

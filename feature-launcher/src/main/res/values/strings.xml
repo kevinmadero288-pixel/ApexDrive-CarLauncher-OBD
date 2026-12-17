@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="launcher_title">ApexDrive Cabina</string>
+    <string name="launcher_dock_toggle_l">Dock: IZQ</string>
+    <string name="launcher_dock_toggle_r">Dock: DER</string>
+    <string name="launcher_open_nav">Abrir Navegación</string>
+    <string name="launcher_open_music">Abrir Música</string>
+    <string name="launcher_grant_media_perm">Activar lectura de canción (opcional)</string>
+    <string name="launcher_obd_connect_btn">Conexión OBD</string>
+    <string name="launcher_dtc_scanner_btn">Escáner DTC</string>
+    <string name="launcher_obd_disconnected_hint">Sin datos en vivo (conecta ELM327 para ver RPM, temperatura, voltaje y Check Engine reales).</string>
+    <string name="launcher_clone_v21_badge">Modo compatibilidad ELM327 v2.1 activo</string>
+
+    <!-- Onboarding M1 -->
+    <string name="onb_title">Configuración Inicial ApexDrive</string>
+    <string name="onb_step1_title">Paso 1 de 4 • Perfil de Hardware</string>
+    <string name="onb_step2_title">Paso 2 de 4 • Launcher Predeterminado</string>
+    <string name="onb_step2_factory_guide">Guía estéreos chinos (FYT / TS10 / Allwinner / MTK):\nSi Android no recuerda el Launcher al reiniciar ACC, entra a Ajustes del Auto → Ajustes de Fábrica (códigos habituales: 126, 8888, 3368 o 1617) → Selección de Launcher / UI → elige ApexDrive.</string>
+    <string name="onb_step3_title">Paso 3 de 4 • Accesos OEM 2×2</string>
+    <string name="onb_step4_title">Paso 4 de 4 • Permisos Opcionales (100% Offline)</string>
+
+    <!-- Cajón de Apps -->
+    <string name="drawer_title">Aplicaciones y Funciones OEM</string>
+    <string name="drawer_search_hint">Buscar aplicación...</string>
+
+    <!-- Conexión OBD M4 -->
+    <string name="obd_title">Conexión OBD-II (ELM327)</string>
+    <string name="obd_mcu_bt_guide">Nota para Bluetooth de estéreos chinos:\nMuchos estéreos FYT/TS10 gestionan el vínculo Bluetooth en la app \"Teléfono BT\" de fábrica y NO en Ajustes de Android. Vincula primero el ELM327 allí (PIN 1234 o 0000) y luego selecciónalo abajo.</string>
+
+    <!-- Diagnóstico DTC M5 -->
+    <string name="dtc_scanner_title">Diagnóstico OBD-II y Códigos DTC</string>
+    <string name="dtc_detail_title">Ficha Técnica de Código DTC</string>
+</resources>

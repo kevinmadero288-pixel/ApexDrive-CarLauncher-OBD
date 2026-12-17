@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootObdConnect"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/hmi_canvas"
+    android:padding="@dimen/hmi_screen_padding">
+
+    <!-- Barra superior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="@dimen/hmi_card_gap">
+
+        <ImageButton
+            android:id="@+id/btnObdBack"
+            android:layout_width="@dimen/hmi_touch_min"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:src="@drawable/ic_hmi_back"
+            android:tint="@color/hmi_text_primary"
+            android:contentDescription="@string/hmi_nav_home" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="12dp"
+            android:text="@string/obd_title"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+
+        <TextView
+            android:id="@+id/btnGoToDtcFromObd"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:text="Ir a Escáner DTC"
+            android:textColor="@color/hmi_accent"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Stepper 2 fases: Adaptador -> ECU + Banner no bloqueante para clones v2.1 -->
+            <LinearLayout
+                android:id="@+id/cardObdStepper"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hmi_card_performance"
+                android:padding="@dimen/hmi_card_padding"
+                android:layout_marginBottom="@dimen/hmi_card_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvPhase1Adapter"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="1. Adaptador ELM327: Pendiente"
+                        android:textStyle="bold"
+                        android:textColor="@color/hmi_text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvPhase2Ecu"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="2. Computadora ECU: Pendiente"
+                        android:textStyle="bold"
+                        android:textColor="@color/hmi_text_secondary" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvConnectionDetailMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+
+                <!-- Banner informativo NO bloqueante para clones ELM327 v2.1 -->
+                <TextView
+                    android:id="@+id/tvCloneV21Banner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:padding="10dp"
+                    android:background="@drawable/bg_hmi_oem_strip"
+                    android:text="Clon ELM327 v2.1 detectado: ApexDrive activó automáticamente el modo de compatibilidad básico (sin comandos AT avanzados) para operar sin cortes."
+                    android:textColor="@color/hmi_oem_badge"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <TextView
+                        android:id="@+id/btnToggleAutoConnect"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="Reconexión ACC: SÍ"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnDisconnectObd"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="Desconectar"
+                        android:textColor="@color/hmi_severity_high"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 3 Pestañas: BT Clásico / BLE (10 s) / Wi-Fi TCP -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="@dimen/hmi_card_gap">
+
+                <TextView
+                    android:id="@+id/tabBtClassic"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/hmi_touch_min"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_hmi_button_performance"
+                    android:text="BT Clásico"
+                    android:textColor="@color/hmi_text_primary"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tabBle"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/hmi_touch_min"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="4dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_hmi_button_performance"
+                    android:text="BLE 4.0 (10 s)"
+                    android:textColor="@color/hmi_text_primary"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tabWifi"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/hmi_touch_min"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_hmi_button_performance"
+                    android:text="Wi-Fi TCP"
+                    android:textColor="@color/hmi_text_primary"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Guía específica para Bluetooth MCU de estéreos chinos -->
+            <LinearLayout
+                android:id="@+id/cardChineseBtGuide"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hmi_oem_strip"
+                android:padding="@dimen/hmi_card_padding"
+                android:layout_marginBottom="@dimen/hmi_card_gap">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/obd_mcu_bt_guide"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <TextView
+                        android:id="@+id/btnOpenOemBtApp"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="Abrir Teléfono BT OEM"
+                        android:textColor="@color/hmi_oem_badge"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnOpenAndroidBtSettings"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="Ajustes BT Android"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Panel BT Clásico / BLE -->
+            <LinearLayout
+                android:id="@+id/panelBtList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hmi_card_performance"
+                android:padding="@dimen/hmi_card_padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:id="@+id/tvDeviceListStatus"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+
+                    <TextView
+                        android:id="@+id/btnRefreshOrScanDevices"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:gravity="center"
+                        android:paddingHorizontal="14dp"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="Actualizar"
+                        android:textColor="@color/hmi_accent"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvObdDevices"
+                    android:layout_width="match_parent"
+                    android:layout_height="260dp"
+                    android:nestedScrollingEnabled="true" />
+            </LinearLayout>
+
+            <!-- Panel Wi-Fi TCP 192.168.0.10:35000 -->
+            <LinearLayout
+                android:id="@+id/panelWifiForm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hmi_card_performance"
+                android:padding="@dimen/hmi_card_padding"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Adaptador ELM327 Wi-Fi TCP (sin internet; conéctate a la red Wi-Fi del adaptador):"
+                    android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <EditText
+                        android:id="@+id/etWifiHost"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1.6"
+                        android:layout_marginEnd="8dp"
+                        android:paddingHorizontal="12dp"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="192.168.0.10"
+                        android:hint="IP (192.168.0.10)"
+                        android:inputType="textUri"
+                        android:textColor="@color/hmi_text_primary" />
+
+                    <EditText
+                        android:id="@+id/etWifiPort"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="0.8"
+                        android:paddingHorizontal="12dp"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="35000"
+                        android:hint="Puerto"
+                        android:inputType="number"
+                        android:textColor="@color/hmi_text_primary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:id="@+id/btnPresetAvdSimulator"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="Preset Simulador AVD (10.0.2.2)"
+                        android:textColor="@color/hmi_text_secondary"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnConnectWifiObd"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_hmi_accent_button"
+                        android:text="Conectar Wi-Fi ELM327"
+                        android:textColor="@color/hmi_accent_on"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

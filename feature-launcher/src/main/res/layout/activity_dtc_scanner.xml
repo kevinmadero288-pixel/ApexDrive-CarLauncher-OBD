@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootDtcScanner"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/hmi_canvas"
+    android:padding="@dimen/hmi_screen_padding">
+
+    <!-- Barra superior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="@dimen/hmi_card_gap">
+
+        <ImageButton
+            android:id="@+id/btnScannerBack"
+            android:layout_width="@dimen/hmi_touch_min"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:src="@drawable/ic_hmi_back"
+            android:tint="@color/hmi_text_primary"
+            android:contentDescription="@string/hmi_nav_home" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="12dp"
+            android:text="@string/dtc_scanner_title"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+
+        <TextView
+            android:id="@+id/btnScannerOpenConnection"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:text="Adaptador OBD"
+            android:textColor="@color/hmi_accent"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Panel de acciones principales y estado agrupado -->
+    <LinearLayout
+        android:id="@+id/cardScannerControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_hmi_card_performance"
+        android:padding="@dimen/hmi_card_padding"
+        android:layout_marginBottom="@dimen/hmi_card_gap">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnRunDtcScan"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/hmi_touch_primary"
+                android:layout_weight="1.2"
+                android:layout_marginEnd="6dp"
+                android:gravity="center"
+                android:background="@drawable/bg_hmi_accent_button"
+                android:text="Escanear Vehículo"
+                android:textColor="@color/hmi_accent_on"
+                android:textStyle="bold"
+                android:textSize="@dimen/hmi_body_text_size" />
+
+            <TextView
+                android:id="@+id/btnClearDtcMode04"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/hmi_touch_primary"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="4dp"
+                android:gravity="center"
+                android:background="@drawable/bg_hmi_button_performance"
+                android:text="Borrar Fallas (04)"
+                android:textColor="@color/hmi_severity_high"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnToggleCatalogSearch"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/hmi_touch_primary"
+                android:layout_weight="0.9"
+                android:layout_marginStart="6dp"
+                android:gravity="center"
+                android:background="@drawable/bg_hmi_button_performance"
+                android:text="Catálogo Offline"
+                android:textColor="@color/hmi_text_primary"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etOfflineDtcQuery"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:layout_marginTop="8dp"
+            android:paddingHorizontal="12dp"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:hint="Buscar código (ej. P0420, P1352, catalizador, MAF)..."
+            android:textColor="@color/hmi_text_primary"
+            android:textColorHint="@color/hmi_text_muted"
+            android:inputType="textCapCharacters"
+            android:maxLines="1"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvScanSummaryBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvDtcList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

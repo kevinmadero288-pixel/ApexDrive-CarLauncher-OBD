@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootAppDrawer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/hmi_canvas"
+    android:padding="@dimen/hmi_screen_padding">
+
+    <!-- Barra superior con búsqueda colapsada -->
+    <LinearLayout
+        android:id="@+id/topBarDrawer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="@dimen/hmi_card_gap">
+
+        <ImageButton
+            android:id="@+id/btnDrawerBack"
+            android:layout_width="@dimen/hmi_touch_min"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:src="@drawable/ic_hmi_back"
+            android:tint="@color/hmi_text_primary"
+            android:contentDescription="@string/hmi_nav_home" />
+
+        <TextView
+            android:id="@+id/tvDrawerTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="12dp"
+            android:text="@string/drawer_title"
+            android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+
+        <EditText
+            android:id="@+id/etDrawerSearch"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="10dp"
+            android:paddingHorizontal="12dp"
+            android:background="@drawable/bg_hmi_card_performance"
+            android:hint="@string/drawer_search_hint"
+            android:textColor="@color/hmi_text_primary"
+            android:textColorHint="@color/hmi_text_muted"
+            android:inputType="text"
+            android:maxLines="1"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnToggleSearch"
+            android:layout_width="@dimen/hmi_touch_min"
+            android:layout_height="@dimen/hmi_touch_min"
+            android:background="@drawable/bg_hmi_button_performance"
+            android:src="@drawable/ic_hmi_search"
+            android:tint="@color/hmi_accent"
+            android:contentDescription="@string/drawer_search_hint" />
+    </LinearLayout>
+
+    <!-- Franja superior fija OEM (Radio, DSP, Teléfono, CANBUS, Ajustes) -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:fillViewport="true"
+        android:layout_marginBottom="@dimen/hmi_card_gap">
+
+        <LinearLayout
+            android:id="@+id/oemStripContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_hmi_oem_strip"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/btnStripRadio"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/hmi_touch_min"
+                android:layout_weight="1"
+                android:minWidth="124dp"
+                android:layout_marginEnd="6dp"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:background="@drawable/bg_hmi_button_performance"
+                android:text="Radio FM"
+                android:textColor="@color/hmi_oem_badge"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnStripDsp"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/hmi_touch_min"
+                android:layout_weight="1"
+                android:minWidth="124dp"
+                android:layout_marginEnd="6dp"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:background="@drawable/bg_hmi_button_performance"
+                android:text="DSP / EQ"
+                android:textColor="@color/hmi_oem_badge"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnStripPhone"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/hmi_touch_min"
+                android:layout_weight="1"
+                android:minWidth="124dp"
+                android:layout_marginEnd="6dp"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:background="@drawable/bg_hmi_button_performance"
+                android:text="Teléfono BT"
+                android:textColor="@color/hmi_oem_badge"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnStripCanbus"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/hmi_touch_min"
+                android:layout_weight="1"
+                android:minWidth="124dp"
+                android:layout_marginEnd="6dp"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:background="@drawable/bg_hmi_button_performance"
+                android:text="Auto / CANBUS"
+                android:textColor="@color/hmi_oem_badge"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnStripAndroidSettings"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/hmi_touch_min"
+                android:layout_weight="1"
+                android:minWidth="124dp"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:background="@drawable/bg_hmi_button_performance"
+                android:text="Ajustes Android"
+                android:textColor="@color/hmi_text_primary"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAppGrid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>
