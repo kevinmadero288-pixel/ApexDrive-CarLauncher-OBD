@@ -3,10 +3,12 @@ package com.carlauncher.launcher.ui.onboarding
 import android.Manifest
 import android.os.Build
 import android.os.Bundle
+import com.carlauncher.launcher.ui.common.HmiUiFormatters
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -42,6 +44,7 @@ class OnboardingActivity : AppCompatActivity() {
     private lateinit var binding: ActivityOnboardingBinding
     private var currentStep = 1
     private var installedApps: List<InstalledAppInfo> = emptyList()
+    private var selectedProfile: PerformanceProfile = PerformanceProfile.QUALITY
 
     private val btPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -59,6 +62,11 @@ class OnboardingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityOnboardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        HmiUiFormatters.enableStickyImmersiveMode(window)
+        HmiUiFormatters.applySafeSystemInsets(binding.root)
+
+        selectedProfile = optimizerRepository.performanceConfig.value.profile
+        applyProfileSelectionUi(selectedProfile)
 
         lifecycleScope.launch {
             val snap = optimizerRepository.refreshSystemSnapshot()
@@ -94,14 +102,10 @@ class OnboardingActivity : AppCompatActivity() {
         binding.btnSkipOnboarding.setOnClickListener { completeAndFinish() }
 
         binding.btnStep1Perf.setOnClickListener {
-            lifecycleScope.launch {
-                optimizerRepository.setPerformanceProfile(PerformanceProfile.PERFORMANCE)
-            }
+            selectHardwareProfile(PerformanceProfile.PERFORMANCE)
         }
         binding.btnStep1Quality.setOnClickListener {
-            lifecycleScope.launch {
-                optimizerRepository.setPerformanceProfile(PerformanceProfile.QUALITY)
-            }
+            selectHardwareProfile(PerformanceProfile.QUALITY)
         }
         binding.btnUnitsMetric.setOnClickListener {
             lifecycleScope.launch { preferencesRepository.setUnitSystem(UnitSystem.METRIC) }
@@ -145,6 +149,11 @@ class OnboardingActivity : AppCompatActivity() {
         }
 
         binding.btnNextOrFinish.setOnClickListener {
+            if (currentStep == 1) {
+                lifecycleScope.launch {
+                    optimizerRepository.setPerformanceProfile(selectedProfile)
+                }
+            }
             if (currentStep < 4) {
                 currentStep++
                 renderStep()
@@ -152,6 +161,47 @@ class OnboardingActivity : AppCompatActivity() {
                 completeAndFinish()
             }
         }
+    }
+
+    private fun selectHardwareProfile(profile: PerformanceProfile) {
+        selectedProfile = profile
+        applyProfileSelectionUi(profile)
+        lifecycleScope.launch {
+            optimizerRepository.setPerformanceProfile(profile)
+        }
+    }
+
+    private fun applyProfileSelectionUi(profile: PerformanceProfile) {
+        val isPerf = profile == PerformanceProfile.PERFORMANCE
+        val selectedRes = com.carlauncher.ui.R.drawable.bg_hmi_option_card_selected
+        val unselectedRes = com.carlauncher.ui.R.drawable.bg_hmi_option_card_unselected
+        val accentColor = ContextCompat.getColor(this, com.carlauncher.ui.R.color.hmi_accent)
+        val primaryColor = ContextCompat.getColor(this, com.carlauncher.ui.R.color.hmi_text_primary)
+
+        setBackgroundPreservingPadding(binding.btnStep1Perf, if (isPerf) selectedRes else unselectedRes)
+        setBackgroundPreservingPadding(binding.btnStep1Quality, if (!isPerf) selectedRes else unselectedRes)
+
+        binding.btnStep1Perf.isSelected = isPerf
+        binding.btnStep1Quality.isSelected = !isPerf
+        binding.ivStep1PerfCheck.visibility = if (isPerf) View.VISIBLE else View.INVISIBLE
+        binding.ivStep1QualityCheck.visibility = if (!isPerf) View.VISIBLE else View.INVISIBLE
+
+        binding.tvStep1PerfTitle.setTextColor(if (isPerf) accentColor else primaryColor)
+        binding.tvStep1QualityTitle.setTextColor(if (!isPerf) accentColor else primaryColor)
+        binding.tvStep1ActiveSummary.text = if (isPerf) {
+            "Perfil activo: Modo Rendimiento (aplicado y guardado)"
+        } else {
+            "Perfil activo: Modo Calidad (aplicado y guardado)"
+        }
+    }
+
+    private fun setBackgroundPreservingPadding(view: View, drawableRes: Int) {
+        val l = view.paddingLeft
+        val t = view.paddingTop
+        val r = view.paddingRight
+        val b = view.paddingBottom
+        view.setBackgroundResource(drawableRes)
+        view.setPadding(l, t, r, b)
     }
 
     private fun pickSlot(slot: OemAppSlot) {
@@ -164,6 +214,7 @@ class OnboardingActivity : AppCompatActivity() {
 
     private fun completeAndFinish() {
         lifecycleScope.launch {
+            optimizerRepository.setPerformanceProfile(selectedProfile)
             preferencesRepository.setOnboardingCompleted(true)
             finish()
         }
@@ -203,24 +254,22 @@ class OnboardingActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     optimizerRepository.performanceConfig.collect { cfg ->
+                        selectedProfile = cfg.profile
                         HmiPerformanceBinder.bind(
                             config = cfg,
                             cards = listOf(binding.cardStepContainer),
                             buttons = listOf(
                                 binding.btnCloseOnboarding,
                                 binding.btnSkipOnboarding,
-                                binding.btnStep1Perf,
-                                binding.btnStep1Quality,
                                 binding.btnUnitsMetric,
                                 binding.btnUnitsImperial,
                                 binding.btnRequestBtPermission,
                                 binding.btnOpenMediaListenerPerm,
                                 binding.btnPrevStep
-                            )
+                            ),
+                            animatedContainers = listOf(binding.rootOnboarding)
                         )
-                        val isPerf = cfg.profile == PerformanceProfile.PERFORMANCE
-                        binding.btnStep1Perf.isSelected = isPerf
-                        binding.btnStep1Quality.isSelected = !isPerf
+                        applyProfileSelectionUi(cfg.profile)
                     }
                 }
 

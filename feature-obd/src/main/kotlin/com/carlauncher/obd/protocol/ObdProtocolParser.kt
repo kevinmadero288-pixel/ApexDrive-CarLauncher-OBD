@@ -66,6 +66,48 @@ object ObdProtocolParser {
         return BUS_ABORT_TOKENS.any { upper.contains(it) }
     }
 
+    fun isValidMode01Pid00Response(raw: String): Boolean {
+        if (raw.isBlank() || hasBusAbortError(raw)) return false
+        val lines = cleanLines(raw, echoedCommand = "0100")
+        for (line in lines) {
+            val upper = line.uppercase(Locale.ROOT)
+            if (upper.contains("NO DATA") || upper.contains("7F01") || upper.contains("7F 01")) continue
+            val tokens = upper.split(Regex("\\s+")).filter { it.isNotEmpty() }
+            val normalizedCompact = if (tokens.size >= 2 && tokens.first().length == 3 && isPureHex(tokens.first())) {
+                // Encabezado CAN 11-bit (ej. 7E8 06 41 00 ...)
+                tokens.drop(1).joinToString("")
+            } else {
+                line.replace(" ", "").uppercase(Locale.ROOT)
+            }
+            if (!isPureHex(normalizedCompact)) continue
+            if (findByteAlignedMarker(normalizedCompact, "4100") >= 0) {
+                return true
+            }
+        }
+        return false
+    }
+
+    fun isOnlySearchingOrTransient(raw: String): Boolean {
+        if (raw.isBlank() || hasBusAbortError(raw)) return false
+        val upper = raw.uppercase(Locale.ROOT)
+        val hasTransient = upper.contains("SEARCHING") ||
+            (upper.contains("BUS INIT") && !upper.contains("ERROR"))
+        return hasTransient && cleanLines(raw, echoedCommand = "0100").isEmpty()
+    }
+
+    fun sanitizeRawForLog(raw: String, maxChars: Int = 180): String {
+        val cleaned = raw
+            .replace("\u0000", "")
+            .replace(">", " ")
+            .replace("\r\n", " | ")
+            .replace("\r", " | ")
+            .replace("\n", " | ")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+        if (cleaned.isEmpty()) return "(vacío)"
+        return if (cleaned.length <= maxChars) cleaned else cleaned.take(maxChars - 1) + "…"
+    }
+
     fun parseRpm(raw: String): Int? {
         val bytes = extractMode01PayloadBytes(raw, expectedPidHex = "0C", neededBytes = 2) ?: return null
         return ((bytes[0] * 256) + bytes[1]) / 4

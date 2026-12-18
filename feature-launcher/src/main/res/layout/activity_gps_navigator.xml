@@ -5,13 +5,14 @@
     android:layout_height="match_parent"
     android:background="@color/hmi_canvas">
 
-    <!-- Mapa fluido a pantalla completa -->
-    <org.osmdroid.views.MapView
-        android:id="@+id/fullMapView"
+    <!-- Lienzo Vectorial MapLibre GL a pantalla completa -->
+    <FrameLayout
+        android:id="@+id/fullMapContainer"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:background="#0C0F16" />
 
-    <!-- Barra flotante superior -->
+    <!-- Barra flotante superior cristal -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -22,9 +23,11 @@
 
         <ImageButton
             android:id="@+id/btnNavBack"
-            android:layout_width="@dimen/hmi_touch_min"
-            android:layout_height="@dimen/hmi_touch_min"
-            android:background="@drawable/bg_hmi_card_performance"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_hmi_hud_glass"
+            android:padding="13dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_hmi_back"
             android:tint="@color/hmi_text_primary"
             android:contentDescription="@string/hmi_nav_home" />
@@ -32,26 +35,87 @@
         <TextView
             android:id="@+id/btnSearchDestination"
             android:layout_width="0dp"
-            android:layout_height="@dimen/hmi_touch_min"
+            android:layout_height="52dp"
             android:layout_weight="1"
             android:layout_marginHorizontal="10dp"
             android:gravity="center_vertical"
-            android:paddingHorizontal="16dp"
-            android:background="@drawable/bg_hmi_card_performance"
+            android:paddingHorizontal="18dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:background="@drawable/bg_hmi_hud_glass"
             android:text="Buscar ciudad o destino en México (Offline)..."
             android:textColor="@color/hmi_text_primary"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btnOpenMexicoStates"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/hmi_touch_min"
+            android:layout_height="52dp"
             android:gravity="center"
-            android:paddingHorizontal="14dp"
-            android:background="@drawable/bg_hmi_oem_strip"
-            android:text="Estados México (32)"
-            android:textColor="@color/hmi_oem_badge"
+            android:paddingHorizontal="16dp"
+            android:background="@drawable/bg_hmi_accent_button"
+            android:text="Estados MX (32)"
+            android:textColor="@color/hmi_accent_on"
+            android:textSize="13.5sp"
             android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Controles flotantes laterales derechos: Recentrar + Zoom +/- -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|end"
+        android:layout_marginEnd="14dp"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <ImageButton
+            android:id="@+id/btnCenterMyCar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_hmi_fab_translucent"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_hmi_my_location"
+            android:tint="@color/hmi_text_secondary"
+            android:contentDescription="Recentrar auto" />
+
+        <LinearLayout
+            android:layout_width="48dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_hmi_zoom_pill">
+
+            <ImageButton
+                android:id="@+id/btnFullMapZoomIn"
+                android:layout_width="48dp"
+                android:layout_height="46dp"
+                android:background="@android:color/transparent"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_hmi_plus"
+                android:tint="@color/hmi_text_primary"
+                android:contentDescription="Acercar mapa" />
+
+            <View
+                android:layout_width="28dp"
+                android:layout_height="1dp"
+                android:layout_gravity="center_horizontal"
+                android:background="#26FFFFFF" />
+
+            <ImageButton
+                android:id="@+id/btnFullMapZoomOut"
+                android:layout_width="48dp"
+                android:layout_height="46dp"
+                android:background="@android:color/transparent"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_hmi_minus"
+                android:tint="@color/hmi_text_primary"
+                android:contentDescription="Alejar mapa" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- HUD inferior flotante estilo cabina de lujo -->
@@ -67,23 +131,25 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp"
+            android:paddingHorizontal="18dp"
             android:paddingVertical="10dp"
-            android:background="@drawable/bg_hmi_card_performance">
+            android:background="@drawable/bg_hmi_hud_glass">
 
             <TextView
                 android:id="@+id/tvNavHudSpeed"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="-- km/h"
+                android:text="0 km/h"
                 android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
 
             <TextView
                 android:id="@+id/tvNavHudMeta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="GPS Satelital • México"
-                android:textAppearance="@style/TextAppearance.ApexDrive.Caption" />
+                android:layout_marginTop="2dp"
+                android:text="Mapa Vectorial • México"
+                android:textColor="@color/hmi_text_secondary"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <View
@@ -92,26 +158,15 @@
             android:layout_weight="1" />
 
         <TextView
-            android:id="@+id/btnCenterMyCar"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/hmi_touch_min"
-            android:layout_marginEnd="8dp"
-            android:gravity="center"
-            android:paddingHorizontal="14dp"
-            android:background="@drawable/bg_hmi_card_performance"
-            android:text="Seguir Mi Auto"
-            android:textColor="@color/hmi_accent"
-            android:textStyle="bold" />
-
-        <TextView
             android:id="@+id/btnExternalGpsApp"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/hmi_touch_min"
+            android:layout_height="50dp"
             android:gravity="center"
-            android:paddingHorizontal="14dp"
-            android:background="@drawable/bg_hmi_accent_button"
-            android:text="Abrir App GPS Externa"
-            android:textColor="@color/hmi_accent_on"
+            android:paddingHorizontal="18dp"
+            android:background="@drawable/bg_hmi_hud_glass"
+            android:text="App GPS Externa"
+            android:textColor="@color/hmi_text_primary"
+            android:textSize="13.5sp"
             android:textStyle="bold" />
     </LinearLayout>
 </FrameLayout>

@@ -24,4 +24,11 @@
     <color name="hmi_severity_medium">#B45309</color>
     <color name="hmi_severity_high">#C2410C</color>
     <color name="hmi_severity_critical">#B91C1C</color>
+
+    <!-- Premium cockpit (v2.0.1) variantes Día -->
+    <color name="hmi_fab_surface">#BFFFFFFF</color>
+    <color name="hmi_chip_surface">#14000000</color>
+    <color name="hmi_btn_fill">#0369A1</color>
+    <color name="hmi_on_white_button">#0F172A</color>
+    <color name="hmi_status_warn">#B45309</color>
 </resources>

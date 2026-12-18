@@ -235,6 +235,12 @@ class BleObdTransport @Inject constructor(
         }
     }
 
+    override suspend fun purgeInputBuffer() {
+        while (incomingChunks.tryReceive().isSuccess) {
+            // drain
+        }
+    }
+
     @SuppressLint("MissingPermission")
     override suspend fun sendCommand(command: String, timeoutMs: Long): String {
         val gatt = bluetoothGatt ?: throw ObdTransportException(ObdError.ConnectionDropped, "GATT cerrado")
@@ -245,9 +251,7 @@ class BleObdTransport @Inject constructor(
         }
 
         // Purga chunks antiguos del canal
-        while (incomingChunks.tryReceive().isSuccess) {
-            // drain
-        }
+        purgeInputBuffer()
 
         val payload = "${command.trim()}\r".toByteArray(Charsets.US_ASCII)
 

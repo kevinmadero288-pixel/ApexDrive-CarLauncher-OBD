@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/hmi_ripple">
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFFFF" />
+            <corners android:radius="@dimen/hmi_card_radius" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/hmi_accent_surface" />
+            <corners android:radius="@dimen/hmi_card_radius" />
+            <stroke
+                android:width="2.5dp"
+                android:color="@color/hmi_accent" />
+        </shape>
+    </item>
+</ripple>

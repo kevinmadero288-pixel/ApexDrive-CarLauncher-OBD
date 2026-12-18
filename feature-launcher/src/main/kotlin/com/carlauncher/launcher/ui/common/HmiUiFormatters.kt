@@ -3,6 +3,7 @@ package com.carlauncher.launcher.ui.common
 import android.os.Build
 import android.view.View
 import android.view.Window
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -38,6 +39,51 @@ object HmiUiFormatters {
         }
     }
 
+    /**
+     * Respeta WindowInsets (barra inferior fija de estéreos Android, barra superior y notch)
+     * sumando el inset al padding original del layout sin sobrescribirlo ni duplicarlo.
+     */
+    fun applySafeSystemInsets(rootView: View) {
+        val baseLeft = rootView.paddingLeft
+        val baseTop = rootView.paddingTop
+        val baseRight = rootView.paddingRight
+        val baseBottom = rootView.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(rootView) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.setPadding(
+                baseLeft + bars.left,
+                baseTop + bars.top,
+                baseRight + bars.right,
+                baseBottom + bars.bottom
+            )
+            insets
+        }
+        ViewCompat.requestApplyInsets(rootView)
+    }
+
+    fun friendlyMediaSourceName(packageName: String?): String {
+        if (packageName.isNullOrBlank()) return "Audio Cabina"
+        val lower = packageName.lowercase()
+        return when {
+            "spotify" in lower -> "Spotify"
+            "youtube.music" in lower || "youtubemusic" in lower -> "YouTube Music"
+            "youtube" in lower -> "YouTube"
+            "apple.android.music" in lower || "applemusic" in lower -> "Apple Music"
+            "amazon.mp3" in lower -> "Amazon Music"
+            "deezer" in lower -> "Deezer"
+            "tidal" in lower -> "TIDAL"
+            "poweramp" in lower || "maxmpz" in lower -> "Poweramp"
+            "videolan.vlc" in lower -> "VLC"
+            "aimp" in lower -> "AIMP"
+            "musicolet" in lower -> "Musicolet"
+            "bluetooth" in lower -> "Audio Bluetooth"
+            "radio" in lower || "fm" in lower -> "Radio FM"
+            else -> packageName.substringAfterLast('.').replaceFirstChar { it.uppercase() }
+        }
+    }
+
     fun slotDisplayTitle(slot: OemAppSlot): String = when (slot) {
         OemAppSlot.RADIO_FM -> "Radio FM"
         OemAppSlot.DSP_EQUALIZER -> "Ecualizador / DSP"
@@ -66,5 +112,17 @@ object HmiUiFormatters {
             "La computadora del auto rechazó el borrado (Modo 04). Coloca ignición en ON con el MOTOR APAGADO e inténtalo nuevamente."
         is ObdError.Unexpected ->
             "Error inesperado de comunicación OBD: ${error.technicalMessage}"
+    }
+
+    fun describeObdErrorShort(error: ObdError): String = when (error) {
+        ObdError.BluetoothDisabled -> "Bluetooth apagado"
+        ObdError.PermissionMissing -> "Faltan permisos Bluetooth"
+        ObdError.AdapterNotPairedInHeadUnit -> "Adaptador ELM327 sin vincular"
+        ObdError.AdapterUnreachable -> "Adaptador ELM327 no accesible"
+        ObdError.EcuNoResponse -> "Adaptador ELM327 OK • ECU sin respuesta"
+        ObdError.ProtocolInitFailed -> "ELM327 no completó inicialización"
+        ObdError.ConnectionDropped -> "Conexión OBD interrumpida"
+        ObdError.ClearRejectedByEcu -> "ECU rechazó borrado (Modo 04)"
+        is ObdError.Unexpected -> "Error inesperado OBD"
     }
 }

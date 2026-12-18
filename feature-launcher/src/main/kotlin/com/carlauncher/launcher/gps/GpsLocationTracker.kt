@@ -121,7 +121,11 @@ class GpsLocationTracker @Inject constructor(
     private fun updateFromLocation(loc: Location) {
         val rawKmh = if (loc.hasSpeed()) loc.speed * 3.6f else 0f
         val cleanSpeedKmh = if (rawKmh < 1.8f) 0 else rawKmh.roundToInt()
-        val bearing = if (loc.hasBearing()) loc.bearing else _liveFix.value.bearingDegrees
+        val bearing = if (rawKmh >= MIN_BEARING_SPEED_KMH && loc.hasBearing()) {
+            loc.bearing
+        } else {
+            _liveFix.value.bearingDegrees
+        }
         val altitude = if (loc.hasAltitude()) loc.altitude.roundToInt() else _liveFix.value.altitudeMeters
 
         _liveFix.value = GpsLiveFix(
@@ -132,7 +136,8 @@ class GpsLocationTracker @Inject constructor(
             bearingDegrees = bearing,
             compassDirection = bearingToCardinalEs(bearing),
             hasFix = true,
-            updatedAtMillis = System.currentTimeMillis()
+            updatedAtMillis = System.currentTimeMillis(),
+            rawSpeedKmh = rawKmh
         )
     }
 
@@ -140,6 +145,7 @@ class GpsLocationTracker @Inject constructor(
         // Centro inicial en México (CDMX / Zócalo - Reforma) antes de adquirir satélites
         const val DEFAULT_MEXICO_LAT = 19.4326
         const val DEFAULT_MEXICO_LON = -99.1332
+        const val MIN_BEARING_SPEED_KMH = 3.0f
 
         internal fun bearingToCardinalEs(bearing: Float?): String {
             if (bearing == null || bearing.isNaN()) return "--"

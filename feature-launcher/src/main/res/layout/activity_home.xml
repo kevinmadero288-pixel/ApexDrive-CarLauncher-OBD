@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootHome"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/hmi_canvas">
 
-    <!-- Contenido principal encima del Dock inferior en vertical -->
     <LinearLayout
         android:id="@+id/dashboardContent"
         android:layout_width="0dp"
@@ -18,14 +16,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Barra superior Premium Cockpit (QA-03: CompositeTouchDelegate >= 56dp) -->
         <LinearLayout
             android:id="@+id/topBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="@dimen/hmi_touch_min"
+            android:minHeight="44dp"
             android:orientation="horizontal"
             android:gravity="center_vertical"
+            android:paddingHorizontal="4dp"
             android:layout_marginBottom="@dimen/hmi_card_gap">
 
             <TextView
@@ -33,579 +31,800 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="12:00"
-                android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+                android:textColor="@color/hmi_text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false" />
 
             <TextView
                 android:id="@+id/tvCompassAltPill"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
+                android:layout_height="28dp"
+                android:gravity="center"
+                android:layout_marginStart="12dp"
+                android:paddingHorizontal="11dp"
                 android:background="@drawable/bg_hmi_pill_badge"
-                android:text="GPS MX"
+                android:text="GPS México"
                 android:textColor="@color/hmi_text_secondary"
-                android:textStyle="bold"
-                android:textSize="12sp" />
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
 
             <TextView
                 android:id="@+id/tvObdStatusPill"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginHorizontal="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:maxWidth="240dp"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:layout_marginEnd="8dp"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:textAppearance="@style/TextAppearance.ApexDrive.Caption" />
+                android:background="@drawable/bg_hmi_source_pill"
+                android:textColor="@color/hmi_text_secondary"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
 
-            <!-- Botón intercambiable Mapa <-> Sport -->
             <TextView
                 android:id="@+id/btnSwitchCockpitMode"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:minWidth="104dp"
+                android:layout_height="34dp"
                 android:gravity="center"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="13dp"
                 android:layout_marginEnd="6dp"
-                android:background="@drawable/bg_hmi_mode_toggle"
-                android:text="Vista: MAPA"
-                android:textColor="@color/hmi_accent"
+                android:background="@drawable/bg_hmi_source_pill"
+                android:text="MAPA ⇄"
+                android:textColor="@color/hmi_text_primary"
                 android:textStyle="bold"
-                android:textSize="12sp" />
+                android:textSize="11.5sp" />
 
             <TextView
                 android:id="@+id/btnToggleDockSide"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:minWidth="56dp"
+                android:layout_height="34dp"
                 android:gravity="center"
-                android:paddingHorizontal="10dp"
-                android:layout_marginEnd="6dp"
-                android:background="@drawable/bg_hmi_button_performance"
+                android:paddingHorizontal="11dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_hmi_chip_minimal"
                 android:text="@string/launcher_dock_toggle_l"
                 android:textColor="@color/hmi_text_secondary"
-                android:textSize="12sp"
-                android:visibility="gone" />
+                android:textSize="11.5sp" />
 
             <ImageButton
                 android:id="@+id/btnToggleTheme"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="6dp"
-                android:background="@drawable/bg_hmi_button_performance"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_hmi_icon_plain"
+                android:padding="9dp"
+                android:scaleType="centerInside"
                 android:src="@drawable/ic_hmi_theme"
-                android:tint="@color/hmi_accent"
+                android:tint="@color/hmi_text_secondary"
                 android:contentDescription="@string/hmi_nav_theme" />
 
             <ImageButton
                 android:id="@+id/btnOpenOnboarding"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_hmi_button_performance"
-                android:src="@drawable/ic_hmi_tune"
-                android:tint="@color/hmi_text_primary"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_hmi_icon_plain"
+                android:padding="9dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_hmi_settings_gear"
+                android:tint="@color/hmi_text_secondary"
                 android:contentDescription="@string/onb_title" />
         </LinearLayout>
 
-        <androidx.core.widget.NestedScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:fillViewport="true">
+        <LinearLayout
+                android:id="@+id/cardNavSpeed"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.22" android:layout_marginBottom="@dimen/hmi_card_gap"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hmi_card_performance"
+                android:clipToOutline="true"
+                android:padding="1dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <!-- 1. Tarjeta Hero Intercambiable (Modo MAPA Protagonista <-> Modo SPORT Gauges) -->
                 <LinearLayout
-                    android:id="@+id/cardNavSpeed"
+                    android:id="@+id/panelMapProtagonist"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:background="@drawable/bg_hmi_card_performance"
-                    android:padding="@dimen/hmi_card_padding"
-                    android:layout_marginBottom="@dimen/hmi_card_gap">
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
 
-                    <!-- MODO A: Mapa GPS Protagonista (Estilo Tesla / BMW iDrive) -->
-                    <LinearLayout
-                        android:id="@+id/panelMapProtagonist"
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_height="match_parent">
 
+                        <!-- Lienzo Vectorial MapLibre GL (OpenGL ES TextureView) -->
                         <FrameLayout
+                            android:id="@+id/homeMapContainer"
                             android:layout_width="match_parent"
-                            android:layout_height="220dp">
+                            android:layout_height="match_parent"
+                            android:background="#0C0F16" />
 
-                            <org.osmdroid.views.MapView
-                                android:id="@+id/homeMapView"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent" />
+                        <!-- HUD Velocímetro Cristal Superior Izquierdo -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="112dp"
+                            android:layout_gravity="top|start"
+                            android:layout_margin="12dp"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="9dp"
+                            android:orientation="vertical"
+                            android:background="@drawable/bg_hmi_hud_glass">
 
-                            <!-- HUD superpuesto de velocidad dual OBD / GPS -->
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_gravity="top|start"
-                                android:layout_margin="8dp"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="6dp"
-                                android:orientation="vertical"
-                                android:background="@drawable/bg_hmi_card_performance">
-
-                                <LinearLayout
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal"
-                                    android:gravity="bottom">
-
-                                    <TextView
-                                        android:id="@+id/tvSpeedValue"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="--"
-                                        android:textAppearance="@style/TextAppearance.ApexDrive.TabularSpeed" />
-
-                                    <TextView
-                                        android:id="@+id/tvSpeedUnit"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginStart="6dp"
-                                        android:layout_marginBottom="4dp"
-                                        android:text="km/h"
-                                        android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
-                                </LinearLayout>
+                                android:orientation="horizontal"
+                                android:gravity="bottom">
 
                                 <TextView
-                                    android:id="@+id/tvSpeedSourceBadge"
+                                    android:id="@+id/tvSpeedValue"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="EN ESPERA"
-                                    android:textColor="@color/hmi_accent"
-                                    android:textStyle="bold"
-                                    android:textSize="11sp" />
-                            </LinearLayout>
-                        </FrameLayout>
+                                    android:text="0"
+                                    android:textAppearance="@style/TextAppearance.ApexDrive.TabularSpeed" />
 
+                                <TextView
+                                    android:id="@+id/tvSpeedUnit"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="5dp"
+                                    android:layout_marginBottom="4dp"
+                                    android:text="km/h"
+                                    android:textColor="@color/hmi_text_secondary"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvSpeedSourceBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:text="GPS SAT • ECU OBD"
+                                android:textColor="@color/hmi_text_secondary"
+                                android:textSize="10sp"
+                                android:letterSpacing="0.04" />
+                        </LinearLayout>
+
+                        <!-- Banner flotante superior derecho (rumbo / estado mapa) -->
                         <TextView
                             android:id="@+id/tvNavAppSubtitle"
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:textAppearance="@style/TextAppearance.ApexDrive.Caption" />
+                            android:layout_gravity="top|end"
+                            android:layout_margin="12dp"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="7dp"
+                            android:maxWidth="250dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:background="@drawable/bg_hmi_hud_glass"
+                            android:textColor="@color/hmi_text_primary"
+                            android:textSize="11.5sp"
+                            android:textStyle="bold" />
 
+                        <!-- Columna inferior izquierda: Recentrar + Píldora vertical Zoom +/- -->
                         <LinearLayout
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:layout_marginTop="8dp">
+                            android:layout_gravity="bottom|start"
+                            android:layout_margin="12dp"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal">
 
-                            <TextView
+                            <ImageButton
+                                android:id="@+id/btnRecenterHomeMap"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:layout_marginBottom="8dp"
+                                android:background="@drawable/bg_hmi_fab_translucent"
+                                android:padding="11dp"
+                                android:scaleType="centerInside"
+                                android:src="@drawable/ic_hmi_my_location"
+                                android:tint="@color/hmi_text_secondary"
+                                android:contentDescription="Recentrar mapa en mi vehículo" />
+
+                            <LinearLayout
+                                android:layout_width="44dp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:background="@drawable/bg_hmi_zoom_pill">
+
+                                <ImageButton
+                                    android:id="@+id/btnMapZoomIn"
+                                    android:layout_width="44dp"
+                                    android:layout_height="42dp"
+                                    android:background="@android:color/transparent"
+                                    android:padding="11dp"
+                                    android:scaleType="centerInside"
+                                    android:src="@drawable/ic_hmi_plus"
+                                    android:tint="@color/hmi_text_primary"
+                                    android:contentDescription="Acercar mapa" />
+
+                                <View
+                                    android:layout_width="26dp"
+                                    android:layout_height="1dp"
+                                    android:layout_gravity="center_horizontal"
+                                    android:background="#24FFFFFF" />
+
+                                <ImageButton
+                                    android:id="@+id/btnMapZoomOut"
+                                    android:layout_width="44dp"
+                                    android:layout_height="42dp"
+                                    android:background="@android:color/transparent"
+                                    android:padding="11dp"
+                                    android:scaleType="centerInside"
+                                    android:src="@drawable/ic_hmi_minus"
+                                    android:tint="@color/hmi_text_primary"
+                                    android:contentDescription="Alejar mapa" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Botonera flotante inferior derecha: Pantalla completa, 32 Estados Offline, App GPS ext -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|end"
+                            android:layout_margin="12dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <ImageButton
                                 android:id="@+id/btnOpenFullNavigator"
-                                android:layout_width="0dp"
-                                android:layout_height="@dimen/hmi_touch_min"
-                                android:layout_weight="1"
-                                android:layout_marginEnd="6dp"
-                                android:gravity="center"
-                                android:background="@drawable/bg_hmi_accent_button"
-                                android:text="Mapa Completo"
-                                android:textColor="@color/hmi_accent_on"
-                                android:textStyle="bold"
-                                android:textSize="13sp" />
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:layout_marginEnd="8dp"
+                                android:background="@drawable/bg_hmi_fab_translucent"
+                                android:padding="11dp"
+                                android:scaleType="centerInside"
+                                android:src="@drawable/ic_hmi_fullscreen"
+                                android:tint="@color/hmi_text_primary"
+                                android:contentDescription="Navegador GPS a pantalla completa" />
 
-                            <TextView
+                            <ImageButton
                                 android:id="@+id/btnOpenMexicoMaps"
-                                android:layout_width="0dp"
-                                android:layout_height="@dimen/hmi_touch_min"
-                                android:layout_weight="1"
-                                android:layout_marginHorizontal="3dp"
-                                android:gravity="center"
-                                android:background="@drawable/bg_hmi_oem_strip"
-                                android:text="Estados MX (32)"
-                                android:textColor="@color/hmi_oem_badge"
-                                android:textStyle="bold"
-                                android:textSize="13sp" />
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:layout_marginEnd="8dp"
+                                android:background="@drawable/bg_hmi_fab_translucent"
+                                android:padding="11dp"
+                                android:scaleType="centerInside"
+                                android:src="@drawable/ic_hmi_download"
+                                android:tint="@color/hmi_accent"
+                                android:contentDescription="Descargar mapas offline de los 32 estados de México" />
 
-                            <TextView
+                            <ImageButton
                                 android:id="@+id/btnLaunchNav"
-                                android:layout_width="0dp"
-                                android:layout_height="@dimen/hmi_touch_min"
-                                android:layout_weight="0.9"
-                                android:layout_marginStart="6dp"
-                                android:gravity="center"
-                                android:background="@drawable/bg_hmi_button_performance"
-                                android:text="App GPS"
-                                android:textColor="@color/hmi_text_primary"
-                                android:textStyle="bold"
-                                android:textSize="13sp" />
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:background="@drawable/bg_hmi_fab_translucent"
+                                android:padding="11dp"
+                                android:scaleType="centerInside"
+                                android:src="@drawable/ic_hmi_nav"
+                                android:tint="@color/hmi_text_primary"
+                                android:contentDescription="Abrir app GPS externa" />
                         </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- MODO B: Instrumentos Deportivos en Arco (Estilo Porsche PCM) -->
-                    <LinearLayout
-                        android:id="@+id/panelSportGauges"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:visibility="gone">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="200dp"
-                            android:orientation="horizontal">
-
-                            <com.carlauncher.ui.gauge.PremiumArcGaugeView
-                                android:id="@+id/gaugeSpeed"
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1"
-                                android:layout_marginEnd="6dp" />
-
-                            <com.carlauncher.ui.gauge.PremiumArcGaugeView
-                                android:id="@+id/gaugeRpm"
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1"
-                                android:layout_marginStart="6dp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:layout_marginTop="8dp">
-
-                            <TextView
-                                android:id="@+id/btnSportOpenMap"
-                                android:layout_width="0dp"
-                                android:layout_height="@dimen/hmi_touch_min"
-                                android:layout_weight="1"
-                                android:layout_marginEnd="6dp"
-                                android:gravity="center"
-                                android:background="@drawable/bg_hmi_accent_button"
-                                android:text="Abrir Navegador GPS"
-                                android:textColor="@color/hmi_accent_on"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/btnSportMexicoStates"
-                                android:layout_width="0dp"
-                                android:layout_height="@dimen/hmi_touch_min"
-                                android:layout_weight="1"
-                                android:layout_marginStart="6dp"
-                                android:gravity="center"
-                                android:background="@drawable/bg_hmi_oem_strip"
-                                android:text="Descargar Mi Estado MX"
-                                android:textColor="@color/hmi_oem_badge"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
+                    </FrameLayout>
                 </LinearLayout>
 
-                <!-- 2. Tarjeta Multimedia con Carátula Automática (Spotify / Online / Local) -->
                 <LinearLayout
-                    android:id="@+id/cardMedia"
+                    android:id="@+id/panelSportGauges"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:orientation="vertical"
-                    android:background="@drawable/bg_hmi_card_performance"
                     android:padding="@dimen/hmi_card_padding"
-                    android:layout_marginBottom="@dimen/hmi_card_gap">
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                        <com.carlauncher.ui.gauge.PremiumArcGaugeView
+                            android:id="@+id/gaugeSpeed"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp" />
+
+                        <com.carlauncher.ui.gauge.PremiumArcGaugeView
+                            android:id="@+id/gaugeRpm"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp" />
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+
+                        <TextView
+                            android:id="@+id/btnSportOpenMap"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            android:gravity="center"
+                            android:background="@drawable/bg_hmi_accent_button"
+                            android:text="Navegador GPS"
+                            android:textColor="@color/hmi_accent_on"
+                            android:textStyle="bold"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/btnSportMexicoStates"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:gravity="center"
+                            android:background="@drawable/bg_hmi_oem_strip"
+                            android:text="Mapas Offline MX (32)"
+                            android:textColor="@color/hmi_text_primary"
+                            android:textStyle="bold"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        <FrameLayout
+                android:id="@+id/cardMedia"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.96" android:layout_marginBottom="@dimen/hmi_card_gap"
+                android:background="@drawable/bg_hmi_card_performance"
+                android:clipToOutline="true">
+
+                <View
+                    android:id="@+id/viewAmbientGlow"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_hmi_music_glow_neutral" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="@dimen/hmi_card_padding">
+
+                    <!-- Bloque superior: Carátula cuadrada protagonista + Metadatos + Pill de App -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
                         android:gravity="center_vertical">
 
-                        <ImageView
-                            android:id="@+id/ivAlbumCover"
-                            android:layout_width="64dp"
-                            android:layout_height="64dp"
-                            android:padding="2dp"
-                            android:scaleType="centerCrop"
-                            android:background="@drawable/bg_hmi_album_frame"
-                            android:src="@drawable/ic_hmi_music_placeholder"
-                            android:contentDescription="Portada del álbum" />
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardAlbumFrame"
+                            android:layout_width="@dimen/hmi_album_size"
+                            android:layout_height="@dimen/hmi_album_size"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="8dp"
+                            app:cardBackgroundColor="#1B212E"
+                            app:strokeWidth="1dp"
+                            app:strokeColor="#28FFFFFF">
+
+                            <ImageView
+                                android:id="@+id/ivAlbumCover"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_hmi_music_placeholder"
+                                android:contentDescription="Portada del álbum (toca para abrir la app de música)" />
+                        </com.google.android.material.card.MaterialCardView>
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginStart="12dp"
+                            android:layout_marginStart="14dp"
                             android:orientation="vertical">
 
                             <TextView
                                 android:id="@+id/tvMediaTitle"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:maxLines="1"
+                                android:maxLines="2"
                                 android:ellipsize="end"
-                                android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+                                android:text="Multimedia Cabina"
+                                android:textColor="@color/hmi_text_primary"
+                                android:textSize="19sp"
+                                android:textStyle="bold"
+                                android:lineSpacingExtra="1dp" />
 
                             <TextView
                                 android:id="@+id/tvMediaArtist"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:maxLines="1"
+                                android:layout_marginTop="4dp"
+                                android:maxLines="2"
                                 android:ellipsize="end"
-                                android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
+                                android:text="Toca la portada para abrir tu reproductor"
+                                android:textColor="@color/hmi_text_secondary"
+                                android:textSize="13.5sp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:id="@+id/tvMediaSourceBadge"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="28dp"
+                                    android:gravity="center"
+                                    android:paddingHorizontal="12dp"
+                                    android:background="@drawable/bg_hmi_source_pill"
+                                    android:text="● Spotify / Audio"
+                                    android:textColor="@color/hmi_text_primary"
+                                    android:textSize="11.5sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/btnGrantMediaPerm"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="28dp"
+                                    android:layout_marginStart="6dp"
+                                    android:gravity="center"
+                                    android:paddingHorizontal="10dp"
+                                    android:background="@drawable/bg_hmi_accent_button"
+                                    android:text="Activar Portadas"
+                                    android:textColor="@color/hmi_accent_on"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold"
+                                    android:visibility="gone" />
+                            </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
 
+                    <!-- Separador fino tipo barra de reproducción -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="#1FFFFFFF" />
+
+                    <!-- Controles táctiles centrados estilo MBUX / CarPlay -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginTop="10dp">
+                        android:gravity="center">
 
                         <ImageButton
                             android:id="@+id/btnMediaPrev"
-                            android:layout_width="@dimen/hmi_touch_min"
-                            android:layout_height="@dimen/hmi_touch_min"
-                            android:background="@drawable/bg_hmi_button_performance"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:background="@drawable/bg_hmi_icon_plain"
+                            android:padding="12dp"
+                            android:scaleType="centerInside"
                             android:src="@drawable/ic_hmi_prev"
                             android:tint="@color/hmi_text_primary"
                             android:contentDescription="Anterior" />
 
                         <ImageButton
                             android:id="@+id/btnMediaPlayPause"
-                            android:layout_width="@dimen/hmi_touch_primary"
-                            android:layout_height="@dimen/hmi_touch_min"
-                            android:layout_marginHorizontal="10dp"
-                            android:background="@drawable/bg_hmi_button_performance"
+                            android:layout_width="58dp"
+                            android:layout_height="58dp"
+                            android:layout_marginHorizontal="22dp"
+                            android:background="@drawable/bg_hmi_play_circle"
+                            android:elevation="4dp"
+                            android:padding="15dp"
+                            android:scaleType="centerInside"
                             android:src="@drawable/ic_hmi_play"
-                            android:tint="@color/hmi_accent"
-                            android:contentDescription="Reproducir / Pausar" />
+                            android:tint="@color/hmi_on_white_button"
+                            android:contentDescription="Play/Pause" />
 
                         <ImageButton
                             android:id="@+id/btnMediaNext"
-                            android:layout_width="@dimen/hmi_touch_min"
-                            android:layout_height="@dimen/hmi_touch_min"
-                            android:background="@drawable/bg_hmi_button_performance"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:background="@drawable/bg_hmi_icon_plain"
+                            android:padding="12dp"
+                            android:scaleType="centerInside"
                             android:src="@drawable/ic_hmi_next"
                             android:tint="@color/hmi_text_primary"
                             android:contentDescription="Siguiente" />
-
-                        <TextView
-                            android:id="@+id/btnOpenMusicApp"
-                            android:layout_width="0dp"
-                            android:layout_height="@dimen/hmi_touch_min"
-                            android:layout_weight="1"
-                            android:layout_marginStart="10dp"
-                            android:gravity="center"
-                            android:background="@drawable/bg_hmi_button_performance"
-                            android:text="@string/launcher_open_music"
-                            android:textColor="@color/hmi_text_primary"
-                            android:textStyle="bold" />
                     </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/btnGrantMediaPerm"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/hmi_touch_min"
-                        android:layout_marginTop="8dp"
-                        android:gravity="center"
-                        android:background="@drawable/bg_hmi_button_performance"
-                        android:text="@string/launcher_grant_media_perm"
-                        android:textColor="@color/hmi_oem_badge"
-                        android:textSize="13sp"
-                        android:visibility="gone" />
                 </LinearLayout>
+            </FrameLayout>
+        <LinearLayout
+                android:id="@+id/cardObd"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.68"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hmi_card_performance"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="10dp">
 
-                <!-- 3. Tarjeta Vehículo / OBD-II -->
+                <!-- Cabecera OBD con LED de estado + Acceso rápido Conectar + Engranaje -->
                 <LinearLayout
-                    android:id="@+id/cardObd"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:background="@drawable/bg_hmi_card_performance"
-                    android:padding="@dimen/hmi_card_padding">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <View
+                        android:id="@+id/viewObdStatusDot"
+                        android:layout_width="9dp"
+                        android:layout_height="9dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_hmi_status_dot"
+                        android:backgroundTint="@color/hmi_text_muted" />
 
                     <TextView
                         android:id="@+id/tvObdHeadline"
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:textAppearance="@style/TextAppearance.ApexDrive.Title" />
+                        android:layout_weight="1"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:text="OBD-II • Sin conexión"
+                        android:textColor="@color/hmi_text_primary"
+                        android:textSize="13.5sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvCloneV21Badge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="@string/launcher_clone_v21_badge"
-                        android:textColor="@color/hmi_oem_badge"
-                        android:textSize="12sp"
+                        android:layout_marginEnd="6dp"
+                        android:text="v2.1"
+                        android:textColor="@color/hmi_text_secondary"
+                        android:textSize="11sp"
                         android:visibility="gone" />
 
-                    <LinearLayout
-                        android:id="@+id/rowObdLiveMetrics"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginTop="8dp"
-                        android:visibility="gone">
+                    <TextView
+                        android:id="@+id/btnObdQuickConnect"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="4dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="11dp"
+                        android:background="@drawable/bg_hmi_source_pill"
+                        android:text="Conectar"
+                        android:textColor="@color/hmi_accent"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
+                    <ImageButton
+                        android:id="@+id/btnObdMenu"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="@drawable/bg_hmi_icon_plain"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_hmi_settings_gear"
+                        android:tint="@color/hmi_text_secondary"
+                        android:contentDescription="Herramientas OBD: conexión, escáner DTC y log" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <!-- Tablero deportivo permanente de 3 columnas (nunca desaparece) -->
+                <LinearLayout
+                    android:id="@+id/rowObdLiveMetrics"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="4dp">
+
+                    <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal">
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal">
 
                             <TextView
                                 android:id="@+id/tvMetricRpm"
-                                android:layout_width="0dp"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+                                android:text="--"
+                                android:textColor="@color/hmi_text_primary"
+                                android:textSize="@dimen/hmi_obd_cluster_value_size"
+                                android:textStyle="bold"
+                                android:fontFeatureSettings="tnum"
+                                android:includeFontPadding="false" />
+
+                            <TextView
+                                
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="RPM MOTOR"
+                                android:textColor="@color/hmi_text_secondary"
+                                android:textSize="10.5sp"
+                                android:letterSpacing="0.06" />
+                        </LinearLayout>
+                    <View android:layout_width="1dp" android:layout_height="36dp" android:layout_gravity="center_vertical" android:background="@color/hmi_border" />
+                    <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal">
 
                             <TextView
                                 android:id="@+id/tvMetricCoolant"
-                                android:layout_width="0dp"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+                                android:text="--"
+                                android:textColor="@color/hmi_text_primary"
+                                android:textSize="@dimen/hmi_obd_cluster_value_size"
+                                android:textStyle="bold"
+                                android:fontFeatureSettings="tnum"
+                                android:includeFontPadding="false" />
+
+                            <TextView
+                                android:id="@+id/tvMetricCoolantLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="MOTOR °C"
+                                android:textColor="@color/hmi_text_secondary"
+                                android:textSize="10.5sp"
+                                android:letterSpacing="0.06" />
+                        </LinearLayout>
+                    <View android:layout_width="1dp" android:layout_height="36dp" android:layout_gravity="center_vertical" android:background="@color/hmi_border" />
+                    <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal">
 
                             <TextView
                                 android:id="@+id/tvMetricVoltage"
-                                android:layout_width="0dp"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:textAppearance="@style/TextAppearance.ApexDrive.TabularMetric" />
+                                android:text="--"
+                                android:textColor="@color/hmi_text_primary"
+                                android:textSize="@dimen/hmi_obd_cluster_value_size"
+                                android:textStyle="bold"
+                                android:fontFeatureSettings="tnum"
+                                android:includeFontPadding="false" />
+
+                            <TextView
+                                
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="BATERÍA V"
+                                android:textColor="@color/hmi_text_secondary"
+                                android:textSize="10.5sp"
+                                android:letterSpacing="0.06" />
                         </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/tvMilBadge"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:textStyle="bold"
-                            android:textSize="14sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/tvObdDisconnectedHint"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="@string/launcher_obd_disconnected_hint"
-                        android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginTop="10dp">
-
-                        <TextView
-                            android:id="@+id/btnOpenObdConnect"
-                            android:layout_width="0dp"
-                            android:layout_height="@dimen/hmi_touch_min"
-                            android:layout_weight="1"
-                            android:layout_marginEnd="6dp"
-                            android:gravity="center"
-                            android:background="@drawable/bg_hmi_button_performance"
-                            android:text="@string/launcher_obd_connect_btn"
-                            android:textColor="@color/hmi_accent"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/btnOpenDtcScanner"
-                            android:layout_width="0dp"
-                            android:layout_height="@dimen/hmi_touch_min"
-                            android:layout_weight="1"
-                            android:layout_marginStart="6dp"
-                            android:gravity="center"
-                            android:background="@drawable/bg_hmi_button_performance"
-                            android:text="@string/launcher_dtc_scanner_btn"
-                            android:textColor="@color/hmi_text_primary"
-                            android:textStyle="bold" />
-                    </LinearLayout>
                 </LinearLayout>
+
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tvMilBadge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvObdDisconnectedHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    android:text="@string/launcher_obd_disconnected_hint"
+                    android:textColor="@color/hmi_text_muted"
+                    android:textSize="11sp" />
             </LinearLayout>
-        </androidx.core.widget.NestedScrollView>
     </LinearLayout>
 
-    <!-- Dock inferior persistente 84dp en vertical -->
     <LinearLayout
         android:id="@+id/dockContainer"
         android:layout_width="0dp"
         android:layout_height="@dimen/hmi_dock_height_port"
         android:orientation="horizontal"
-        android:gravity="center"
-        android:background="@color/hmi_dock"
-        android:paddingHorizontal="6dp"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_hmi_dock_rail"
+        android:paddingHorizontal="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
+        <ImageButton
+            android:id="@+id/btnDockHome"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_hmi_dock_item"
+            android:padding="13dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_hmi_home"
+            android:tint="@color/hmi_accent"
+            android:contentDescription="@string/hmi_nav_home" />
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <ImageButton
             android:id="@+id/btnDockNav"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/hmi_touch_primary"
-            android:layout_weight="1"
-            android:layout_marginHorizontal="3dp"
-            android:background="@drawable/bg_hmi_button_performance"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_hmi_dock_item"
+            android:padding="13dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_hmi_nav"
-            android:tint="@color/hmi_accent"
+            android:tint="@color/hmi_text_secondary"
             android:contentDescription="@string/hmi_nav_navigation" />
-
-        <ImageButton
-            android:id="@+id/btnDockRadio"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/hmi_touch_primary"
-            android:layout_weight="1"
-            android:layout_marginHorizontal="3dp"
-            android:background="@drawable/bg_hmi_button_performance"
-            android:src="@drawable/ic_hmi_radio"
-            android:tint="@color/hmi_oem_badge"
-            android:contentDescription="@string/hmi_nav_radio" />
-
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <ImageButton
             android:id="@+id/btnDockPhone"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/hmi_touch_primary"
-            android:layout_weight="1"
-            android:layout_marginHorizontal="3dp"
-            android:background="@drawable/bg_hmi_button_performance"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_hmi_dock_item"
+            android:padding="13dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_hmi_phone"
-            android:tint="@color/hmi_oem_badge"
+            android:tint="@color/hmi_text_secondary"
             android:contentDescription="@string/hmi_nav_phone" />
-
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <ImageButton
+            android:id="@+id/btnDockRadio"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_hmi_dock_item"
+            android:padding="13dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_hmi_radio"
+            android:tint="@color/hmi_text_secondary"
+            android:contentDescription="@string/hmi_nav_radio" />
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <ImageButton
             android:id="@+id/btnDockObd"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/hmi_touch_primary"
-            android:layout_weight="1"
-            android:layout_marginHorizontal="3dp"
-            android:background="@drawable/bg_hmi_button_performance"
-            android:src="@drawable/ic_hmi_obd"
-            android:tint="@color/hmi_text_primary"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_hmi_dock_item"
+            android:padding="13dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_hmi_gauge"
+            android:tint="@color/hmi_text_secondary"
             android:contentDescription="@string/hmi_nav_obd" />
-
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <ImageButton
             android:id="@+id/btnDockOptimizer"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/hmi_touch_primary"
-            android:layout_weight="1"
-            android:layout_marginHorizontal="3dp"
-            android:background="@drawable/bg_hmi_button_performance"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_hmi_dock_item"
+            android:padding="13dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_hmi_tune"
-            android:tint="@color/hmi_text_primary"
+            android:tint="@color/hmi_text_secondary"
             android:contentDescription="@string/hmi_nav_optimizer" />
-
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <ImageButton
             android:id="@+id/btnDockApps"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/hmi_touch_primary"
-            android:layout_weight="1"
-            android:layout_marginHorizontal="3dp"
-            android:background="@drawable/bg_hmi_button_performance"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_hmi_dock_item"
+            android:padding="13dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_hmi_apps"
-            android:tint="@color/hmi_text_primary"
+            android:tint="@color/hmi_text_secondary"
             android:contentDescription="@string/hmi_nav_apps" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

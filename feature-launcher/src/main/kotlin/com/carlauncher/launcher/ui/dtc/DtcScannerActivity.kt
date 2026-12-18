@@ -60,6 +60,8 @@ class DtcScannerActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityDtcScannerBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        HmiUiFormatters.enableStickyImmersiveMode(window)
+        HmiUiFormatters.applySafeSystemInsets(binding.root)
 
         rowAdapter = DtcRowAdapter { clicked ->
             startActivity(

@@ -42,7 +42,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.osmdroid.android)
+    implementation(libs.maplibre.android)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

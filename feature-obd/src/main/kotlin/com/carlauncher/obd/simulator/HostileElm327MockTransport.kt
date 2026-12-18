@@ -6,12 +6,13 @@ import com.carlauncher.contracts.obd.ObdTransport
 import com.carlauncher.contracts.obd.ObdTransportType
 import com.carlauncher.obd.transport.ObdTransportException
 import java.io.IOException
+import java.util.Collections
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * Simulador de caos ELM327 con 9 perfiles hostiles para pruebas unitarias, integración TCP
- * y validación de clones piratas v2.1, vehículos Legacy y fallos a mitad de operación.
+ * Simulador de caos ELM327 con perfiles hostiles para pruebas unitarias, integración TCP
+ * y validación de clones piratas v2.1, adaptadores Kingbolen v1.5, vehículos Legacy y fallos a mitad de operación.
  */
 class HostileElm327MockTransport(
     @Volatile var profileMode: ChaosProfile = ChaosProfile.CLEAN_CAN_STANDARD,
@@ -44,7 +45,13 @@ class HostileElm327MockTransport(
         GARBAGE_NULL_BYTES_AND_ECHO,
 
         /** 9. Falla al abrir en los primeros 2 intentos y conecta al 3ro (QA-02 reconexión sin flicker) */
-        FLAKY_RECONNECT_SUCCEEDS_ON_ATTEMPT_3
+        FLAKY_RECONNECT_SUCCEEDS_ON_ATTEMPT_3,
+
+        /** 10. Kingbolen v1.5: ATSP0 devuelve UNABLE TO CONNECT en 0100, pero ATSP6 (CAN 11/500) conecta */
+        KINGBOLEN_ATSP0_FAILS_CAN6_SUCCEEDS,
+
+        /** 11. Adaptador devuelve prompt parcial SEARCHING... en primer 0100 y responde 41 00 en el siguiente */
+        SEARCHING_TRANSIENT_THEN_VALID
     }
 
     @Volatile
@@ -53,7 +60,14 @@ class HostileElm327MockTransport(
     @Volatile
     private var dtcsCleared: Boolean = false
 
+    @Volatile
+    private var selectedProtocol: String = "0"
+
     private val openAttempts = AtomicInteger(0)
+    private val mode0100Calls = AtomicInteger(0)
+
+    val purgeCount = AtomicInteger(0)
+    val commandLog: MutableList<String> = Collections.synchronizedList(mutableListOf())
 
     override val isOpen: Boolean
         get() = opened
@@ -70,6 +84,10 @@ class HostileElm327MockTransport(
         opened = true
     }
 
+    override suspend fun purgeInputBuffer() {
+        purgeCount.incrementAndGet()
+    }
+
     override suspend fun sendCommand(command: String, timeoutMs: Long): String {
         if (!opened) {
             throw ObdTransportException(ObdError.ConnectionDropped, "Transporte simulado cerrado")
@@ -83,52 +101,59 @@ class HostileElm327MockTransport(
 
     fun resetState() {
         dtcsCleared = false
+        selectedProtocol = "0"
         openAttempts.set(0)
+        mode0100Calls.set(0)
+        purgeCount.set(0)
+        commandLog.clear()
     }
 
     fun respondToCommand(rawCommand: String): String {
         val cmd = rawCommand.trim().replace(" ", "").uppercase(Locale.ROOT)
+        commandLog.add(cmd)
         val noisy = profileMode == ChaosProfile.GARBAGE_NULL_BYTES_AND_ECHO
 
-        val body: String = when (cmd) {
-            "ATZ", "ATWS" -> {
+        val body: String = when {
+            cmd == "ATZ" || cmd == "ATWS" -> {
                 if (profileMode == ChaosProfile.CLONE_V21_REJECTS_ATAT1) {
                     "\u0000ELM327 v2.1"
                 } else {
                     "ELM327 v1.5"
                 }
             }
-            "ATE0", "ATL0", "ATH0", "ATSP0" -> "OK"
-            "ATS0", "ATAT1" -> {
+            cmd in setOf("ATE0", "ATL0", "ATH0") -> "OK"
+            cmd == "ATS0" || cmd == "ATAT1" -> {
                 if (profileMode == ChaosProfile.CLONE_V21_REJECTS_ATAT1) "?" else "OK"
             }
-            "ATDPN" -> {
-                if (profileMode == ChaosProfile.LEGACY_ISO9141_NO_0A) "A3" else "A6"
+            cmd.startsWith("ATSP") && cmd.length == 5 -> {
+                selectedProtocol = cmd.removePrefix("ATSP")
+                "OK"
             }
-            "ATDP" -> {
-                if (profileMode == ChaosProfile.LEGACY_ISO9141_NO_0A) {
-                    "AUTO, ISO 9141-2"
-                } else {
-                    "AUTO, ISO 15765-4 (CAN 11/500)"
-                }
+            cmd == "ATDPN" -> when {
+                profileMode == ChaosProfile.LEGACY_ISO9141_NO_0A -> "A3"
+                selectedProtocol == "0" -> "A6"
+                else -> selectedProtocol
             }
-            "ATRV" -> "13.9V"
-            "0100" -> {
-                if (profileMode == ChaosProfile.IGNITION_OFF_ECU_NO_RESPONSE) {
-                    "SEARCHING...\rUNABLE TO CONNECT"
-                } else {
-                    "SEARCHING...\r41 00 BE 3E B8 11"
-                }
+            cmd == "ATDP" -> when {
+                profileMode == ChaosProfile.LEGACY_ISO9141_NO_0A -> "AUTO, ISO 9141-2"
+                selectedProtocol == "6" -> "ISO 15765-4 (CAN 11/500)"
+                selectedProtocol == "7" -> "ISO 15765-4 (CAN 29/500)"
+                selectedProtocol == "3" -> "ISO 9141-2"
+                selectedProtocol == "4" -> "ISO 14230-4 (KWP 5-baud)"
+                selectedProtocol == "5" -> "ISO 14230-4 (KWP Fast)"
+                else -> "AUTO, ISO 15765-4 (CAN 11/500)"
             }
-            "010C" -> "41 0C 0E 10" // 900 RPM
-            "0105" -> "41 05 82"    // 90 °C
-            "010D" -> "41 0D 3C"    // 60 km/h
-            "0142" -> "41 42 36 4C" // 13.900 V
-            "0101" -> if (dtcsCleared) "41 01 00 07 E5 00" else "41 01 83 07 E5 00"
-            "03" -> handleMode03()
-            "07" -> handleMode07()
-            "0A" -> handleMode0A()
-            "04" -> handleMode04()
+            cmd == "ATRV" -> "13.9V"
+            cmd == "0100" -> handleMode0100()
+            cmd == "010C" -> "41 0C 0E 10" // 900 RPM
+            cmd == "0105" -> "41 05 82"    // 90 °C
+            cmd == "010D" -> "41 0D 3C"    // 60 km/h
+            cmd == "0142" -> "41 42 36 4C" // 13.900 V
+            cmd == "0101" -> if (dtcsCleared) "41 01 00 07 E5 00" else "41 01 83 07 E5 00"
+            cmd == "03" -> handleMode03()
+            cmd == "07" -> handleMode07()
+            cmd == "0A" -> handleMode0A()
+            cmd == "04" -> handleMode04()
             else -> "NO DATA"
         }
 
@@ -136,6 +161,20 @@ class HostileElm327MockTransport(
             "\u0000$cmd\rSEARCHING...\r$body\u0000"
         } else {
             body
+        }
+    }
+
+    private fun handleMode0100(): String {
+        val count = mode0100Calls.incrementAndGet()
+        return when (profileMode) {
+            ChaosProfile.IGNITION_OFF_ECU_NO_RESPONSE -> "SEARCHING...\rUNABLE TO CONNECT"
+            ChaosProfile.KINGBOLEN_ATSP0_FAILS_CAN6_SUCCEEDS -> {
+                if (selectedProtocol == "6") "41 00 BE 3E B8 11" else "SEARCHING...\rUNABLE TO CONNECT"
+            }
+            ChaosProfile.SEARCHING_TRANSIENT_THEN_VALID -> {
+                if (count == 1) "SEARCHING..." else "41 00 BE 3E B8 11"
+            }
+            else -> "SEARCHING...\r41 00 BE 3E B8 11"
         }
     }
 

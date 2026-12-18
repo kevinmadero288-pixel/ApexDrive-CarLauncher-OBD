@@ -15,6 +15,7 @@ import com.carlauncher.contracts.launcher.SwcAction
 import com.carlauncher.contracts.navigation.GpsLiveFix
 import com.carlauncher.contracts.obd.LiveTelemetry
 import com.carlauncher.contracts.obd.ObdConnectionState
+import com.carlauncher.contracts.obd.ObdDiagnosticSnapshot
 import com.carlauncher.contracts.obd.ObdSessionController
 import com.carlauncher.contracts.optimizer.OptimizerRepository
 import com.carlauncher.contracts.optimizer.PerformanceConfig
@@ -43,6 +44,7 @@ class HomeViewModel @Inject constructor(
     val mediaPlaybackState: StateFlow<MediaPlaybackState> = oemSystemBridge.mediaPlaybackState
     val obdConnectionState: StateFlow<ObdConnectionState> = obdSessionController.connectionState
     val liveTelemetry: StateFlow<LiveTelemetry?> = obdSessionController.liveTelemetry
+    val obdDiagnosticSnapshot: StateFlow<ObdDiagnosticSnapshot> = obdSessionController.diagnosticSnapshot
     val performanceConfig: StateFlow<PerformanceConfig> = optimizerRepository.performanceConfig
     val gpsLiveFix: StateFlow<GpsLiveFix> = gpsLocationTracker.liveFix
     val offlineOnlyMaps: StateFlow<Boolean> = mexicoOfflineMapManager.offlineOnlyMode

@@ -54,6 +54,7 @@ class ObdConnectActivity : AppCompatActivity() {
 
     private var activeTab: ObdTransportType = ObdTransportType.BLUETOOTH_CLASSIC
     private var bleScanJob: Job? = null
+    private var diagLogExpanded: Boolean = false
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -65,6 +66,8 @@ class ObdConnectActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityObdConnectBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        HmiUiFormatters.enableStickyImmersiveMode(window)
+        HmiUiFormatters.applySafeSystemInsets(binding.root)
 
         deviceAdapter = ObdDeviceListAdapter { profile ->
             bleScanJob?.cancel()
@@ -101,6 +104,12 @@ class ObdConnectActivity : AppCompatActivity() {
                 val next = !preferencesRepository.settings.value.obdAutoConnectEnabled
                 preferencesRepository.setObdAutoConnectEnabled(next)
             }
+        }
+
+        binding.btnToggleObdDiagLog.setOnClickListener {
+            diagLogExpanded = !diagLogExpanded
+            binding.tvObdDiagLogBox.visibility = if (diagLogExpanded) View.VISIBLE else View.GONE
+            binding.btnToggleObdDiagLog.text = if (diagLogExpanded) "Ocultar Log" else "Log ELM327"
         }
 
         binding.btnDisconnectObd.setOnClickListener {
@@ -219,6 +228,7 @@ class ObdConnectActivity : AppCompatActivity() {
                                 binding.btnObdBack,
                                 binding.btnGoToDtcFromObd,
                                 binding.btnToggleAutoConnect,
+                                binding.btnToggleObdDiagLog,
                                 binding.btnDisconnectObd,
                                 binding.tabBtClassic,
                                 binding.tabBle,
@@ -236,9 +246,9 @@ class ObdConnectActivity : AppCompatActivity() {
                 launch {
                     preferencesRepository.settings.collect { settings ->
                         binding.btnToggleAutoConnect.text = if (settings.obdAutoConnectEnabled) {
-                            "Reconexión ACC: ACTIVADA"
+                            "Reconexión ACC: SÍ"
                         } else {
-                            "Reconexión ACC: DESACTIVADA"
+                            "Reconexión ACC: NO"
                         }
                     }
                 }
@@ -246,6 +256,21 @@ class ObdConnectActivity : AppCompatActivity() {
                 launch {
                     obdSessionController.connectionState.collect { state ->
                         renderStepper(state)
+                    }
+                }
+
+                launch {
+                    obdSessionController.diagnosticSnapshot.collect { snap ->
+                        val protoText = snap.protocolTried?.let { " [$it]" }.orEmpty()
+                        val cmdText = snap.lastCommand ?: "-"
+                        val respText = snap.lastRawResponse ?: "Sin actividad aún"
+                        binding.tvLastRawAdapterResp.text =
+                            "Última resp. ELM327$protoText: $cmdText → $respText"
+                        binding.tvObdDiagLogBox.text = if (snap.logLines.isEmpty()) {
+                            "Sin trazas registradas aún."
+                        } else {
+                            snap.logLines.takeLast(14).joinToString("\n")
+                        }
                     }
                 }
             }
@@ -283,7 +308,7 @@ class ObdConnectActivity : AppCompatActivity() {
                 binding.tvPhase2Ecu.text = "2. ECU Vehículo: Negociando..."
                 binding.tvPhase2Ecu.setTextColor(accentColor)
                 binding.tvConnectionDetailMessage.text =
-                    "Adaptador enlazado. Buscando protocolo OBD-II de la computadora del auto..."
+                    "Adaptador enlazado. Purgando buffer y negociando protocolo (ATSP0 y fallback CAN/ISO/KWP)..."
             }
             is ObdConnectionState.Reconnecting -> {
                 binding.tvPhase1Adapter.text =
@@ -311,9 +336,16 @@ class ObdConnectActivity : AppCompatActivity() {
                     if (adapterOkButEcuOff) "1. Adaptador: OK" else "1. Adaptador: Falló"
                 binding.tvPhase1Adapter.setTextColor(if (adapterOkButEcuOff) okColor else errColor)
                 binding.tvPhase2Ecu.text =
-                    if (adapterOkButEcuOff) "2. ECU: Sin respuesta (ignición)" else "2. ECU: No alcanzada"
+                    if (adapterOkButEcuOff) "2. ECU: Sin respuesta (ignición/protocolo)" else "2. ECU: No alcanzada"
                 binding.tvPhase2Ecu.setTextColor(errColor)
-                binding.tvConnectionDetailMessage.text = HmiUiFormatters.describeObdError(state.error)
+                val baseMsg = HmiUiFormatters.describeObdError(state.error)
+                val detail = state.technicalDetail?.takeIf { it.isNotBlank() }?.let { "\nDetalle: $it" }.orEmpty()
+                binding.tvConnectionDetailMessage.text = "$baseMsg$detail"
+                if (!diagLogExpanded) {
+                    diagLogExpanded = true
+                    binding.tvObdDiagLogBox.visibility = View.VISIBLE
+                    binding.btnToggleObdDiagLog.text = "Ocultar Log"
+                }
             }
         }
     }

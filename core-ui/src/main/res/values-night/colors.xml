@@ -1,27 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Paleta Noche (Modo por defecto #0B0E14) -->
-    <color name="hmi_canvas">#0B0E14</color>
-    <color name="hmi_dock">#10151F</color>
-    <color name="hmi_card">#151B26</color>
-    <color name="hmi_card_elevated">#1C2433</color>
-    <color name="hmi_border">#26FFFFFF</color>
+    <!-- Paleta Cabina Noche OEM (MBUX / PCM / CarPlay Dark) -->
+    <color name="hmi_canvas">#080A0E</color>
+    <color name="hmi_dock">#0D1017</color>
+    <color name="hmi_card">#F0131720</color>
+    <color name="hmi_card_elevated">#1B212E</color>
+    <color name="hmi_border">#1FFFFFFF</color>
     <color name="hmi_accent">#38BDF8</color>
     <color name="hmi_accent_surface">#2438BDF8</color>
-    <color name="hmi_accent_on">#0B0E14</color>
-    <color name="hmi_oem_badge">#E2B76B</color>
-    <color name="hmi_oem_border">#E2B76B</color>
-    <color name="hmi_oem_surface">#1FE2B76B</color>
-    <color name="hmi_text_primary">#F2F5FA</color>
-    <color name="hmi_text_secondary">#9AA7BD</color>
-    <color name="hmi_text_muted">#637087</color>
-    <color name="hmi_button_pressed">#263246</color>
-    <color name="hmi_ripple">#3338BDF8</color>
+    <color name="hmi_accent_on">#06131F</color>
+    <color name="hmi_oem_badge">#CBD5E1</color>
+    <color name="hmi_oem_border">#26FFFFFF</color>
+    <color name="hmi_oem_surface">#14FFFFFF</color>
+    <color name="hmi_text_primary">#FFFFFF</color>
+    <color name="hmi_text_secondary">#94A3B8</color>
+    <color name="hmi_text_muted">#64748B</color>
+    <color name="hmi_button_pressed">#2EFFFFFF</color>
+    <color name="hmi_ripple">#2E38BDF8</color>
 
-    <!-- Semáforo Noche -->
+    <!-- Semáforo Automotriz -->
     <color name="hmi_status_ok">#22C55E</color>
     <color name="hmi_severity_low">#22C55E</color>
     <color name="hmi_severity_medium">#FACC15</color>
     <color name="hmi_severity_high">#F97316</color>
     <color name="hmi_severity_critical">#EF4444</color>
+
+    <!-- Superficies translúcidas de cabina (v2.1) -->
+    <color name="hmi_fab_surface">#D90D1119</color>
+    <color name="hmi_chip_surface">#14FFFFFF</color>
+    <color name="hmi_btn_fill">#38BDF8</color>
+    <color name="hmi_on_white_button">#080A0E</color>
+    <color name="hmi_status_warn">#F59E0B</color>
 </resources>

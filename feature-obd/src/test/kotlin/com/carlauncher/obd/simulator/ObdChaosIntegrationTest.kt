@@ -7,6 +7,7 @@ import com.carlauncher.contracts.obd.ObdAdapterProfile
 import com.carlauncher.contracts.obd.ObdConnectionState
 import com.carlauncher.contracts.obd.ObdError
 import com.carlauncher.contracts.obd.ObdTransportType
+import com.carlauncher.obd.protocol.Elm327Initializer
 import com.carlauncher.obd.session.DefaultObdSessionController
 import com.carlauncher.obd.simulator.HostileElm327MockTransport.ChaosProfile
 import com.carlauncher.obd.transport.WifiTcpObdTransport
@@ -38,7 +39,8 @@ class ObdChaosIntegrationTest {
                 accPowerEvents = emptyFlow(),
                 autoConnectEnabledProvider = { false },
                 pollIntervalMsProvider = { 300L },
-                dataStore = null
+                dataStore = null,
+                initTiming = Elm327Initializer.InitTiming.FAST_TEST
             )
 
             // 1. Perfil CAN estándar con multiframe ISO-TP
@@ -103,6 +105,14 @@ class ObdChaosIntegrationTest {
             assertTrue(controller.connectionState.value is ObdConnectionState.Connected)
             val noisyScan = controller.scanDtcCodes().getOrThrow()
             assertTrue(noisyScan.codes.any { it.code == "P0420" })
+            controller.disconnect()
+
+            // 6. Perfil Kingbolen v1.5: ATSP0 falla pero fallback ATSP6 conecta
+            mock.resetState()
+            mock.profileMode = ChaosProfile.KINGBOLEN_ATSP0_FAILS_CAN6_SUCCEEDS
+            controller.connect(wifiProfile)
+            assertTrue(controller.connectionState.value is ObdConnectionState.Connected)
+            assertTrue(controller.diagnosticSnapshot.value.logLines.isNotEmpty())
             controller.disconnect()
         }
     }

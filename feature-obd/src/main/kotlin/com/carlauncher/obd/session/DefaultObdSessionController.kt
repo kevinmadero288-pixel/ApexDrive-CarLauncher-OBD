@@ -18,6 +18,7 @@ import com.carlauncher.contracts.obd.LiveTelemetry
 import com.carlauncher.contracts.obd.ModeSupportState
 import com.carlauncher.contracts.obd.ObdAdapterProfile
 import com.carlauncher.contracts.obd.ObdConnectionState
+import com.carlauncher.contracts.obd.ObdDiagnosticSnapshot
 import com.carlauncher.contracts.obd.ObdError
 import com.carlauncher.contracts.obd.ObdSessionController
 import com.carlauncher.contracts.obd.ObdTransport
@@ -45,6 +46,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.IOException
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
@@ -70,7 +74,8 @@ class DefaultObdSessionController internal constructor(
     private val pollIntervalMsProvider: () -> Long,
     private val dataStore: DataStore<Preferences>?,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val clockMillis: () -> Long = { System.currentTimeMillis() }
+    private val clockMillis: () -> Long = { System.currentTimeMillis() },
+    private val initTiming: Elm327Initializer.InitTiming = Elm327Initializer.InitTiming.DEFAULT
 ) : ObdSessionController {
 
     @Inject
@@ -91,6 +96,8 @@ class DefaultObdSessionController internal constructor(
 
     private val scope = CoroutineScope(SupervisorJob() + ioDispatcher)
     private val busMutex = Mutex()
+    private val diagLock = Any()
+    private val diagLinesBuffer = ArrayDeque<String>(MAX_DIAG_LOG_LINES)
 
     private val _connectionState = MutableStateFlow<ObdConnectionState>(ObdConnectionState.Disconnected)
     override val connectionState: StateFlow<ObdConnectionState> = _connectionState.asStateFlow()
@@ -100,6 +107,9 @@ class DefaultObdSessionController internal constructor(
 
     private val _savedAdapter = MutableStateFlow<ObdAdapterProfile?>(null)
     override val savedAdapter: StateFlow<ObdAdapterProfile?> = _savedAdapter.asStateFlow()
+
+    private val _diagnosticSnapshot = MutableStateFlow(ObdDiagnosticSnapshot())
+    override val diagnosticSnapshot: StateFlow<ObdDiagnosticSnapshot> = _diagnosticSnapshot.asStateFlow()
 
     @Volatile
     private var activeTransport: ObdTransport? = null
@@ -257,12 +267,16 @@ class DefaultObdSessionController internal constructor(
                 }
 
                 val rawClear = try {
-                    transport.sendCommand("04", CLEAR_DTC_TIMEOUT_MS)
+                    transport.sendCommand("04", CLEAR_DTC_TIMEOUT_MS).also {
+                        recordDiagnostic("04", it)
+                    }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (e: ObdTransportException) {
+                    recordDiagnostic("04", "ERROR: ${e.message ?: e.obdError}")
                     return@withLock DtcClearResult.Failed(e.obdError)
                 } catch (t: Throwable) {
+                    recordDiagnostic("04", "ERROR: ${t.message ?: t.javaClass.simpleName}")
                     return@withLock DtcClearResult.Failed(ObdError.ConnectionDropped)
                 }
 
@@ -308,22 +322,34 @@ class DefaultObdSessionController internal constructor(
         closeActiveTransportLocked()
         val transport = transportFactory.create(profile.transportType)
 
+        if (!silentReconnect) {
+            resetDiagnosticLog()
+        }
+        recordDiagnostic("OPEN(${profile.transportType})", "Conectando a ${profile.displayName} (${profile.id})...")
+
         return try {
             if (!silentReconnect) {
                 _connectionState.value = ObdConnectionState.ConnectingAdapter
             }
             transport.open(profile, OPEN_TIMEOUT_MS)
+            recordDiagnostic("OPEN", "Canal de transporte abierto")
 
             if (!silentReconnect) {
                 _connectionState.value = ObdConnectionState.InitializingEcu
             }
-            val initOutcome = Elm327Initializer.initialize(transport)
+            val initOutcome = Elm327Initializer.initialize(
+                transport = transport,
+                timing = initTiming
+            ) { cmd, raw, protoTried ->
+                recordDiagnostic(cmd, raw, protoTried)
+            }
 
             activeTransport = transport
             activeProfile = profile
             activeIsCanProtocol = initOutcome.isCanProtocol
             pollTickCounter = 0
 
+            recordDiagnostic("READY", "ECU lista (${initOutcome.protocolName})", initOutcome.protocolName)
             _connectionState.value = ObdConnectionState.Connected(
                 adapter = profile,
                 protocolName = initOutcome.protocolName,
@@ -336,8 +362,13 @@ class DefaultObdSessionController internal constructor(
         } catch (t: Throwable) {
             runCatching { transport.close() }
             val mappedError = mapThrowableToObdError(t)
+            recordDiagnostic("ERROR", t.message ?: mappedError.toString())
             if (!silentReconnect) {
-                _connectionState.value = ObdConnectionState.Error(mappedError, profile)
+                _connectionState.value = ObdConnectionState.Error(
+                    error = mappedError,
+                    adapter = profile,
+                    technicalDetail = t.message
+                )
             }
             Result.failure(ObdTransportException(mappedError, t.message ?: "Error OBD", t))
         }
@@ -351,10 +382,12 @@ class DefaultObdSessionController internal constructor(
     ): ObdProtocolParser.ParsedDtcMode {
         return try {
             val raw = transport.sendCommand(command, DTC_SCAN_TIMEOUT_MS)
+            recordDiagnostic(command, raw)
             ObdProtocolParser.parseDtcModeResponse(raw = raw, status = status, isCanProtocol = isCanProtocol)
         } catch (cancelled: CancellationException) {
             throw cancelled
-        } catch (_: Throwable) {
+        } catch (t: Throwable) {
+            recordDiagnostic(command, "ERROR: ${t.message ?: t.javaClass.simpleName}")
             ObdProtocolParser.ParsedDtcMode(emptyList(), ModeSupportState.FAILED_MID_SCAN)
         }
     }
@@ -436,8 +469,9 @@ class DefaultObdSessionController internal constructor(
                         busMutex.withLock {
                             closeActiveTransportLocked()
                             _connectionState.value = ObdConnectionState.Error(
-                                ObdError.ConnectionDropped,
-                                target
+                                error = ObdError.ConnectionDropped,
+                                adapter = target,
+                                technicalDetail = "Conexión interrumpida durante lectura en vivo"
                             )
                         }
                     }
@@ -490,6 +524,7 @@ class DefaultObdSessionController internal constructor(
             }
 
             var lastError: ObdError = ObdError.AdapterUnreachable
+            var lastDetail: String? = null
 
             for ((idx, backoffMs) in RECONNECT_BACKOFF_MS.withIndex()) {
                 val attemptNumber = idx + 1
@@ -511,14 +546,52 @@ class DefaultObdSessionController internal constructor(
                     }
                     return@launch
                 } else {
-                    lastError = (outcome.exceptionOrNull() as? ObdTransportException)?.obdError
+                    val err = outcome.exceptionOrNull()
+                    lastError = (err as? ObdTransportException)?.obdError
                         ?: ObdError.AdapterUnreachable
+                    lastDetail = err?.message
                 }
             }
 
             _connectionState.value = ObdConnectionState.Error(
                 error = lastError,
-                adapter = profile
+                adapter = profile,
+                technicalDetail = lastDetail
+            )
+        }
+    }
+
+    private fun resetDiagnosticLog() {
+        synchronized(diagLock) {
+            diagLinesBuffer.clear()
+            _diagnosticSnapshot.value = ObdDiagnosticSnapshot(updatedAtMillis = clockMillis())
+        }
+    }
+
+    private fun recordDiagnostic(
+        command: String,
+        rawResponse: String,
+        protocolTried: String? = null
+    ) {
+        val now = clockMillis()
+        val timeText = runCatching {
+            DIAG_TIME_FORMATTER.format(Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()))
+        }.getOrDefault("--:--:--")
+        val cleanRaw = ObdProtocolParser.sanitizeRawForLog(rawResponse)
+        val entry = "[$timeText] $command -> $cleanRaw"
+
+        synchronized(diagLock) {
+            if (diagLinesBuffer.size >= MAX_DIAG_LOG_LINES) {
+                diagLinesBuffer.removeFirst()
+            }
+            diagLinesBuffer.addLast(entry)
+            val prev = _diagnosticSnapshot.value
+            _diagnosticSnapshot.value = ObdDiagnosticSnapshot(
+                lastCommand = command,
+                lastRawResponse = cleanRaw,
+                protocolTried = protocolTried ?: prev.protocolTried,
+                logLines = diagLinesBuffer.toList(),
+                updatedAtMillis = now
             )
         }
     }
@@ -563,6 +636,8 @@ class DefaultObdSessionController internal constructor(
         const val ACC_STABILIZATION_WINDOW_MS = 4_000L
         val RECONNECT_BACKOFF_MS = listOf(2_000L, 5_000L, 10_000L, 20_000L)
 
+        private const val MAX_DIAG_LOG_LINES = 40
+        private val DIAG_TIME_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
         private const val OPEN_TIMEOUT_MS = 6_000L
         private const val LIVE_PID_TIMEOUT_MS = 1_500L
         private const val DTC_SCAN_TIMEOUT_MS = 4_500L

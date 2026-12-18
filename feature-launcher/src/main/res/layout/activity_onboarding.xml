@@ -79,29 +79,110 @@
                     android:text="Elige el perfil visual según la memoria RAM de tu estéreo:"
                     android:textAppearance="@style/TextAppearance.ApexDrive.Body" />
 
-                <TextView
+                <LinearLayout
                     android:id="@+id/btnStep1Perf"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/hmi_touch_primary"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/hmi_touch_primary"
                     android:layout_marginTop="12dp"
-                    android:gravity="center"
-                    android:paddingHorizontal="12dp"
-                    android:background="@drawable/bg_hmi_button_performance"
-                    android:text="Modo Rendimiento (Recomendado 1–2 GB RAM • ≤ 95 MB PSS)"
-                    android:textColor="@color/hmi_text_primary"
-                    android:textStyle="bold" />
+                    android:padding="14dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="@drawable/bg_hmi_option_card_unselected">
 
-                <TextView
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvStep1PerfTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Modo Rendimiento"
+                            android:textColor="@color/hmi_text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Recomendado 1–2 GB RAM • ≤ 95 MB PSS • Sin degradados pesados"
+                            android:textColor="@color/hmi_text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ivStep1PerfCheck"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginStart="12dp"
+                        android:src="@drawable/ic_hmi_check_circle"
+                        android:tint="@color/hmi_accent"
+                        android:visibility="invisible"
+                        android:contentDescription="Modo Rendimiento seleccionado" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/btnStep1Quality"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/hmi_touch_primary"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/hmi_touch_primary"
                     android:layout_marginTop="10dp"
-                    android:gravity="center"
-                    android:paddingHorizontal="12dp"
-                    android:background="@drawable/bg_hmi_button_performance"
-                    android:text="Modo Calidad (Estéreos de 4+ GB RAM • Degradados y caché 16 MB)"
-                    android:textColor="@color/hmi_text_primary"
-                    android:textStyle="bold" />
+                    android:padding="14dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="@drawable/bg_hmi_option_card_unselected">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvStep1QualityTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Modo Calidad"
+                            android:textColor="@color/hmi_text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Estéreos de 4+ GB RAM • Degradados premium, animaciones y caché 16 MB"
+                            android:textColor="@color/hmi_text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ivStep1QualityCheck"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginStart="12dp"
+                        android:src="@drawable/ic_hmi_check_circle"
+                        android:tint="@color/hmi_accent"
+                        android:visibility="invisible"
+                        android:contentDescription="Modo Calidad seleccionado" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvStep1ActiveSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/hmi_accent"
+                    android:textStyle="bold"
+                    android:textSize="13sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"

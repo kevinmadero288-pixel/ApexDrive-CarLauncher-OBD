@@ -2,6 +2,7 @@ package com.carlauncher.launcher.ui.gps
 
 import android.content.Intent
 import android.os.Bundle
+import com.carlauncher.launcher.ui.common.HmiUiFormatters
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
@@ -45,6 +46,8 @@ class MexicoOfflineMapsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMexicoOfflineMapsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        HmiUiFormatters.enableStickyImmersiveMode(window)
+        HmiUiFormatters.applySafeSystemInsets(binding.root)
 
         stateAdapter = StateListAdapter(
             onPrimaryAction = { item ->
@@ -115,7 +118,7 @@ class MexicoOfflineMapsActivity : AppCompatActivity() {
                         allStates = list
                         val downloadedCount = list.count { it.status == StateDownloadStatus.DOWNLOADED }
                         binding.tvDownloadedSummary.text =
-                            "$downloadedCount de 32 estados descargados en memoria interna • Cartografía OpenStreetMap México"
+                            "$downloadedCount de 32 estados descargados en memoria interna • Cartografía Vectorial MapLibre • Calles nítidas en cualquier zoom"
                         applyFilter()
                     }
                 }

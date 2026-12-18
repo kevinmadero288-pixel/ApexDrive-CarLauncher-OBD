@@ -49,9 +49,18 @@ sealed interface ObdConnectionState {
     ) : ObdConnectionState
     data class Error(
         val error: ObdError,
-        val adapter: ObdAdapterProfile? = null
+        val adapter: ObdAdapterProfile? = null,
+        val technicalDetail: String? = null
     ) : ObdConnectionState
 }
+
+data class ObdDiagnosticSnapshot(
+    val lastCommand: String? = null,
+    val lastRawResponse: String? = null,
+    val protocolTried: String? = null,
+    val logLines: List<String> = emptyList(),
+    val updatedAtMillis: Long = 0L
+)
 
 data class LiveTelemetry(
     val rpm: Int?,
@@ -101,6 +110,7 @@ interface ObdTransport {
     val type: ObdTransportType
     val isOpen: Boolean
     suspend fun open(profile: ObdAdapterProfile, timeoutMs: Long)
+    suspend fun purgeInputBuffer() {}
     suspend fun sendCommand(command: String, timeoutMs: Long): String
     suspend fun close()
 }
@@ -109,6 +119,7 @@ interface ObdSessionController {
     val connectionState: StateFlow<ObdConnectionState>
     val liveTelemetry: StateFlow<LiveTelemetry?>
     val savedAdapter: StateFlow<ObdAdapterProfile?>
+    val diagnosticSnapshot: StateFlow<ObdDiagnosticSnapshot>
     suspend fun connect(profile: ObdAdapterProfile)
     suspend fun disconnect()
     fun setLivePollingEnabled(enabled: Boolean)

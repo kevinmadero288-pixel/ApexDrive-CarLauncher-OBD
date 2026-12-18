@@ -1,6 +1,7 @@
 package com.carlauncher.launcher.ui.dtc
 
 import android.os.Bundle
+import com.carlauncher.launcher.ui.common.HmiUiFormatters
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -37,6 +38,8 @@ class DtcDetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityDtcDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        HmiUiFormatters.enableStickyImmersiveMode(window)
+        HmiUiFormatters.applySafeSystemInsets(binding.root)
 
         binding.btnDetailBack.setOnClickListener { finish() }
 

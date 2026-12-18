@@ -2,8 +2,11 @@ package com.carlauncher.optimizer.ui
 
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.DrawableCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -44,9 +47,11 @@ class OptimizerActivity : AppCompatActivity() {
         binding.btnBack.setOnClickListener { finish() }
         binding.btnRefreshMetrics.setOnClickListener { viewModel.refreshAll() }
         binding.btnModePerformance.setOnClickListener {
+            renderProfileSelectorUi(PerformanceProfile.PERFORMANCE)
             viewModel.selectProfile(PerformanceProfile.PERFORMANCE)
         }
         binding.btnModeQuality.setOnClickListener {
+            renderProfileSelectorUi(PerformanceProfile.QUALITY)
             viewModel.selectProfile(PerformanceProfile.QUALITY)
         }
         binding.btnClearOwnCache.setOnClickListener {
@@ -56,7 +61,54 @@ class OptimizerActivity : AppCompatActivity() {
             viewModel.openStorageSettings()
         }
 
+        renderProfileSelectorUi(viewModel.performanceConfig.value.profile)
         observeState()
+    }
+
+    private fun renderProfileSelectorUi(profile: PerformanceProfile) {
+        val isPerf = profile == PerformanceProfile.PERFORMANCE
+        val accentColor = ContextCompat.getColor(this, com.carlauncher.ui.R.color.hmi_accent)
+        val primaryColor = ContextCompat.getColor(this, com.carlauncher.ui.R.color.hmi_text_primary)
+        val selectedBg = com.carlauncher.ui.R.drawable.bg_hmi_option_card_selected
+        val unselectedBg = com.carlauncher.ui.R.drawable.bg_hmi_option_card_unselected
+
+        applySelectorChipUi(binding.btnModePerformance, isPerf, selectedBg, unselectedBg, accentColor, primaryColor)
+        applySelectorChipUi(binding.btnModeQuality, !isPerf, selectedBg, unselectedBg, accentColor, primaryColor)
+        binding.tvTransparencyList.setText(
+            if (isPerf) R.string.opt_transparency_perf else R.string.opt_transparency_quality
+        )
+    }
+
+    private fun applySelectorChipUi(
+        button: TextView,
+        selected: Boolean,
+        selectedBg: Int,
+        unselectedBg: Int,
+        accentColor: Int,
+        primaryColor: Int
+    ) {
+        val l = button.paddingLeft
+        val t = button.paddingTop
+        val r = button.paddingRight
+        val b = button.paddingBottom
+        button.isSelected = selected
+        button.setBackgroundResource(if (selected) selectedBg else unselectedBg)
+        button.setPadding(l, t, r, b)
+        button.setTextColor(if (selected) accentColor else primaryColor)
+        if (selected) {
+            val check = ContextCompat.getDrawable(this, com.carlauncher.ui.R.drawable.ic_hmi_check_circle)
+                ?.mutate()
+                ?.let { raw ->
+                    val wrapped = DrawableCompat.wrap(raw)
+                    DrawableCompat.setTint(wrapped, accentColor)
+                    wrapped.setBounds(0, 0, wrapped.intrinsicWidth.coerceAtLeast(1), wrapped.intrinsicHeight.coerceAtLeast(1))
+                    wrapped
+                }
+            button.compoundDrawablePadding = (6 * resources.displayMetrics.density).toInt()
+            button.setCompoundDrawablesRelative(check, null, null, null)
+        } else {
+            button.setCompoundDrawablesRelative(null, null, null, null)
+        }
     }
 
     private fun observeState() {
@@ -74,19 +126,12 @@ class OptimizerActivity : AppCompatActivity() {
                             buttons = listOf(
                                 binding.btnBack,
                                 binding.btnRefreshMetrics,
-                                binding.btnModePerformance,
-                                binding.btnModeQuality,
                                 binding.btnClearOwnCache,
                                 binding.btnOpenStorageSettings
                             ),
                             animatedContainers = listOf(binding.rootOptimizer)
                         )
-                        val isPerf = config.profile == PerformanceProfile.PERFORMANCE
-                        binding.btnModePerformance.isSelected = isPerf
-                        binding.btnModeQuality.isSelected = !isPerf
-                        binding.tvTransparencyList.setText(
-                            if (isPerf) R.string.opt_transparency_perf else R.string.opt_transparency_quality
-                        )
+                        renderProfileSelectorUi(config.profile)
                     }
                 }
 

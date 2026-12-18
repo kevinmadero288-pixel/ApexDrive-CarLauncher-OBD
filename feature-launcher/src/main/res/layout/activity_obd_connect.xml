@@ -110,6 +110,29 @@
                     android:textStyle="bold"
                     android:visibility="gone" />
 
+                <TextView
+                    android:id="@+id/tvLastRawAdapterResp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="monospace"
+                    android:text="Última respuesta cruda ELM327: Sin actividad aún"
+                    android:textColor="@color/hmi_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvObdDiagLogBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:padding="10dp"
+                    android:fontFamily="monospace"
+                    android:background="@drawable/bg_hmi_oem_strip"
+                    android:text="Sin trazas registradas aún."
+                    android:textColor="@color/hmi_text_primary"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -121,24 +144,39 @@
                         android:layout_width="0dp"
                         android:layout_height="@dimen/hmi_touch_min"
                         android:layout_weight="1"
-                        android:layout_marginEnd="6dp"
+                        android:layout_marginEnd="4dp"
                         android:gravity="center"
                         android:background="@drawable/bg_hmi_button_performance"
                         android:text="Reconexión ACC: SÍ"
                         android:textColor="@color/hmi_text_primary"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/btnToggleObdDiagLog"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/hmi_touch_min"
+                        android:layout_weight="0.9"
+                        android:layout_marginHorizontal="4dp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_hmi_button_performance"
+                        android:text="Log ELM327"
+                        android:textColor="@color/hmi_oem_badge"
+                        android:textStyle="bold"
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/btnDisconnectObd"
                         android:layout_width="0dp"
                         android:layout_height="@dimen/hmi_touch_min"
-                        android:layout_weight="1"
-                        android:layout_marginStart="6dp"
+                        android:layout_weight="0.9"
+                        android:layout_marginStart="4dp"
                         android:gravity="center"
                         android:background="@drawable/bg_hmi_button_performance"
                         android:text="Desconectar"
                         android:textColor="@color/hmi_severity_high"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
 

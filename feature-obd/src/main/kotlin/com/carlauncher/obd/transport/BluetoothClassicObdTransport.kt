@@ -138,6 +138,13 @@ class BluetoothClassicObdTransport @Inject constructor(
         }
     }
 
+    override suspend fun purgeInputBuffer() {
+        val ins = inputStream ?: return
+        withContext(Dispatchers.IO) {
+            ObdStreamReader.purgeResidualBytes(ins)
+        }
+    }
+
     override suspend fun sendCommand(command: String, timeoutMs: Long): String {
         val ins = inputStream ?: throw ObdTransportException(ObdError.ConnectionDropped, "InputStream cerrado")
         val outs = outputStream ?: throw ObdTransportException(ObdError.ConnectionDropped, "OutputStream cerrado")

@@ -2,20 +2,26 @@ package com.carlauncher.launcher.ui.home
 
 import android.Manifest
 import android.content.BroadcastReceiver
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.util.LruCache
 import android.view.KeyEvent
 import android.view.View
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.content.ContextCompat
@@ -31,9 +37,11 @@ import com.carlauncher.contracts.launcher.UnitSystem
 import com.carlauncher.contracts.navigation.GpsLiveFix
 import com.carlauncher.contracts.obd.AdapterCompatibilityMode
 import com.carlauncher.contracts.obd.ObdConnectionState
+import com.carlauncher.contracts.obd.ObdDiagnosticSnapshot
 import com.carlauncher.launcher.R
 import com.carlauncher.launcher.databinding.ActivityHomeBinding
 import com.carlauncher.launcher.gps.AutomotiveMapInitializer
+import com.carlauncher.launcher.gps.DrivingMapController
 import com.carlauncher.launcher.theme.ThemeController
 import com.carlauncher.launcher.ui.common.HmiUiFormatters
 import com.carlauncher.launcher.ui.drawer.AppDrawerActivity
@@ -51,8 +59,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.osmdroid.util.GeoPoint
-import org.osmdroid.views.overlay.Marker
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -60,12 +66,11 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
- * Cabina Principal Premium M2 (v2.0):
- * - Botón intercambiable en vivo: Vista MAPA Protagonista (Tesla/BMW) <-> Vista SPORT Gauges (Porsche PCM).
- * - Portada automática de álbum (Spotify / YouTube Music / descarga online con caché offline).
- * - Mapa GPS fluido integrado con soporte para descarga de los 32 Estados de México.
- * - Velocímetro dual inteligente (prioriza ECU OBD-II y usa GPS satelital como respaldo).
- * - Cumple QA-03, QA-08 y ocultación estricta de ceros falsos.
+ * Cabina Principal Automotriz M2 (v2.1 — Motor Vectorial MapLibre GL + Cockpit OEM):
+ * - Mapa vectorial 3D ligero con zoom equilibrado (14.8), controles +/- persistentes y 0 crashes.
+ * - Alternancia instantánea Vista MAPA <-> Vista SPORT (instrumentos Porsche PCM con numeración radial).
+ * - Widget multimedia protagonista con carátula grande redondeada, badge de app activa y Ambient Glow.
+ * - Tablero deportivo OBD-II permanente de 3 columnas (RPM, Temperatura, Batería) + conexión en 1 toque.
  */
 @AndroidEntryPoint
 class HomeActivity : AppCompatActivity() {
@@ -75,9 +80,11 @@ class HomeActivity : AppCompatActivity() {
 
     private var timeTickReceiverRegistered = false
     private var onboardingAutoPromptedThisProcess = false
-    private var homeCarMarker: Marker? = null
+    private lateinit var drivingMapController: DrivingMapController
     private var albumArtDecodeJob: Job? = null
     private var currentBoundArtPath: String? = null
+
+    private val albumGlowColors = HashMap<String, Int>()
 
     private val albumBitmapLru = object : LruCache<String, Bitmap>(4 * 1024 * 1024) {
         override fun sizeOf(key: String, value: Bitmap): Int = value.allocationByteCount
@@ -95,7 +102,7 @@ class HomeActivity : AppCompatActivity() {
             val mode = viewModel.settings.value.themeMode
             if (mode == ThemeMode.AUTO) {
                 ThemeController.applyThemeMode(ThemeMode.AUTO)
-                AutomotiveMapInitializer.syncMapDayNightFilter(binding.homeMapView)
+                drivingMapController.syncDayNightStyle()
             }
         }
     }
@@ -107,12 +114,20 @@ class HomeActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         HmiUiFormatters.enableStickyImmersiveMode(window)
+        HmiUiFormatters.applySafeSystemInsets(binding.rootHome)
 
-        // Inicializar mapa embebido de cabina e instrumentos deportivos en arco
-        AutomotiveMapInitializer.styleMapViewForCockpit(binding.homeMapView, interactive = true)
-        val initialFix = viewModel.gpsLiveFix.value
-        binding.homeMapView.controller.setZoom(if (initialFix.hasFix) 15.0 else 5.8)
-        binding.homeMapView.controller.setCenter(GeoPoint(initialFix.latitude, initialFix.longitude))
+        binding.btnDockHome.isSelected = true
+
+        // Inicializar mapa vectorial MapLibre GL en TextureView (sin crashes de SurfaceView ni Marker nulo)
+        drivingMapController = DrivingMapController(
+            container = binding.homeMapContainer,
+            lifecycleOwner = this,
+            savedInstanceState = savedInstanceState,
+            interactive = true
+        ) { following ->
+            updateRecenterButtonTint(following)
+        }
+        updateRecenterButtonTint(following = true)
 
         binding.gaugeSpeed.configureGauge(maxVal = 220f, unit = "km/h", badge = "VELOCIDAD")
         binding.gaugeRpm.configureGauge(maxVal = 8000f, unit = "RPM", badge = "TACÓMETRO")
@@ -130,6 +145,7 @@ class HomeActivity : AppCompatActivity() {
         CompositeTouchDelegate.installMinimumTouchTargets(
             parent = binding.topBar,
             targets = listOf(
+                binding.tvObdStatusPill,
                 binding.btnSwitchCockpitMode,
                 binding.btnToggleDockSide,
                 binding.btnToggleTheme,
@@ -159,21 +175,24 @@ class HomeActivity : AppCompatActivity() {
         registerTimeTickReceiver()
     }
 
-    override fun onResume() {
-        super.onResume()
-        binding.homeMapView.onResume()
-        AutomotiveMapInitializer.syncMapDayNightFilter(binding.homeMapView)
-    }
-
-    override fun onPause() {
-        binding.homeMapView.onPause()
-        super.onPause()
-    }
-
     override fun onStop() {
         unregisterTimeTickReceiver()
         viewModel.setLivePollingActive(false)
         super.onStop()
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+        if (::drivingMapController.isInitialized) {
+            drivingMapController.onLowMemory()
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (::drivingMapController.isInitialized) {
+            drivingMapController.onSaveInstanceState(outState)
+        }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -199,6 +218,16 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
+    private fun updateRecenterButtonTint(following: Boolean) {
+        val colorRes = if (following) {
+            com.carlauncher.ui.R.color.hmi_text_secondary
+        } else {
+            com.carlauncher.ui.R.color.hmi_accent
+        }
+        binding.btnRecenterHomeMap.imageTintList =
+            ColorStateList.valueOf(ContextCompat.getColor(this, colorRes))
+    }
+
     private fun bindClickListeners() {
         binding.btnSwitchCockpitMode.setOnClickListener { viewModel.toggleCockpitMode() }
         binding.btnToggleDockSide.setOnClickListener { viewModel.toggleDockPosition() }
@@ -206,8 +235,18 @@ class HomeActivity : AppCompatActivity() {
         binding.btnOpenOnboarding.setOnClickListener {
             startActivity(Intent(this, OnboardingActivity::class.java))
         }
+        binding.tvObdStatusPill.setOnClickListener {
+            startActivity(Intent(this, ObdConnectActivity::class.java))
+        }
 
-        // Dock persistente: botón GPS abre el navegador integrado y clic largo elige app GPS externa
+        // Dock lateral minimalista
+        binding.btnDockHome.setOnClickListener {
+            if (viewModel.settings.value.cockpitMode != CockpitMode.MAP_PROTAGONIST) {
+                viewModel.toggleCockpitMode()
+            } else {
+                drivingMapController.recenter(viewModel.performanceConfig.value.animationsEnabled)
+            }
+        }
         binding.btnDockNav.setOnClickListener {
             startActivity(Intent(this, GpsNavigatorActivity::class.java))
         }
@@ -238,12 +277,21 @@ class HomeActivity : AppCompatActivity() {
             startActivity(Intent(this, AppDrawerActivity::class.java))
         }
 
-        // Botones del panel Mapa / Sport
+        // Controles del Mapa Vectorial + Zoom +/- persistente
         val openNavigator = View.OnClickListener {
             startActivity(Intent(this, GpsNavigatorActivity::class.java))
         }
         val openMexicoStates = View.OnClickListener {
             startActivity(Intent(this, MexicoOfflineMapsActivity::class.java))
+        }
+        binding.btnRecenterHomeMap.setOnClickListener {
+            drivingMapController.recenter(viewModel.performanceConfig.value.animationsEnabled)
+        }
+        binding.btnMapZoomIn.setOnClickListener {
+            drivingMapController.zoomIn(viewModel.performanceConfig.value.animationsEnabled)
+        }
+        binding.btnMapZoomOut.setOnClickListener {
+            drivingMapController.zoomOut(viewModel.performanceConfig.value.animationsEnabled)
         }
         binding.btnOpenFullNavigator.setOnClickListener(openNavigator)
         binding.btnSportOpenMap.setOnClickListener(openNavigator)
@@ -258,31 +306,53 @@ class HomeActivity : AppCompatActivity() {
             true
         }
 
-        // Multimedia
+        // Multimedia: portada o badge abren app de música; pulsación larga elige app preferida
         binding.btnMediaPrev.setOnClickListener { viewModel.dispatchMediaAction(SwcAction.PREVIOUS_TRACK) }
         binding.btnMediaPlayPause.setOnClickListener { viewModel.dispatchMediaAction(SwcAction.PLAY_PAUSE) }
         binding.btnMediaNext.setOnClickListener { viewModel.dispatchMediaAction(SwcAction.NEXT_TRACK) }
-        binding.btnOpenMusicApp.setOnClickListener {
+
+        val openMusic = View.OnClickListener {
             openSlotWithPickerFallback(OemAppSlot.PREFERRED_MUSIC)
         }
-        binding.btnOpenMusicApp.setOnLongClickListener {
+        val pickMusic = View.OnLongClickListener {
             showPickerForSlot(OemAppSlot.PREFERRED_MUSIC)
             true
         }
-        binding.ivAlbumCover.setOnClickListener {
-            openSlotWithPickerFallback(OemAppSlot.PREFERRED_MUSIC)
-        }
+        binding.cardAlbumFrame.setOnClickListener(openMusic)
+        binding.cardAlbumFrame.setOnLongClickListener(pickMusic)
+        binding.ivAlbumCover.setOnClickListener(openMusic)
+        binding.ivAlbumCover.setOnLongClickListener(pickMusic)
+        binding.tvMediaSourceBadge.setOnClickListener(openMusic)
+        binding.tvMediaSourceBadge.setOnLongClickListener(pickMusic)
+
         binding.btnGrantMediaPerm.setOnClickListener {
             viewModel.openNotificationListenerSettings()
         }
 
         // OBD
-        binding.btnOpenObdConnect.setOnClickListener {
+        binding.btnObdQuickConnect.setOnClickListener {
             startActivity(Intent(this, ObdConnectActivity::class.java))
         }
-        binding.btnOpenDtcScanner.setOnClickListener {
-            startActivity(Intent(this, DtcScannerActivity::class.java))
-        }
+        binding.btnObdMenu.setOnClickListener { showObdMenuDialog() }
+    }
+
+    private fun showObdMenuDialog() {
+        val items = arrayOf(
+            getString(R.string.launcher_obd_connect_btn),
+            getString(R.string.launcher_dtc_scanner_btn),
+            "Log / Diagnóstico rápido ELM327"
+        )
+        AlertDialog.Builder(this)
+            .setTitle("Herramientas OBD-II")
+            .setItems(items) { _, which ->
+                when (which) {
+                    0 -> startActivity(Intent(this, ObdConnectActivity::class.java))
+                    1 -> startActivity(Intent(this, DtcScannerActivity::class.java))
+                    else -> showQuickObdDiagnosticsDialog()
+                }
+            }
+            .setNegativeButton("Cerrar", null)
+            .show()
     }
 
     private fun openSlotWithPickerFallback(slot: OemAppSlot) {
@@ -310,24 +380,7 @@ class HomeActivity : AppCompatActivity() {
                         HmiPerformanceBinder.bind(
                             config = config,
                             cards = listOf(binding.cardNavSpeed, binding.cardMedia, binding.cardObd),
-                            buttons = listOf(
-                                binding.btnToggleDockSide,
-                                binding.btnToggleTheme,
-                                binding.btnOpenOnboarding,
-                                binding.btnLaunchNav,
-                                binding.btnMediaPrev,
-                                binding.btnMediaPlayPause,
-                                binding.btnMediaNext,
-                                binding.btnOpenMusicApp,
-                                binding.btnOpenObdConnect,
-                                binding.btnOpenDtcScanner,
-                                binding.btnDockNav,
-                                binding.btnDockRadio,
-                                binding.btnDockPhone,
-                                binding.btnDockObd,
-                                binding.btnDockOptimizer,
-                                binding.btnDockApps
-                            ),
+                            buttons = emptyList(),
                             animatedContainers = listOf(binding.dashboardContent)
                         )
                     }
@@ -335,14 +388,14 @@ class HomeActivity : AppCompatActivity() {
 
                 launch {
                     viewModel.offlineOnlyMaps.collect { offlineOnly ->
-                        binding.homeMapView.setUseDataConnection(!offlineOnly)
+                        drivingMapController.setNetworkEnabled(!offlineOnly)
                     }
                 }
 
                 launch {
                     viewModel.settings.collect { settings ->
                         ThemeController.applyThemeMode(settings.themeMode)
-                        AutomotiveMapInitializer.syncMapDayNightFilter(binding.homeMapView)
+                        drivingMapController.syncDayNightStyle()
                         applyLandscapeDockMirroring(settings.dockPosition)
                         applyCockpitMode(settings.cockpitMode)
 
@@ -372,24 +425,42 @@ class HomeActivity : AppCompatActivity() {
                 launch {
                     viewModel.oemMappings.collect { mappings ->
                         val navLabel = mappings[OemAppSlot.PREFERRED_NAVIGATION]?.displayLabel
+                        val musicLabel = mappings[OemAppSlot.PREFERRED_MUSIC]?.displayLabel
                         binding.tvNavAppSubtitle.text = if (!navLabel.isNullOrBlank()) {
-                            "GPS México Offline • Ext: $navLabel"
+                            "Mapa Vectorial MX • $navLabel"
                         } else {
-                            "GPS México Offline (32 Estados)"
+                            "Mapa Vectorial México • 32 Estados"
+                        }
+                        if (!viewModel.mediaPlaybackState.value.hasActiveSession && !musicLabel.isNullOrBlank()) {
+                            binding.tvMediaSourceBadge.text = "● $musicLabel"
                         }
                     }
                 }
 
                 launch {
                     viewModel.mediaPlaybackState.collect { media ->
-                        binding.tvMediaTitle.text = media.title ?: "Multimedia Premium (SWC)"
+                        binding.tvMediaTitle.text = media.title?.takeIf { it.isNotBlank() }
+                            ?: "Multimedia Cabina"
                         val subtitle = listOfNotNull(
                             media.artist?.takeIf { it.isNotBlank() },
                             media.album?.takeIf { it.isNotBlank() }
                         ).joinToString(" • ").ifBlank {
-                            media.sourcePackage ?: "Portadas automáticas Spotify / Audio"
+                            if (media.hasActiveSession) {
+                                HmiUiFormatters.friendlyMediaSourceName(media.sourcePackage)
+                            } else {
+                                "Toca la portada para abrir Spotify o tu reproductor"
+                            }
                         }
                         binding.tvMediaArtist.text = subtitle
+
+                        val prefMusic = viewModel.oemMappings.value[OemAppSlot.PREFERRED_MUSIC]?.displayLabel
+                        val sourceLabel = when {
+                            !media.sourcePackage.isNullOrBlank() ->
+                                HmiUiFormatters.friendlyMediaSourceName(media.sourcePackage)
+                            !prefMusic.isNullOrBlank() -> prefMusic
+                            else -> "Spotify / Audio"
+                        }
+                        binding.tvMediaSourceBadge.text = "● $sourceLabel"
 
                         binding.btnMediaPlayPause.setImageResource(
                             if (media.isPlaying) {
@@ -411,8 +482,17 @@ class HomeActivity : AppCompatActivity() {
 
                 launch {
                     viewModel.obdConnectionState.collect { state ->
-                        renderObdConnectionState(state)
+                        renderObdConnectionState(state, viewModel.obdDiagnosticSnapshot.value)
                         refreshUnifiedSpeedAndGauges()
+                    }
+                }
+
+                launch {
+                    viewModel.obdDiagnosticSnapshot.collect { snap ->
+                        val state = viewModel.obdConnectionState.value
+                        if (state is ObdConnectionState.Error || state is ObdConnectionState.InitializingEcu) {
+                            renderObdConnectionState(state, snap)
+                        }
                     }
                 }
 
@@ -436,7 +516,7 @@ class HomeActivity : AppCompatActivity() {
         val isMap = mode == CockpitMode.MAP_PROTAGONIST
         binding.panelMapProtagonist.visibility = if (isMap) View.VISIBLE else View.GONE
         binding.panelSportGauges.visibility = if (isMap) View.GONE else View.VISIBLE
-        binding.btnSwitchCockpitMode.text = if (isMap) "Vista: MAPA ⇄" else "Vista: SPORT ⇄"
+        binding.btnSwitchCockpitMode.text = if (isMap) "MAPA ⇄" else "SPORT ⇄"
     }
 
     private fun bindAlbumCoverAsync(artPath: String?) {
@@ -444,6 +524,7 @@ class HomeActivity : AppCompatActivity() {
             currentBoundArtPath = null
             albumArtDecodeJob?.cancel()
             binding.ivAlbumCover.setImageResource(com.carlauncher.ui.R.drawable.ic_hmi_music_placeholder)
+            applyAmbientGlow(null)
             return
         }
         if (artPath == currentBoundArtPath) return
@@ -452,64 +533,65 @@ class HomeActivity : AppCompatActivity() {
         val cached = albumBitmapLru.get(artPath)
         if (cached != null) {
             binding.ivAlbumCover.setImageBitmap(cached)
+            applyAmbientGlow(albumGlowColors[artPath])
             return
         }
 
         albumArtDecodeJob?.cancel()
         albumArtDecodeJob = lifecycleScope.launch {
-            val decoded = withContext(Dispatchers.IO) {
+            val result = withContext(Dispatchers.IO) {
                 runCatching {
                     val f = File(artPath)
-                    if (f.exists() && f.canRead()) BitmapFactory.decodeFile(f.absolutePath) else null
+                    if (f.exists() && f.canRead()) {
+                        val bmp = BitmapFactory.decodeFile(f.absolutePath)
+                        bmp?.let { it to AmbientColor.dominant(it) }
+                    } else null
                 }.getOrNull()
             }
             if (currentBoundArtPath == artPath) {
-                if (decoded != null) {
-                    albumBitmapLru.put(artPath, decoded)
-                    binding.ivAlbumCover.setImageBitmap(decoded)
+                if (result != null) {
+                    albumBitmapLru.put(artPath, result.first)
+                    albumGlowColors[artPath] = result.second
+                    binding.ivAlbumCover.setImageBitmap(result.first)
+                    applyAmbientGlow(result.second)
                 } else {
                     binding.ivAlbumCover.setImageResource(com.carlauncher.ui.R.drawable.ic_hmi_music_placeholder)
+                    applyAmbientGlow(null)
                 }
             }
         }
     }
 
+    private fun applyAmbientGlow(dominant: Int?) {
+        val density = resources.displayMetrics.density
+        val color = dominant ?: 0xFFFFFFFF.toInt()
+        val alpha = if (dominant != null) 0x34 else 0x10
+        val start = (color and 0x00FFFFFF) or (alpha shl 24)
+        val end = color and 0x00FFFFFF
+        val drawable = GradientDrawable(
+            GradientDrawable.Orientation.TL_BR,
+            intArrayOf(start, end)
+        ).apply { cornerRadius = 22f * density }
+        binding.viewAmbientGlow.background = drawable
+    }
+
     private fun updateEmbeddedMapFromGps(fix: GpsLiveFix) {
         val altPart = fix.altitudeMeters?.let { " • ${it}m" }.orEmpty()
         binding.tvCompassAltPill.text = if (fix.hasFix) {
-            "${fix.compassDirection}$altPart"
+            "Rumbo ${fix.compassDirection}$altPart"
         } else {
-            "GPS MX"
+            "GPS México"
         }
 
-        val pt = GeoPoint(fix.latitude, fix.longitude)
-        if (homeCarMarker == null) {
-            homeCarMarker = Marker(binding.homeMapView).apply {
-                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                icon = ContextCompat.getDrawable(
-                    this@HomeActivity,
-                    com.carlauncher.ui.R.drawable.ic_hmi_nav
-                )
-                title = "Mi Auto"
-            }
-            binding.homeMapView.overlays.add(homeCarMarker)
-        }
-        homeCarMarker?.position = pt
-        homeCarMarker?.rotation = -(fix.bearingDegrees ?: 0f)
-
-        if (fix.hasFix) {
-            if (binding.homeMapView.zoomLevelDouble < 13.0) {
-                binding.homeMapView.controller.setZoom(15.2)
-            }
-            binding.homeMapView.controller.setCenter(pt)
-        }
-        binding.homeMapView.invalidate()
+        val obdConnected = viewModel.obdConnectionState.value is ObdConnectionState.Connected
+        val obdSpeedKmh = if (obdConnected) viewModel.liveTelemetry.value?.vehicleSpeedKmh else null
+        drivingMapController.updateVehicleFix(
+            fix = fix,
+            obdSpeedKmh = obdSpeedKmh,
+            animationsEnabled = viewModel.performanceConfig.value.animationsEnabled
+        )
     }
 
-    /**
-     * Unifica velocidad ECU OBD-II (prioridad 1) con velocidad GPS satelital (prioridad 2),
-     * garantizando cero lecturas falsas cuando ambos están inactivos.
-     */
     private fun refreshUnifiedSpeedAndGauges() {
         val state = viewModel.obdConnectionState.value
         val telemetry = viewModel.liveTelemetry.value
@@ -524,7 +606,7 @@ class HomeActivity : AppCompatActivity() {
         val (rawSpeedKmh, sourceLabel) = when {
             obdSpeedKmh != null -> obdSpeedKmh to "ECU OBD"
             gps.hasFix -> gps.speedKmh to "GPS SAT"
-            else -> null to "SIN SEÑAL"
+            else -> null to "GPS EN ESPERA"
         }
 
         if (rawSpeedKmh != null) {
@@ -533,55 +615,68 @@ class HomeActivity : AppCompatActivity() {
             binding.tvSpeedSourceBadge.text = sourceLabel
             binding.gaugeSpeed.updateReading(converted.toFloat(), badge = sourceLabel, unit = unitStr)
         } else {
-            binding.tvSpeedValue.text = "--"
-            binding.tvSpeedSourceBadge.text = "EN ESPERA"
+            binding.tvSpeedValue.text = "0"
+            binding.tvSpeedSourceBadge.text = sourceLabel
             binding.gaugeSpeed.updateReading(null, badge = "VELOCIDAD", unit = unitStr)
         }
 
-        // Tacómetro y telemetría de motor
+        binding.tvMetricCoolantLabel.text = if (isImperial) "MOTOR °F" else "MOTOR °C"
+
         if (!obdConnected) {
             binding.gaugeRpm.updateReading(null, badge = "TACÓMETRO OBD", unit = "RPM")
-            binding.rowObdLiveMetrics.visibility = View.GONE
+            val mutedColor = ContextCompat.getColor(this, com.carlauncher.ui.R.color.hmi_text_muted)
+            binding.tvMetricRpm.text = "--"
+            binding.tvMetricCoolant.text = "--"
+            binding.tvMetricVoltage.text = "--.-"
+            binding.tvMetricRpm.setTextColor(mutedColor)
+            binding.tvMetricCoolant.setTextColor(mutedColor)
+            binding.tvMetricVoltage.setTextColor(mutedColor)
+            binding.tvMilBadge.visibility = View.GONE
             return
         }
 
+        val primaryColor = ContextCompat.getColor(this, com.carlauncher.ui.R.color.hmi_text_primary)
+        binding.tvMetricRpm.setTextColor(primaryColor)
+        binding.tvMetricCoolant.setTextColor(primaryColor)
+        binding.tvMetricVoltage.setTextColor(primaryColor)
+
         val rpm = telemetry?.rpm
         binding.gaugeRpm.updateReading(rpm?.toFloat(), badge = "MOTOR ECU", unit = "RPM")
-
-        binding.rowObdLiveMetrics.visibility = View.VISIBLE
-        binding.tvObdDisconnectedHint.visibility = View.GONE
-        binding.tvMetricRpm.text = if (rpm != null) "$rpm RPM" else "-- RPM"
+        binding.tvMetricRpm.text = rpm?.toString() ?: "--"
 
         val coolantC = telemetry?.coolantTempCelsius
         binding.tvMetricCoolant.text = if (coolantC != null) {
-            if (isImperial) "${((coolantC * 9f / 5f) + 32f).roundToInt()} °F" else "$coolantC °C"
+            if (isImperial) "${((coolantC * 9f / 5f) + 32f).roundToInt()}" else "$coolantC"
         } else {
-            "-- °C"
+            "--"
         }
 
         val voltage = telemetry?.batteryVoltage
         binding.tvMetricVoltage.text = if (voltage != null) {
-            String.format(Locale.US, "%.1f V", voltage)
+            String.format(Locale.US, "%.1f", voltage)
         } else {
-            "--.- V"
+            "--.-"
         }
 
+        binding.tvMilBadge.visibility = View.VISIBLE
         when (telemetry?.milOn) {
             true -> {
                 val count = telemetry.storedDtcCount ?: 1
-                binding.tvMilBadge.text = "ALERTA CHECK ENGINE ACTIVA ($count código(s))"
+                binding.tvMilBadge.text = "Check Engine activo • $count código(s)"
                 binding.tvMilBadge.setTextColor(
                     ContextCompat.getColor(this, com.carlauncher.ui.R.color.hmi_severity_critical)
                 )
+                setObdDot(com.carlauncher.ui.R.color.hmi_status_warn)
             }
             false -> {
-                binding.tvMilBadge.text = "Motor OK • Sin alerta Check Engine"
+                binding.tvMilBadge.text = "ECU OK • Sin alertas DTC"
                 binding.tvMilBadge.setTextColor(
                     ContextCompat.getColor(this, com.carlauncher.ui.R.color.hmi_status_ok)
                 )
+                setObdDot(com.carlauncher.ui.R.color.hmi_status_ok)
             }
             null -> {
-                binding.tvMilBadge.text = "Leyendo estado Check Engine..."
+                binding.tvMilBadge.text = "Monitoreando ECU en tiempo real..."
                 binding.tvMilBadge.setTextColor(
                     ContextCompat.getColor(this, com.carlauncher.ui.R.color.hmi_text_secondary)
                 )
@@ -589,57 +684,119 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
-    private fun renderObdConnectionState(state: ObdConnectionState) {
+    private fun renderObdConnectionState(
+        state: ObdConnectionState,
+        diag: ObdDiagnosticSnapshot = viewModel.obdDiagnosticSnapshot.value
+    ) {
         when (state) {
             ObdConnectionState.Disconnected -> {
                 binding.tvObdStatusPill.text = "OBD: Desconectado"
-                binding.tvObdHeadline.text = "Motor OBD-II • Sin conexión"
+                setObdDot(com.carlauncher.ui.R.color.hmi_text_muted)
+                binding.tvObdHeadline.text = "OBD-II • Listo para enlazar"
                 binding.tvCloneV21Badge.visibility = View.GONE
-                binding.rowObdLiveMetrics.visibility = View.GONE
+                binding.btnObdQuickConnect.visibility = View.VISIBLE
+                binding.tvObdDisconnectedHint.setText(R.string.launcher_obd_disconnected_hint)
                 binding.tvObdDisconnectedHint.visibility = View.VISIBLE
             }
             ObdConnectionState.ConnectingAdapter -> {
                 binding.tvObdStatusPill.text = "OBD: Conectando..."
-                binding.tvObdHeadline.text = "Fase 1/2: Enlazando ELM327..."
+                setObdDot(com.carlauncher.ui.R.color.hmi_status_warn)
+                binding.tvObdHeadline.text = "Fase 1/2 • Enlazando ELM327..."
                 binding.tvCloneV21Badge.visibility = View.GONE
-                binding.rowObdLiveMetrics.visibility = View.GONE
+                binding.btnObdQuickConnect.visibility = View.GONE
+                binding.tvObdDisconnectedHint.text = "Abriendo canal Bluetooth / BLE / Wi-Fi..."
                 binding.tvObdDisconnectedHint.visibility = View.VISIBLE
             }
             ObdConnectionState.InitializingEcu -> {
                 binding.tvObdStatusPill.text = "OBD: Negociando ECU..."
-                binding.tvObdHeadline.text = "Fase 2/2: Protocolo ECU..."
+                setObdDot(com.carlauncher.ui.R.color.hmi_status_warn)
+                binding.tvObdHeadline.text = "Fase 2/2 • Negociando ECU..."
                 binding.tvCloneV21Badge.visibility = View.GONE
-                binding.rowObdLiveMetrics.visibility = View.GONE
+                binding.btnObdQuickConnect.visibility = View.GONE
+                val protoPart = diag.protocolTried ?: "ATZ → ATSP0"
+                val rawPart = diag.lastRawResponse?.let { " (${diag.lastCommand ?: "-"} → $it)" }.orEmpty()
+                binding.tvObdDisconnectedHint.text = "Protocolo $protoPart$rawPart"
                 binding.tvObdDisconnectedHint.visibility = View.VISIBLE
             }
             is ObdConnectionState.Reconnecting -> {
-                binding.tvObdStatusPill.text =
-                    "OBD: Reconectando (${state.attempt}/${state.maxAttempts})"
-                binding.tvObdHeadline.text =
-                    "Reconectando ${state.adapter.displayName} (${state.attempt}/${state.maxAttempts})"
-                binding.rowObdLiveMetrics.visibility = View.GONE
+                setObdDot(com.carlauncher.ui.R.color.hmi_status_warn)
+                binding.tvObdStatusPill.text = "OBD: Reconectando (${state.attempt}/${state.maxAttempts})"
+                binding.tvObdHeadline.text = "Reconectando ${state.adapter.displayName}"
+                binding.btnObdQuickConnect.visibility = View.GONE
+                binding.tvObdDisconnectedHint.text = "Reintentando enlace ELM327 automáticamente..."
                 binding.tvObdDisconnectedHint.visibility = View.VISIBLE
             }
             is ObdConnectionState.Connected -> {
-                binding.tvObdStatusPill.text = "OBD: ${state.adapter.displayName}"
-                binding.tvObdHeadline.text = "ECU Conectada (${state.protocolName})"
+                binding.tvObdStatusPill.text = "OBD: ${state.protocolName}"
+                setObdDot(com.carlauncher.ui.R.color.hmi_status_ok)
+                binding.tvObdHeadline.text = "ECU Conectada • OK (${state.protocolName})"
                 binding.tvCloneV21Badge.visibility =
                     if (state.compatibilityMode == AdapterCompatibilityMode.BASIC_CLONE_V21) {
                         View.VISIBLE
                     } else {
                         View.GONE
                     }
-                binding.rowObdLiveMetrics.visibility = View.VISIBLE
+                binding.btnObdQuickConnect.visibility = View.GONE
                 binding.tvObdDisconnectedHint.visibility = View.GONE
             }
             is ObdConnectionState.Error -> {
                 binding.tvObdStatusPill.text = "OBD: Atención"
-                binding.tvObdHeadline.text = HmiUiFormatters.describeObdError(state.error)
+                setObdDot(com.carlauncher.ui.R.color.hmi_severity_critical)
+                binding.tvObdHeadline.text = HmiUiFormatters.describeObdErrorShort(state.error)
                 binding.tvCloneV21Badge.visibility = View.GONE
-                binding.rowObdLiveMetrics.visibility = View.GONE
-                binding.tvObdDisconnectedHint.visibility = View.GONE
+                binding.btnObdQuickConnect.visibility = View.VISIBLE
+                val fullMessage = HmiUiFormatters.describeObdError(state.error)
+                val rawSummary = when {
+                    !diag.lastRawResponse.isNullOrBlank() ->
+                        " [${diag.lastCommand ?: "-"}: ${diag.lastRawResponse}]"
+                    !state.technicalDetail.isNullOrBlank() ->
+                        " [${state.technicalDetail}]"
+                    else -> ""
+                }
+                binding.tvObdDisconnectedHint.text = "$fullMessage$rawSummary"
+                binding.tvObdDisconnectedHint.visibility = View.VISIBLE
             }
         }
+    }
+
+    private fun setObdDot(colorRes: Int) {
+        binding.viewObdStatusDot.backgroundTintList =
+            ColorStateList.valueOf(ContextCompat.getColor(this, colorRes))
+    }
+
+    private fun showQuickObdDiagnosticsDialog() {
+        val snap = viewModel.obdDiagnosticSnapshot.value
+        val state = viewModel.obdConnectionState.value
+        val header = buildString {
+            appendLine("Estado: ${state::class.java.simpleName}")
+            appendLine("Protocolo probado: ${snap.protocolTried ?: "N/A"}")
+            appendLine("Último comando: ${snap.lastCommand ?: "-"}")
+            appendLine("Última respuesta cruda: ${snap.lastRawResponse ?: "-"}")
+            if (state is ObdConnectionState.Error && !state.technicalDetail.isNullOrBlank()) {
+                appendLine("Detalle técnico: ${state.technicalDetail}")
+            }
+            appendLine()
+            appendLine("--- Traza reciente ELM327 ---")
+            if (snap.logLines.isEmpty()) {
+                appendLine("(Sin comandos registrados todavía; intenta conectar desde Conexión OBD)")
+            } else {
+                snap.logLines.forEach { appendLine(it) }
+            }
+        }.trimEnd()
+
+        AlertDialog.Builder(this)
+            .setTitle("Diagnóstico Rápido ELM327")
+            .setMessage(header)
+            .setPositiveButton("Conectar OBD") { _, _ ->
+                startActivity(Intent(this, ObdConnectActivity::class.java))
+            }
+            .setNeutralButton("Copiar log") { _, _ ->
+                val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                cm?.setPrimaryClip(ClipData.newPlainText("ApexDrive OBD Log", header))
+                Toast.makeText(this, "Log OBD copiado al portapapeles", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("Cerrar", null)
+            .show()
     }
 
     private fun applyLandscapeDockMirroring(position: DockPosition) {

@@ -8,7 +8,8 @@ data class GpsLiveFix(
     val bearingDegrees: Float?,
     val compassDirection: String,
     val hasFix: Boolean,
-    val updatedAtMillis: Long
+    val updatedAtMillis: Long,
+    val rawSpeedKmh: Float = speedKmh.toFloat()
 )
 
 data class MexicoCityPoint(

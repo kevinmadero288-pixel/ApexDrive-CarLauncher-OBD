@@ -5,7 +5,9 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.RadialGradient
 import android.graphics.RectF
+import android.graphics.Shader
 import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
@@ -18,9 +20,9 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
- * Instrumento automotriz premium en arco de 270° acelerado por hardware (0 allocs en onDraw).
- * Soporta velocímetro dual (OBD / GPS satelital) y tacómetro deportivo con zona roja.
- * Respeta Modo Rendimiento (sin ValueAnimator) y Modo Calidad (interpolación suave a 60 FPS).
+ * Instrumento automotriz premium en arco de 270° estilo Porsche PCM / Mercedes AMG:
+ * - Esfera radial profunda con bisel fino, numeración escalada automática (km/h o RPM x1000),
+ *   barrido luminoso con halo sutil y lectura central tabular (0 allocs por frame).
  */
 class PremiumArcGaugeView @JvmOverloads constructor(
     context: Context,
@@ -49,6 +51,11 @@ class PremiumArcGaugeView @JvmOverloads constructor(
         strokeCap = Paint.Cap.ROUND
     }
 
+    private val glowArcPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+    }
+
     private val activeArcPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
@@ -57,6 +64,12 @@ class PremiumArcGaugeView @JvmOverloads constructor(
     private val tickPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
+    }
+
+    private val scaleLabelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textAlign = Paint.Align.CENTER
+        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        fontFeatureSettings = "tnum"
     }
 
     private val tipDotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -77,6 +90,7 @@ class PremiumArcGaugeView @JvmOverloads constructor(
     private val badgeTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        letterSpacing = 0.08f
     }
 
     private var maxValue: Float = 220f
@@ -86,6 +100,10 @@ class PremiumArcGaugeView @JvmOverloads constructor(
     private var sourceBadge: String = "VELOCÍMETRO"
     private var smoothAnimationEnabled: Boolean = true
     private var animator: ValueAnimator? = null
+
+    private var cachedWidth: Int = 0
+    private var cachedHeight: Int = 0
+    private var dialShader: Shader? = null
 
     private var accentColor: Int = ContextCompat.getColor(context, R.color.hmi_accent)
     private var warningColor: Int = ContextCompat.getColor(context, R.color.hmi_severity_medium)
@@ -107,6 +125,7 @@ class PremiumArcGaugeView @JvmOverloads constructor(
         sourceBadge = badge
         smoothAnimationEnabled = animationsEnabled
         refreshThemeColors()
+        dialShader = null
         invalidate()
     }
 
@@ -180,46 +199,55 @@ class PremiumArcGaugeView @JvmOverloads constructor(
         val cy = h / 2f
         val outerRadius = (size / 2f) - (4f * density)
 
-        // 1. Esfera circular con bisel metálico fino
+        if (dialShader == null || cachedWidth != width || cachedHeight != height) {
+            cachedWidth = width
+            cachedHeight = height
+            dialShader = RadialGradient(
+                cx, cy - outerRadius * 0.15f, outerRadius.coerceAtLeast(8f),
+                intArrayOf(
+                    Color.argb(245, 28, 35, 50),
+                    Color.argb(248, 16, 20, 29),
+                    Color.argb(255, 10, 12, 18)
+                ),
+                floatArrayOf(0f, 0.68f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+
+        // 1. Esfera circular con profundidad radial y bisel fino
         outerRingRect.set(cx - outerRadius, cy - outerRadius, cx + outerRadius, cy + outerRadius)
+        dialFacePaint.shader = dialShader
         dialFacePaint.color = cardColor
         canvas.drawOval(outerRingRect, dialFacePaint)
 
-        bezelPaint.strokeWidth = 1.5f * density
+        bezelPaint.strokeWidth = 1.3f * density
         bezelPaint.color = borderColor
         canvas.drawOval(outerRingRect, bezelPaint)
 
         // 2. Pista del arco de 270° + zona roja deportiva (último 18%)
-        val strokeW = (size * 0.068f).coerceIn(8f * density, 16f * density)
-        val arcRadius = outerRadius - (12f * density) - (strokeW / 2f)
+        val strokeW = (size * 0.062f).coerceIn(7f * density, 14f * density)
+        val arcRadius = outerRadius - (11f * density) - (strokeW / 2f)
         arcRect.set(cx - arcRadius, cy - arcRadius, cx + arcRadius, cy + arcRadius)
 
         trackPaint.strokeWidth = strokeW
-        trackPaint.color = Color.argb(
-            42,
-            Color.red(textSecondaryColor),
-            Color.green(textSecondaryColor),
-            Color.blue(textSecondaryColor)
-        )
+        trackPaint.color = Color.argb(38, 148, 163, 184)
         canvas.drawArc(arcRect, START_ANGLE, TOTAL_SWEEP, false, trackPaint)
 
-        redlineTrackPaint.strokeWidth = strokeW * 0.55f
-        redlineTrackPaint.color = Color.argb(
-            75,
-            Color.red(criticalColor),
-            Color.green(criticalColor),
-            Color.blue(criticalColor)
-        )
+        redlineTrackPaint.strokeWidth = strokeW * 0.58f
+        redlineTrackPaint.color = Color.argb(85, Color.red(criticalColor), Color.green(criticalColor), Color.blue(criticalColor))
         canvas.drawArc(arcRect, START_ANGLE + (TOTAL_SWEEP * 0.82f), TOTAL_SWEEP * 0.18f, false, redlineTrackPaint)
 
-        // 3. Marcas de escala radiales de precisión (24 marcas)
+        // 3. Marcas radiales y numeración de escala automotriz
         val tickOuter = arcRadius - (strokeW * 0.78f)
+        val isTachThousands = maxValue >= 4000f
+        scaleLabelPaint.textSize = (size * 0.056f).coerceIn(9f * density, 12.5f * density)
+
         for (i in 0..TICK_COUNT) {
             val fraction = i.toFloat() / TICK_COUNT.toFloat()
             val angleRad = Math.toRadians((START_ANGLE + fraction * TOTAL_SWEEP).toDouble())
-            val isMajor = i % 4 == 0
-            val tickLen = if (isMajor) 7f * density else 3.5f * density
-            tickPaint.strokeWidth = if (isMajor) 2f * density else 1f * density
+            val isMajor = i % 3 == 0
+            val tickLen = if (isMajor) 6.5f * density else 3.2f * density
+            tickPaint.strokeWidth = if (isMajor) 1.9f * density else 1f * density
             tickPaint.color = when {
                 fraction >= 0.82f -> criticalColor
                 isMajor -> textSecondaryColor
@@ -234,9 +262,26 @@ class PremiumArcGaugeView @JvmOverloads constructor(
                 cy + sinA * tickOuter,
                 tickPaint
             )
+
+            if (isMajor && size >= 135f * density) {
+                val rawScale = maxValue * fraction
+                val label = if (isTachThousands) {
+                    (rawScale / 1000f).roundToInt().toString()
+                } else {
+                    ((rawScale / 10f).roundToInt() * 10).toString()
+                }
+                val labelRadius = tickOuter - tickLen - (9.5f * density)
+                scaleLabelPaint.color = if (fraction >= 0.82f) criticalColor else textMutedColor
+                canvas.drawText(
+                    label,
+                    cx + cosA * labelRadius,
+                    cy + sinA * labelRadius + (scaleLabelPaint.textSize * 0.34f),
+                    scaleLabelPaint
+                )
+            }
         }
 
-        // 4. Barrido luminoso activo cuando hay lectura real (sin mostrar ceros falsos cuando es null)
+        // 4. Barrido luminoso activo con halo sutil
         val fraction = if (hasValidReading) (displayedValue / maxValue).coerceIn(0f, 1f) else 0f
         val activeColor = when {
             fraction >= 0.84f -> criticalColor
@@ -246,6 +291,10 @@ class PremiumArcGaugeView @JvmOverloads constructor(
 
         if (hasValidReading && fraction > 0.004f) {
             val sweep = TOTAL_SWEEP * fraction
+            glowArcPaint.strokeWidth = strokeW * 1.65f
+            glowArcPaint.color = Color.argb(46, Color.red(activeColor), Color.green(activeColor), Color.blue(activeColor))
+            canvas.drawArc(arcRect, START_ANGLE, sweep, false, glowArcPaint)
+
             activeArcPaint.strokeWidth = strokeW
             activeArcPaint.color = activeColor
             canvas.drawArc(arcRect, START_ANGLE, sweep, false, activeArcPaint)
@@ -254,21 +303,22 @@ class PremiumArcGaugeView @JvmOverloads constructor(
             val tipX = cx + cos(tipAngleRad).toFloat() * arcRadius
             val tipY = cy + sin(tipAngleRad).toFloat() * arcRadius
             tipDotPaint.color = textPrimaryColor
-            canvas.drawCircle(tipX, tipY, strokeW * 0.42f, tipDotPaint)
+            canvas.drawCircle(tipX, tipY, strokeW * 0.44f, tipDotPaint)
         }
 
         // 5. Lectura central tabular
         valueTextPaint.color = textPrimaryColor
-        valueTextPaint.textSize = (size * 0.24f).coerceIn(22f * density, 54f * density)
+        valueTextPaint.textSize = (size * 0.22f).coerceIn(22f * density, 50f * density)
         val displayStr = if (hasValidReading) displayedValue.roundToInt().toString() else "--"
         canvas.drawText(displayStr, cx, cy + (valueTextPaint.textSize * 0.22f), valueTextPaint)
 
+        val displayUnit = if (isTachThousands) "$unitLabel ×1000" else unitLabel
         unitTextPaint.color = textSecondaryColor
-        unitTextPaint.textSize = (size * 0.085f).coerceIn(11f * density, 16f * density)
-        canvas.drawText(unitLabel, cx, cy + (valueTextPaint.textSize * 0.22f) + (unitTextPaint.textSize * 1.35f), unitTextPaint)
+        unitTextPaint.textSize = (size * 0.072f).coerceIn(10f * density, 14f * density)
+        canvas.drawText(displayUnit, cx, cy + (valueTextPaint.textSize * 0.22f) + (unitTextPaint.textSize * 1.4f), unitTextPaint)
 
         badgeTextPaint.color = if (hasValidReading) activeColor else textMutedColor
-        badgeTextPaint.textSize = (size * 0.068f).coerceIn(10f * density, 13f * density)
+        badgeTextPaint.textSize = (size * 0.058f).coerceIn(9.5f * density, 12f * density)
         canvas.drawText(sourceBadge, cx, cy - (valueTextPaint.textSize * 0.62f), badgeTextPaint)
     }
 

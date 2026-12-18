@@ -133,4 +133,34 @@ class DefaultObdSessionControllerTest {
             (state as ObdConnectionState.Connected).compatibilityMode
         )
     }
+
+    @Test
+    fun `diagnosticSnapshot exposes last raw response and fallback progress on Kingbolen & Error`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val mockTransport = HostileElm327MockTransport(
+            profileMode = ChaosProfile.IGNITION_OFF_ECU_NO_RESPONSE
+        )
+        val controller = DefaultObdSessionController(
+            transportFactory = { mockTransport },
+            accPowerEvents = MutableSharedFlow(),
+            autoConnectEnabledProvider = { false },
+            pollIntervalMsProvider = { 500L },
+            dataStore = null,
+            ioDispatcher = dispatcher
+        )
+
+        controller.connect(sampleAdapter)
+        advanceUntilIdle()
+
+        val state = controller.connectionState.value
+        assertTrue(state is ObdConnectionState.Error)
+        val err = state as ObdConnectionState.Error
+        assertEquals(ObdError.EcuNoResponse, err.error)
+        assertTrue(!err.technicalDetail.isNullOrBlank())
+
+        val diag = controller.diagnosticSnapshot.value
+        assertTrue(diag.logLines.isNotEmpty())
+        assertTrue(diag.logLines.any { it.contains("ATSP6") })
+        assertTrue(!diag.lastRawResponse.isNullOrBlank())
+    }
 }

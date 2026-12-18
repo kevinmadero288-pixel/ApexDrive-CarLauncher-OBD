@@ -50,6 +50,8 @@ class AppDrawerActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAppDrawerBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        HmiUiFormatters.enableStickyImmersiveMode(window)
+        HmiUiFormatters.applySafeSystemInsets(binding.root)
 
         adapter = AppDrawerAdapter(
             iconCacheManager = iconCacheManager,

@@ -2,6 +2,7 @@ package com.carlauncher.launcher.ui.gps
 
 import android.Manifest
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.widget.EditText
@@ -18,23 +19,22 @@ import com.carlauncher.contracts.launcher.OemSystemBridge
 import com.carlauncher.contracts.launcher.UnitSystem
 import com.carlauncher.contracts.obd.ObdConnectionState
 import com.carlauncher.contracts.obd.ObdSessionController
+import com.carlauncher.contracts.optimizer.OptimizerRepository
 import com.carlauncher.launcher.databinding.ActivityGpsNavigatorBinding
 import com.carlauncher.launcher.gps.AutomotiveMapInitializer
+import com.carlauncher.launcher.gps.DrivingMapController
 import com.carlauncher.launcher.gps.GpsLocationTracker
 import com.carlauncher.launcher.gps.MexicoOfflineMapManager
 import com.carlauncher.launcher.gps.MexicoStatesCatalog
 import com.carlauncher.launcher.ui.common.HmiUiFormatters
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import org.osmdroid.util.GeoPoint
-import org.osmdroid.views.overlay.Marker
-import org.osmdroid.views.overlay.Polyline
 import javax.inject.Inject
 import kotlin.math.roundToInt
 
 /**
- * Navegador GPS Integrado de Cabina con soporte Offline por Estado de México,
- * búsqueda local instantánea de ciudades mexicanas y velocímetro dual OBD/GPS.
+ * Navegador GPS Vectorial de Cabina (MapLibre GL) con soporte Offline de los 32 Estados de México,
+ * búsqueda local instantánea de ciudades mexicanas, zoom +/- persistente y Modo Conducción 3D.
  */
 @AndroidEntryPoint
 class GpsNavigatorActivity : AppCompatActivity() {
@@ -44,13 +44,12 @@ class GpsNavigatorActivity : AppCompatActivity() {
     @Inject lateinit var obdSessionController: ObdSessionController
     @Inject lateinit var preferencesRepository: LauncherPreferencesRepository
     @Inject lateinit var oemSystemBridge: OemSystemBridge
+    @Inject lateinit var optimizerRepository: OptimizerRepository
 
     private lateinit var binding: ActivityGpsNavigatorBinding
-    private var vehicleMarker: Marker? = null
-    private var destinationMarker: Marker? = null
-    private var routeLine: Polyline? = null
-    private var followVehicle: Boolean = true
-    private var destinationPoint: GeoPoint? = null
+    private lateinit var drivingMapController: DrivingMapController
+    private var destinationLat: Double? = null
+    private var destinationLon: Double? = null
     private var destinationName: String? = null
 
     private val locationPermissionLauncher = registerForActivityResult(
@@ -65,25 +64,34 @@ class GpsNavigatorActivity : AppCompatActivity() {
         binding = ActivityGpsNavigatorBinding.inflate(layoutInflater)
         setContentView(binding.root)
         HmiUiFormatters.enableStickyImmersiveMode(window)
+        HmiUiFormatters.applySafeSystemInsets(binding.rootGpsNavigator)
 
-        AutomotiveMapInitializer.styleMapViewForCockpit(binding.fullMapView, interactive = true)
+        drivingMapController = DrivingMapController(
+            container = binding.fullMapContainer,
+            lifecycleOwner = this,
+            savedInstanceState = savedInstanceState,
+            interactive = true
+        ) { following ->
+            updateCenterButtonTint(following)
+        }
+        updateCenterButtonTint(following = true)
 
         val focusLat = intent.getDoubleExtra(EXTRA_FOCUS_LAT, Double.NaN)
         val focusLon = intent.getDoubleExtra(EXTRA_FOCUS_LON, Double.NaN)
         val focusLabel = intent.getStringExtra(EXTRA_FOCUS_LABEL)
 
         if (!focusLat.isNaN() && !focusLon.isNaN()) {
-            followVehicle = false
-            val target = GeoPoint(focusLat, focusLon)
-            binding.fullMapView.controller.setZoom(11.0)
-            binding.fullMapView.controller.setCenter(target)
             if (!focusLabel.isNullOrBlank()) {
-                setDestination(target, focusLabel)
+                applyDestination(focusLat, focusLon, focusLabel)
             }
-        } else {
-            val current = gpsLocationTracker.liveFix.value
-            binding.fullMapView.controller.setZoom(if (current.hasFix) 15.5 else 6.2)
-            binding.fullMapView.controller.setCenter(GeoPoint(current.latitude, current.longitude))
+            binding.fullMapContainer.post {
+                drivingMapController.focusExternalPoint(
+                    lat = focusLat,
+                    lon = focusLon,
+                    zoom = 11.2,
+                    animationsEnabled = false
+                )
+            }
         }
 
         if (!gpsLocationTracker.hasLocationPermission()) {
@@ -101,14 +109,32 @@ class GpsNavigatorActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        binding.fullMapView.onResume()
-        AutomotiveMapInitializer.syncMapDayNightFilter(binding.fullMapView)
+        drivingMapController.syncDayNightStyle()
         gpsLocationTracker.startTracking()
     }
 
-    override fun onPause() {
-        binding.fullMapView.onPause()
-        super.onPause()
+    override fun onLowMemory() {
+        super.onLowMemory()
+        if (::drivingMapController.isInitialized) {
+            drivingMapController.onLowMemory()
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (::drivingMapController.isInitialized) {
+            drivingMapController.onSaveInstanceState(outState)
+        }
+    }
+
+    private fun updateCenterButtonTint(following: Boolean) {
+        val colorRes = if (following) {
+            com.carlauncher.ui.R.color.hmi_text_secondary
+        } else {
+            com.carlauncher.ui.R.color.hmi_accent
+        }
+        binding.btnCenterMyCar.imageTintList =
+            ColorStateList.valueOf(ContextCompat.getColor(this, colorRes))
     }
 
     private fun setupControls() {
@@ -117,17 +143,24 @@ class GpsNavigatorActivity : AppCompatActivity() {
             startActivity(Intent(this, MexicoOfflineMapsActivity::class.java))
         }
         binding.btnCenterMyCar.setOnClickListener {
-            followVehicle = true
-            val fix = gpsLocationTracker.liveFix.value
-            binding.fullMapView.controller.animateTo(GeoPoint(fix.latitude, fix.longitude), 15.5, 400L)
+            drivingMapController.recenter(optimizerRepository.performanceConfig.value.animationsEnabled)
+        }
+        binding.btnFullMapZoomIn.setOnClickListener {
+            drivingMapController.zoomIn(optimizerRepository.performanceConfig.value.animationsEnabled)
+        }
+        binding.btnFullMapZoomOut.setOnClickListener {
+            drivingMapController.zoomOut(optimizerRepository.performanceConfig.value.animationsEnabled)
         }
         binding.btnSearchDestination.setOnClickListener {
             showOfflineMexicoSearchDialog()
         }
         binding.btnExternalGpsApp.setOnClickListener {
-            val dest = destinationPoint
-            if (dest != null) {
-                val geoUri = Uri.parse("geo:${dest.latitude},${dest.longitude}?q=${dest.latitude},${dest.longitude}(${Uri.encode(destinationName ?: "Destino")})")
+            val dLat = destinationLat
+            val dLon = destinationLon
+            if (dLat != null && dLon != null) {
+                val geoUri = Uri.parse(
+                    "geo:$dLat,$dLon?q=$dLat,$dLon(${Uri.encode(destinationName ?: "Destino")})"
+                )
                 val geoIntent = Intent(Intent.ACTION_VIEW, geoUri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 if (runCatching { startActivity(geoIntent) }.isSuccess) return@setOnClickListener
             }
@@ -140,7 +173,7 @@ class GpsNavigatorActivity : AppCompatActivity() {
 
     private fun showOfflineMexicoSearchDialog() {
         val input = EditText(this).apply {
-            hint = "Ej. Guadalajara, Monterrey, Cancún, Toluca, Querétaro..."
+            hint = "Ej. Guadalajara, Monterrey, Culiacán, Cancún, Querétaro..."
             setPadding(36, 28, 36, 28)
         }
         AlertDialog.Builder(this)
@@ -155,50 +188,39 @@ class GpsNavigatorActivity : AppCompatActivity() {
                     .setTitle("Selecciona Destino")
                     .setItems(labels) { d2, idx ->
                         val chosen = results[idx]
-                        followVehicle = false
-                        val pt = GeoPoint(chosen.latitude, chosen.longitude)
-                        setDestination(pt, "${chosen.displayName}, ${chosen.stateName}")
-                        binding.fullMapView.controller.animateTo(pt, 13.0, 500L)
+                        applyDestination(
+                            chosen.latitude,
+                            chosen.longitude,
+                            "${chosen.displayName}, ${chosen.stateName}"
+                        )
+                        drivingMapController.focusExternalPoint(
+                            lat = chosen.latitude,
+                            lon = chosen.longitude,
+                            zoom = 13.0,
+                            animationsEnabled = optimizerRepository.performanceConfig.value.animationsEnabled
+                        )
                         d2.dismiss()
                     }
                     .show()
+            }
+            .setNeutralButton("Limpiar ruta") { _, _ ->
+                destinationLat = null
+                destinationLon = null
+                destinationName = null
+                binding.btnSearchDestination.text = "Buscar ciudad o destino en México (Offline)..."
+                drivingMapController.clearDestination()
+                drivingMapController.recenter(optimizerRepository.performanceConfig.value.animationsEnabled)
             }
             .setNegativeButton("Cancelar", null)
             .show()
     }
 
-    private fun setDestination(point: GeoPoint, label: String) {
-        destinationPoint = point
+    private fun applyDestination(lat: Double, lon: Double, label: String) {
+        destinationLat = lat
+        destinationLon = lon
         destinationName = label
         binding.btnSearchDestination.text = "Destino: $label"
-
-        if (destinationMarker == null) {
-            destinationMarker = Marker(binding.fullMapView).apply {
-                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-            }
-            binding.fullMapView.overlays.add(destinationMarker)
-        }
-        destinationMarker?.position = point
-        destinationMarker?.title = label
-        updateRouteLine()
-        binding.fullMapView.invalidate()
-    }
-
-    private fun updateRouteLine() {
-        val dest = destinationPoint ?: return
-        val fix = gpsLocationTracker.liveFix.value
-        val start = GeoPoint(fix.latitude, fix.longitude)
-        if (routeLine == null) {
-            routeLine = Polyline(binding.fullMapView).apply {
-                outlinePaint.color = ContextCompat.getColor(
-                    this@GpsNavigatorActivity,
-                    com.carlauncher.ui.R.color.hmi_accent
-                )
-                outlinePaint.strokeWidth = 8f
-            }
-            binding.fullMapView.overlays.add(0, routeLine)
-        }
-        routeLine?.setPoints(listOf(start, dest))
+        drivingMapController.setDestination(lat, lon)
     }
 
     private fun observeTelemetry() {
@@ -206,42 +228,30 @@ class GpsNavigatorActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     offlineMapManager.offlineOnlyMode.collect { offlineOnly ->
-                        binding.fullMapView.setUseDataConnection(!offlineOnly)
+                        drivingMapController.setNetworkEnabled(!offlineOnly)
                     }
                 }
 
                 launch {
                     gpsLocationTracker.liveFix.collect { fix ->
-                        val pos = GeoPoint(fix.latitude, fix.longitude)
-                        if (vehicleMarker == null) {
-                            vehicleMarker = Marker(binding.fullMapView).apply {
-                                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                                icon = ContextCompat.getDrawable(
-                                    this@GpsNavigatorActivity,
-                                    com.carlauncher.ui.R.drawable.ic_hmi_nav
-                                )
-                                title = "Mi Vehículo"
-                            }
-                            binding.fullMapView.overlays.add(vehicleMarker)
-                        }
-                        vehicleMarker?.position = pos
-                        vehicleMarker?.rotation = -(fix.bearingDegrees ?: 0f)
-
-                        if (followVehicle && fix.hasFix) {
-                            binding.fullMapView.controller.setCenter(pos)
-                        }
-                        updateRouteLine()
-                        binding.fullMapView.invalidate()
-
                         val unitSystem = preferencesRepository.settings.value.unitSystem
                         val obdConnected = obdSessionController.connectionState.value is ObdConnectionState.Connected
-                        val obdSpeed = obdSessionController.liveTelemetry.value?.vehicleSpeedKmh
-                        val rawSpeedKmh = if (obdConnected && obdSpeed != null) {
-                            obdSpeed
-                        } else if (fix.hasFix) {
-                            fix.speedKmh
+                        val obdSpeed = if (obdConnected) {
+                            obdSessionController.liveTelemetry.value?.vehicleSpeedKmh
                         } else {
                             null
+                        }
+
+                        drivingMapController.updateVehicleFix(
+                            fix = fix,
+                            obdSpeedKmh = obdSpeed,
+                            animationsEnabled = optimizerRepository.performanceConfig.value.animationsEnabled
+                        )
+
+                        val rawSpeedKmh = when {
+                            obdSpeed != null -> obdSpeed
+                            fix.hasFix -> fix.speedKmh
+                            else -> null
                         }
 
                         val unitLabel = if (unitSystem == UnitSystem.IMPERIAL) "mph" else "km/h"
@@ -253,11 +263,15 @@ class GpsNavigatorActivity : AppCompatActivity() {
                             }
                             "$v $unitLabel"
                         } else {
-                            "-- $unitLabel"
+                            "0 $unitLabel"
                         }
 
                         val altStr = fix.altitudeMeters?.let { " • $it m s.n.m." }.orEmpty()
-                        val srcStr = if (obdConnected && obdSpeed != null) "ECU OBD" else if (fix.hasFix) "GPS Satelital" else "Buscando satélites..."
+                        val srcStr = when {
+                            obdSpeed != null -> "ECU OBD"
+                            fix.hasFix -> "GPS Satelital"
+                            else -> "Buscando satélites..."
+                        }
                         binding.tvNavHudMeta.text = "$srcStr • Rumbo ${fix.compassDirection}$altStr"
                     }
                 }
